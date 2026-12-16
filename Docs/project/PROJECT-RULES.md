@@ -1,0 +1,320 @@
+# Project Rules — Portfolio 2026
+
+**Binding rules for all implementation.** Read with `AGENTS.md`, `DESIGN-SYSTEM.md`, `ARCHITECTURE.md`, and `ANIMATION-GUIDELINES.md`.
+
+---
+
+## 1. Scope
+
+- Frontend only. `Client/` is the application.
+- Do not implement backend, database, authentication, CMS, or server APIs.
+- Do not modify or populate `server/`.
+- Do not deploy, publish, or connect analytics without owner approval.
+- Do not remove the Next.js-generated block in `Client/AGENTS.md`.
+- Preserve the working Tailwind/Turbopack configuration in `next.config.ts`.
+
+---
+
+## 2. Source of truth
+
+| Topic | Source |
+| --- | --- |
+| Personal facts | `Docs/data/about.json` + owner confirmation |
+| Visual references | `Docs/UI-images/` |
+| Design tokens | `Docs/project/DESIGN-SYSTEM.md` |
+| Architecture | `Docs/project/ARCHITECTURE.md` |
+| Motion | `Docs/project/ANIMATION-GUIDELINES.md` |
+| Assets | `Docs/project/ASSET-INVENTORY.md` |
+| Roadmap/status | `Docs/project/DEVELOPMENT-ROADMAP.md` |
+
+If code and documentation disagree, stop and resolve it. Do not silently drift.
+
+---
+
+## 3. Content integrity
+
+- **Never invent** personal details, projects, clients, testimonials, metrics, awards, dates, social links, or job titles.
+- Reference content (e.g. Munshi AI, RMS, HCM-Lite, PEHNAVA) is not automatically real. Confirm with the owner.
+- Do not propagate the typo `creaive` from `about.json`.
+- Do not claim “Available for opportunities” unless the owner confirms it.
+- Do not ship dead links (`href="#"`, `#journal`, missing socials, privacy pages that do not exist).
+- Project cards must contain real descriptions and covers; if data is missing, show an honest empty/coming-soon state or omit the section.
+- All copy must be proofread. Use sentence case for body; uppercase only for structural labels.
+- Do not use AI to generate personal claims or project results.
+
+---
+
+## 4. Design constraints
+
+### Typography
+
+- Primary: **Inter**. Secondary: **Playfair Display italic** for expressive emphasis.
+- No third display family.
+- Monospace only inside code/terminal artifacts.
+- One italic serif phrase per headline, not every headline.
+- Display type must be real text, never an image.
+- Body copy at least 16px on mobile.
+- Keep body line length ≤68ch.
+
+### Colour
+
+- Canvas: cream `#EDE6DE`.
+- Text/dark: ink `#171412`.
+- Accent: oxblood `#4F1010`.
+- No blue, purple, teal, green, neon, rainbow gradients, or second accent.
+- Oxblood occupies roughly 3–7% of a viewport.
+- Do not introduce a dark theme or colour mode without approval.
+
+### Composition
+
+- Every section must have its own composition. Do not repeat the same card arrangement or floating-object pattern.
+- Project cards are straight. No tilt, rotation, or confusing overlap.
+- Glass only on physical artifacts, max two per viewport.
+- Use generous whitespace; do not fill empty space with decorative cards.
+- Chapter numbers only where content is genuinely sequential.
+- No generic gradient blobs, emoji icons, floating badges, or SaaS-style feature grids.
+
+### Motion
+
+- GSAP is the only animation engine. No Framer Motion, AOS, Locomotive Scroll, or CSS animation libraries.
+- One Lenis instance. One WebGL canvas. No scroll hijacking of the whole page.
+- Respect `prefers-reduced-motion`.
+- If the page is not beautiful with animation off, fix the static design.
+
+---
+
+## 5. Coding standards
+
+### TypeScript
+
+- Strict mode is required. Do not weaken `tsconfig.json`.
+- No `any` to silence errors. Use proper types, discriminated unions, or `unknown` + narrowing.
+- Prefer `type` for data shapes and `interface` for extendable component props.
+- Use `as const satisfies` for static data arrays.
+- All exported functions/components have clear inferred or explicit return types where it aids readability.
+- Do not leave unused imports, variables, or dead code.
+
+### React / Next.js
+
+- Default to server components. Add `"use client"` only for state, effects, browser APIs, GSAP, or WebGL.
+- Do not mark the page or layout as a client component.
+- Use the App Router. No pages router.
+- One component per file; file name matches the component.
+- Server/client boundaries must not pass functions or class instances.
+- Do not use `useEffect` for rendering logic that can be computed during render.
+- Do not use `Date.now()` or `Math.random()` during render; prerender/hydration risk.
+- Read the bundled Next.js 16 docs before using a framework API that may have changed.
+- Preserve `cacheComponents` and `partialPrefetching` behavior.
+
+### Components
+
+- Keep components focused. Extract artifacts (`CodeWindow`, `FilmStrip`, `IconTile`) when reused or when JSX exceeds ~150 lines.
+- Props are explicit and typed. Avoid sprawling `...props` unless wrapping a primitive.
+- Use `forwardRef` where a primitive needs a DOM ref.
+- Use semantic HTML first; ARIA only when necessary.
+- Decorative visuals are `aria-hidden="true"` and `pointer-events-none` unless interactive.
+- No inline static styles; use Tailwind or CSS Modules. Inline styles are allowed only for JS-driven transforms.
+- No giant `page.tsx`; compose sections.
+
+### Styling
+
+- Tailwind 4 utilities for layout, spacing, type, colour.
+- CSS Modules for complex art-directed geometry (hero overlap, glass stacks, film curves, poster collages).
+- Tokens live in `globals.css`; do not hardcode hex values in components.
+- Use `clamp()` for fluid type and spacing.
+- No SCSS, styled-components, Emotion, or CSS-in-JS runtime.
+- Use `cn()` only for conditional class composition; do not add `clsx`/`tailwind-merge` unless justified.
+
+### Imports
+
+- Use the `@/*` alias for `src`.
+- Import icons individually: `import { ArrowUpRight } from "lucide-react"`.
+- Import GSAP from `@/lib/gsap`, not directly in each section.
+- Keep import order: external → internal → relative → styles.
+
+### Naming
+
+| Type | Convention | Example |
+| --- | --- | --- |
+| Components | PascalCase | `ProjectRail.tsx` |
+| Hooks | `use` + PascalCase | `useReducedMotion.ts` |
+| Data modules | camelCase | `projects.ts` |
+| CSS Modules | camelCase classes | `.projectRail` |
+| Constants | SCREAMING_SNAKE | `MAX_PROJECTS` |
+| Types | PascalCase | `Project` |
+| Data attributes | kebab-case | `data-project-card` |
+| Assets | kebab-case | `about-monolith-01.webp` |
+| Section ids | kebab-case | `#work`, `#skills` |
+
+- No abbreviations except widely understood ones (`CTA`, `SEO`, `SVG`).
+- No `utils.ts` dumping ground; use focused files (`format.ts`, `cn.ts`, `motion.ts`).
+
+### Comments
+
+- Explain *why*, not *what*.
+- Comment non-obvious motion timing, z-index stacking, and asset fallbacks.
+- Do not leave commented-out code.
+- Keep TODO comments actionable and dated.
+
+---
+
+## 6. Data rules
+
+- All personal/project content lives in `src/data/`, typed in `src/types/content.ts`.
+- No hardcoded names, emails, project titles, or stats in JSX.
+- Missing values are `null` or an explicit `status: "pending"`, not plausible fiction.
+- Do not import `Docs/` into the runtime bundle.
+- Keep data serialisable.
+- When content changes, update `Docs/project/ASSET-INVENTORY.md` and `DEVELOPMENT-ROADMAP.md` if status changes.
+
+---
+
+## 7. Asset rules
+
+- Assets live under `Client/public/assets/` in the documented taxonomy.
+- Use `next/image` for raster images with `width`, `height`, `sizes`, and meaningful `alt`.
+- Only the hero LCP image gets `priority`.
+- SVG for marks, icons, arcs, and linework; CSS for simple geometry.
+- Photos: AVIF/WebP, optimized, ≤300KB per scene image.
+- No reference screenshots as final assets.
+- No unlicensed stock or AI-generated imagery.
+- Record every third-party asset in the licence log.
+- Never overwrite the original portrait source; create derivatives.
+- Background removal is allowed; facial alteration/regeneration is not.
+
+---
+
+## 8. Motion rules
+
+- GSAP + ScrollTrigger + SplitText + `useGSAP`; Lenis for smooth scroll.
+- Register plugins once in `src/lib/gsap.ts`.
+- One Lenis instance in `SmoothScrollProvider`.
+- Animate transform/opacity only; avoid layout properties and large blur filters.
+- No bounce/elastic easing.
+- No more than one pinned section; prefer entrances over pinning.
+- Every animation needs a reduced-motion final state.
+- Clean up triggers, Lenis, SplitText, observers, RAF loops, and WebGL resources.
+- Cap DPR at 1.5; no postprocessing; lazy-load Three.js.
+- Pause offscreen/inactive loops.
+- Do not use animation to hide missing content.
+
+---
+
+## 9. Responsive rules
+
+Required breakpoints:
+
+```text
+360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560
+```
+
+- No horizontal overflow at 360px. The project rail is the only intentional horizontal region.
+- Recompose, do not shrink.
+- Mobile hero uses the symmetric reference; desktop uses the asymmetric reference.
+- Move side rails below copy on tablet/mobile.
+- Reduce decorative artifacts when they crowd content.
+- Touch targets ≥44×44px.
+- Sticky header must not cover anchors.
+- Test with browser zoom at 200%.
+
+---
+
+## 10. Accessibility rules
+
+- `SkipLink` first in DOM.
+- One `<h1>`; logical `<h2>`/`<h3>` order.
+- Semantic landmarks: `header`, `nav`, `main`, `section`, `footer`.
+- Every input has a visible label.
+- Icon-only controls have `aria-label`.
+- Keyboard focus is always visible.
+- Mobile menu traps focus, closes on Escape, returns focus.
+- Filters/tabs use correct roles and keyboard behavior.
+- Meaningful images have alt text; decorative art is `alt=""`/`aria-hidden`.
+- Contrast meets WCAG AA.
+- `prefers-reduced-motion` is fully supported.
+- No information is conveyed by colour alone.
+- Test with keyboard only and a screen reader for primary flows.
+
+---
+
+## 11. Performance rules
+
+- Static page; keep client components small.
+- No duplicate libraries.
+- Dynamic import for Three.js and the chrome scene.
+- Lazy-load offscreen imagery.
+- Two font families, latin subset, `display: swap`.
+- No huge PNGs, no unoptimized video, no remote runtime assets.
+- Grain via SVG filter or small tile.
+- Limit `backdrop-filter` to small glass surfaces.
+- Budget: initial JS ≤ ~250KB gzipped (excluding lazy 3D), 3D chunk lazy, images within inventory ceilings.
+- Targets: Lighthouse mobile ≥90, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms.
+- Test with 4× CPU throttling and Fast 3G.
+
+---
+
+## 12. Build and verification
+
+Run before considering any phase complete:
+
+```bash
+cd Client
+npm run lint
+npm run build
+```
+
+Then:
+
+- Dev server check at `http://localhost:3000`.
+- Playwright screenshots at 390, 768, 1440, 1672×941.
+- Keyboard walkthrough.
+- Reduced-motion walkthrough.
+- Overflow check.
+- Console check.
+- Link/content audit.
+
+Do not claim completion if any check is failing or untested.
+
+---
+
+## 13. Git and file safety
+
+- Do not delete existing files without inspecting them and stating a reason.
+- Do not overwrite user content or reference images.
+- Do not commit secrets, `.env` files, or `node_modules`.
+- Keep the working tree clean and commits scoped.
+- Do not rewrite git history.
+- Do not run destructive shell commands.
+- Do not deploy or publish.
+
+---
+
+## 14. Change approval
+
+Ask the owner before:
+
+- Changing the typography pair, palette, or art direction.
+- Adding a fifth skill chapter or a new page.
+- Adding a dependency that duplicates an existing one.
+- Removing a section.
+- Using third-party photography or fonts.
+- Modifying the portrait beyond background removal.
+- Deploying or configuring a domain/analytics.
+
+Minor implementation choices (class names, component split, easing within tokens) do not require approval.
+
+---
+
+## 15. Definition of done
+
+A section is done only when:
+
+- It matches its reference or documented deviation.
+- It is responsive at 360–2560px.
+- It is keyboard accessible and reduced-motion complete.
+- It contains only verified content.
+- It has no horizontal overflow or clipping.
+- It performs smoothly.
+- Build and lint pass.
+- Documentation and asset inventory are updated.
+- The owner has reviewed a screenshot or live preview.

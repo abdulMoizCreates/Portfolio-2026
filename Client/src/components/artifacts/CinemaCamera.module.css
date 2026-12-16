@@ -1,0 +1,7 @@
+.camera {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 28px 30px rgba(23, 20, 18, 0.22));
+}

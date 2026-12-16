@@ -1,0 +1,131 @@
+.overlay {
+  position: fixed;
+  z-index: 75;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(70% 55% at 84% 4%, rgba(23, 20, 18, 0.055), transparent 62%),
+    var(--cream-200);
+  padding: calc(var(--header-h) + 1.5rem) var(--gutter) 2rem;
+  overflow-y: auto;
+  animation: menuIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1rem;
+}
+
+.kicker {
+  color: var(--ink-500);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 2rem;
+}
+
+.link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0;
+  font-size: clamp(2.8rem, 12vw, 5.2rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.9;
+  text-transform: none;
+}
+
+.link:hover {
+  color: var(--oxblood-800);
+}
+
+.linkIndex {
+  min-width: 1.6rem;
+  color: var(--oxblood-800);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.linkLabel {
+  display: inline-block;
+}
+
+.linkSerif {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 0.92em;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.bottom {
+  display: grid;
+  gap: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.bottomLabel {
+  color: var(--ink-500);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.bottomLine {
+  max-width: 22ch;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.4rem, 6vw, 2.2rem);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.bottomLine span {
+  color: var(--oxblood-800);
+}
+
+.closeHint {
+  border: 0;
+  background: transparent;
+  color: var(--ink-500);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  padding: 0.25rem;
+}
+
+.closeHint:hover {
+  color: var(--oxblood-800);
+}
+
+@media (min-width: 901px) {
+  .overlay {
+    display: none;
+  }
+}
