@@ -1,4 +1,5 @@
-﻿const { chromium } = require('playwright');
+﻿/* eslint-disable @typescript-eslint/no-require-imports */
+const { chromium } = require('playwright');
 const path = require('node:path');
 
 (async () => {

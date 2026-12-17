@@ -38,7 +38,7 @@ export const timeline: TimelineEntry[] = [
   {
     marker: "Now",
     title: "First Year",
-    detail: "Forman Christian College",
+    detail: "Govt.College For Men Nazimabad",
   },
 ];
 

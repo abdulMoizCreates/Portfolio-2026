@@ -61,7 +61,7 @@ export const projectFilters = [
 
 // Chapter copy from the approved projects reference.
 export const projectsIntro = {
-  index: "06",
+  index: "03",
   label: "My Work",
   kicker: "Featured projects",
   displaySans: "My",

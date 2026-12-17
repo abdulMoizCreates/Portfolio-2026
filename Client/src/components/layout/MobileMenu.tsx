@@ -107,7 +107,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           Let&apos;s create something <span>extraordinary.</span>
         </p>
         <a
-          className="pill-link"
+          className="btn"
           href="#contact"
           onClick={(event) => {
             event.preventDefault();

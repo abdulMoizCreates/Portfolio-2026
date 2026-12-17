@@ -39,7 +39,7 @@ const out = await page.evaluate(async ({ src, cfg }) => {
   c.height = img.naturalHeight;
   const ctx = c.getContext("2d");
   ctx.drawImage(img, 0, 0);
-  const { data, width, height } = ctx.getImageData(0, 0, c.width, c.height);
+  const { data, width } = ctx.getImageData(0, 0, c.width, c.height);
   const lum = (x, y) => {
     const i = (y * width + x) * 4;
     return 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
