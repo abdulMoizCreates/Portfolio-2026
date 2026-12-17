@@ -2,8 +2,8 @@
 
 import { useEffect, useRef } from "react";
 
-import { navigation } from "@/data/navigation";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
+import { navigation } from "@/data/navigation";
 
 import styles from "./MobileMenu.module.css";
 
@@ -75,15 +75,8 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
       aria-modal="true"
       aria-label="Site navigation"
     >
-      <div className={styles.topline}>
-        <span className={styles.kicker}>Portfolio 2026</span>
-        <button type="button" className={styles.closeHint} onClick={onClose}>
-          Close
-        </button>
-      </div>
-
       <nav className={styles.nav} aria-label="Mobile primary">
-        {navigation.map((item, index) => (
+        {navigation.map((item) => (
           <a
             key={item.href}
             href={item.href}
@@ -93,16 +86,16 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
               navigate(item.href);
             }}
           >
-            <span className={styles.linkIndex}>0{index + 1}</span>
-            <span className={styles.linkLabel}>
-              {index === 3 ? <span className={styles.linkSerif}>{item.label}</span> : item.label}
-            </span>
+            {item.id === "contact" ? (
+              <span className={styles.linkSerif}>{item.label}</span>
+            ) : (
+              item.label
+            )}
           </a>
         ))}
       </nav>
 
       <div className={styles.bottom}>
-        <span className={styles.bottomLabel}>The next frame</span>
         <p className={styles.bottomLine}>
           Let&apos;s create something <span>extraordinary.</span>
         </p>

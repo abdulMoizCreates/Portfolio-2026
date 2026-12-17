@@ -1,6 +1,6 @@
 # Development Roadmap — Portfolio 2026
 
-**Status:** Phase 0–3 complete. Implementation awaits owner approval.  
+**Status:** Implementation phases 4–9, 11 and 12 completed for the current editorial redesign (17 December 2026). Remaining blockers are owner-supplied content (project links, contact email, social URLs, confirmed timeline) and optional Phase 8 Experience.  
 **Rule:** Finish and verify one phase before starting the next. Never accumulate broken states.
 
 ---

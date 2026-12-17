@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { useRef } from "react";
 
 import { projects, projectsIntro } from "@/data/projects";
@@ -26,39 +25,24 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
 
       <div className={styles.cardBody}>
-        <div className={styles.cardTop}>
-          <span className={styles.cardIndex}>{project.index}</span>
-          <span className={styles.cardCategory}>{project.categoryLabel}</span>
-        </div>
-
-        <h3 className={styles.cardTitle}>{project.title}</h3>
-        <p className={styles.cardSubtitle}>{project.subtitle}</p>
-        <p className={styles.cardSummary}>{project.summary}</p>
-
-        <div className={styles.cardFoot}>
-          <p className={styles.cardMeta}>
-            {project.year} · {project.role}
-          </p>
-
+        <h3 className={styles.cardTitle}>
           {project.href ? (
             <a
-              className={styles.explore}
+              className={styles.cardLink}
               href={project.href}
               target="_blank"
               rel="noreferrer"
             >
-              Explore Project
-              <ArrowUpRight size={15} strokeWidth={1.6} aria-hidden="true" />
+              {project.title}
             </a>
           ) : (
-            // Destinations are pending owner approval; keep the status
-            // visible and honest instead of shipping a dead link.
-            <span className={styles.pending}>
-              <span className={styles.pendingDot} aria-hidden="true" />
-              Project link coming soon
-            </span>
+            project.title
           )}
-        </div>
+        </h3>
+        <p className={styles.cardSubtitle}>{project.subtitle}</p>
+        <p className={styles.cardMeta}>
+          {project.year} · {project.role}
+        </p>
       </div>
     </article>
   );
@@ -67,25 +51,18 @@ function ProjectCard({ project }: { project: Project }) {
 export function Projects() {
   const scope = useRef<HTMLElement>(null);
   const visible = projects.filter((project) => project.status === "published");
+  const hasPendingLinks = visible.some((project) => !project.href);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const headerTrigger = {
+        const trigger = {
           trigger: scope.current,
           start: "top 74%",
           once: true,
         };
-
-        gsap.from("[data-work-header]", {
-          y: 10,
-          opacity: 0,
-          duration: 0.5,
-          ease: "power3.out",
-          scrollTrigger: headerTrigger,
-        });
 
         gsap.from("[data-work-line]", {
           yPercent: 112,
@@ -93,7 +70,7 @@ export function Projects() {
           stagger: 0.09,
           delay: 0.05,
           ease: "expo.out",
-          scrollTrigger: headerTrigger,
+          scrollTrigger: trigger,
         });
 
         gsap.from("[data-work-copy]", {
@@ -103,7 +80,7 @@ export function Projects() {
           stagger: 0.07,
           delay: 0.12,
           ease: "power3.out",
-          scrollTrigger: headerTrigger,
+          scrollTrigger: trigger,
         });
 
         const grid = scope.current?.querySelector<HTMLElement>("[data-work-grid]");
@@ -144,48 +121,23 @@ export function Projects() {
       aria-labelledby="work-title"
     >
       <div className={cn("container", styles.inner)}>
-        <header className={styles.topRow} data-work-header>
-          <p className={styles.chapterIndex}>
-            <strong>{projectsIntro.index}</strong>
-            <span className={styles.chapterRule} aria-hidden="true" />
-            <span className="label">{projectsIntro.label}</span>
-          </p>
-
-          <p className={styles.count}>
-            <strong>{String(visible.length).padStart(2, "0")}</strong>
-            <span>Selected works</span>
-          </p>
-        </header>
-
         <div className={styles.intro}>
-          <div className={styles.titleCol}>
-            <p className={styles.kicker} data-work-copy>
-              {projectsIntro.kicker}
-            </p>
-
-            <h2 id="work-title" className={styles.display}>
-              <span className={styles.mask}>
-                <span className={cn("displaySans", styles.line)} data-work-line>
-                  {projectsIntro.displaySans}
-                </span>
+          <h2 id="work-title" className={styles.display}>
+            <span className={styles.mask}>
+              <span className={cn("displaySerif", styles.lineLead)} data-work-line>
+                {projectsIntro.headlineLead}
               </span>
-              <span className={cn(styles.mask, styles.maskSerif)}>
-                <span className={cn("displaySerif", styles.line)} data-work-line>
-                  {projectsIntro.displaySerif}
-                </span>
+            </span>
+            <span className={cn(styles.mask, styles.maskFocus)}>
+              <span className={cn("displaySans", styles.lineFocus)} data-work-line>
+                {projectsIntro.headlineFocus}
               </span>
-            </h2>
-          </div>
+            </span>
+          </h2>
 
-          <div className={styles.asideCol}>
-            <p className={styles.bodyRule} data-work-copy>
-              {projectsIntro.body}
-            </p>
-            <p className={styles.noteRow} data-work-copy>
-              <span className={styles.noteDot} aria-hidden="true" />
-              {projectsIntro.note}
-            </p>
-          </div>
+          <p className={styles.body} data-work-copy>
+            {projectsIntro.body}
+          </p>
         </div>
 
         {visible.length === 0 ? (
@@ -196,6 +148,12 @@ export function Projects() {
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>
+        )}
+
+        {visible.length > 0 && hasPendingLinks && (
+          // Destinations are pending owner approval; surface the status once
+          // instead of repeating a dead link on every card.
+          <p className={styles.note}>Project links are coming soon.</p>
         )}
       </div>
     </section>

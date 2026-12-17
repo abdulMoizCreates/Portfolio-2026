@@ -1,8 +1,10 @@
 # Animation Guidelines — Portfolio 2026
 
-**Status:** Canonical motion specification.  
-**Libraries:** GSAP 3.15.1, ScrollTrigger, SplitText, `@gsap/react`, Lenis 1.3.30, React Three Fiber (single scene).  
+**Status:** Canonical motion specification (updated to current implementation, 17 December 2026).  
+**Libraries:** GSAP 3.15.1, ScrollTrigger, SplitText, `@gsap/react`, Lenis 1.3.30. No WebGL scene is active; Three.js packages remain installed but unused.  
 **Related:** `.agents/skills/motion-engineering/SKILL.md`, `.agents/skills/gsap-*`, `.agents/skills/threejs-*`.
+
+**Current motion inventory:** Hero entrance (lead fade, masked name lines, portrait clip reveal, image settle, intro/button fade); section scroll reveals (masked headline lines, copy fades, plate clip-path reveal + image parallax scrub); Projects card stagger; mobile-menu entrance; header/nav/link/button hover states. No ticker, no marquee, no pins, no WebGL.
 
 ---
 
@@ -430,7 +432,7 @@ When `prefers-reduced-motion: reduce`:
 - No pinning, scrub, parallax, auto-marquee, or auto-rotation.
 - No SplitText animation; text is fully visible.
 - No idle float.
-- WebGL renders a single static frame (or the CSS fallback).
+- No WebGL scene is mounted.
 - Opacity transitions may remain under `150ms`, or be removed entirely.
 - Video does not autoplay.
 - Hover states still work (they are user-initiated).
@@ -471,7 +473,7 @@ Every client animation must clean up:
 - Remove `IntersectionObserver`s.
 - Cancel `requestAnimationFrame` loops.
 - Remove pointer/resize listeners.
-- Dispose R3F renderer, geometries, materials, and textures.
+- If WebGL is ever reintroduced, dispose renderer, geometries, materials, and textures.
 - Clear timeouts used for typing or copy feedback.
 
 Checklist:
@@ -499,18 +501,12 @@ Checklist:
 
 ### WebGL
 
-- One canvas, one scene.
-- DPR cap `[1, 1.5]`.
-- No postprocessing.
-- No remote HDRs; build a studio environment with Drei `Environment` + `Lightformer`.
-- Dynamic import; do not load Three.js on first paint.
-- Mount only near the viewport; unmount/dispose when far away.
-- Provide a static fallback.
+- None active in the current direction. Do not reintroduce a canvas without owner approval; if approved, follow the earlier rules: one canvas, DPR cap `[1, 1.5]`, no postprocessing, dynamic import, static fallback, dispose when far offscreen.
 
 ### Budgets
 
 - Motion JS ≤ ~150KB gzipped (GSAP + Lenis + React glue).
-- 3D chunk lazy, ideally ≤ ~250KB gzipped (excluding cached Three.js vendor).
+- No Three.js chunk is loaded (packages unused).
 - No long task > 200ms during load.
 - 60fps on a standard laptop; stable on a mid-range phone.
 - Lighthouse mobile performance ≥ 90 target.

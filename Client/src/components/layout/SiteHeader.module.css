@@ -18,10 +18,6 @@
   background: var(--cream-200);
 }
 
-.header[data-hidden="true"] {
-  transform: translateY(-100%);
-}
-
 .header[data-menu-open="true"] {
   background: transparent;
   border-bottom-color: transparent;

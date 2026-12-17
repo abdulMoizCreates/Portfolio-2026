@@ -25,10 +25,10 @@ Also read `Client/AGENTS.md` for Next.js 16-specific agent rules. The bundled do
 
 ## Current status
 
-- Phase 0 (audit), Phase 1 (skills), and Phase 2 (documentation) are complete.
-- Dependencies are installed and `npm run build` passes.
-- **Do not start frontend implementation until the owner approves the audit and supplies the blocking content listed below.**
-- The next implementation phase is Foundation (fonts, tokens, providers, shell), then Hero.
+- Phases 0–2 (audit, skills, documentation) and the editorial implementation of Hero, About, Skills, Projects and Contact are complete in `Client/`.
+- `npm run build` and `npm run lint` pass; six-viewport, reduced-motion, keyboard and overflow checks pass.
+- The current direction is **muted modernist editorial**: warm paper + oversized mixed type (bold Inter emphasis words, Playfair italic support), full-colour hero portrait kept, colour photography retained, dark ink Contact panel. See `Docs/project/DESIGN-SYSTEM.md`.
+- Remaining blockers are owner-supplied content (project links, email, social URLs, confirmed timeline/stats). Keep those pending rather than inventing them.
 
 ## Workflow
 
@@ -42,7 +42,9 @@ Also read `Client/AGENTS.md` for Next.js 16-specific agent rules. The bundled do
 ## Hard design rules
 
 - Canvas **cream `#EDE6DE`**; text **ink `#171412`**; accent **oxblood `#4F1010`**.
-- Primary typeface **Inter**; secondary **Playfair Display italic** for expressive emphasis only. No third display family.
+- Primary typeface **Inter**; secondary **Playfair Display italic** for expressive support only. No third display family.
+- Emphasis rule: important words bold/large Inter sans; supporting phrases Playfair italic; body plain readable Inter. No micro-labels or decorative clutter.
+- Editorial does not mean monochrome: hero portrait stays full colour and unfiltered; photographs keep colour with only a light unifying grade.
 - Every section has its own composition. Do not repeat the same card grid or floating-object arrangement.
 - Project cards are **straight landscape cards**. Never tilt, rotate, or overlap them confusingly.
 - Glass only on physical artifacts, max two per viewport. No global glassmorphism.
@@ -54,8 +56,8 @@ Also read `Client/AGENTS.md` for Next.js 16-specific agent rules. The bundled do
 
 - Do not add a second animation library, icon library, or state manager.
 - GSAP + ScrollTrigger + SplitText + `@gsap/react` + Lenis; one registration, one Lenis instance.
-- Only one WebGL canvas (the Visual Design chrome ring), lazy-loaded and disposed.
-- Server components by default; `"use client"` only for interaction/motion/WebGL.
+- No WebGL canvas is active in the current direction; do not add one without owner approval.
+- Server components by default; `"use client"` only for interaction/motion.
 - No backend, database, auth, CMS, deployment, or analytics without approval.
 - Do not modify `next.config.ts` or the Turbopack/Tailwind pipeline blindly.
 - Use `next/image`, local optimized assets, and the documented asset taxonomy.

@@ -1,6 +1,6 @@
 # Architecture — Portfolio 2026
 
-**Status:** Proposed architecture for implementation.  
+**Status:** Implemented architecture (updated 17 December 2026).  
 **Framework:** Next.js 16.5.1 App Router, React 19.3.1, TypeScript strict.  
 **Rendering model:** Statically prerendered single page with client-side islands for motion and interaction.  
 **Backend:** None. `server/` remains untouched.
@@ -9,12 +9,12 @@
 
 ## 1. Architectural principles
 
-1. **Static first.** All content is known at build time. The page should prerender as static HTML.
-2. **Client islands, not a client page.** Only components that need scroll, pointer, menu state, or WebGL become client components.
+1. **Static first.** All content is known at build time. The page prerenders as static HTML.
+2. **Client islands, not a client page.** Only components that need scroll, menu state, or `useGSAP` become client components.
 3. **Content separate from presentation.** Personal facts, projects, and skills live in typed data modules.
 4. **One motion system.** GSAP + ScrollTrigger + Lenis, registered once. No second animation library.
-5. **One 3D moment.** A single lazy-loaded chrome ring. Everything else is DOM/CSS/SVG.
-6. **Scene-specific composition.** Complex layouts use CSS Modules; simple layout/type uses Tailwind utilities.
+5. **No WebGL in the current direction.** The earlier chrome-ring / skill-scene artifacts were removed in favour of straight photographic plates. `three`, `@react-three/fiber`, `@react-three/drei` remain installed but unused; do not remount a canvas without owner approval.
+6. **Scene-specific composition.** Layouts live in CSS Modules per section; shared tokens and a small shared class set live in `globals.css`.
 7. **Assets are local and inventoried.** No runtime dependency on random image hosts.
 8. **Accessible by construction.** Semantics and reduced-motion behavior are part of the component API, not an afterthought.
 9. **Preserve the working Next.js/Tailwind pipeline.** Do not replace `next.config.ts` or the Turbopack CSS rule.
@@ -36,92 +36,40 @@ Client/
 │       └── og/
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx              # fonts, metadata, providers, header/footer shell
-│   │   ├── page.tsx                # composes the sections
-│   │   ├── globals.css             # Tailwind import, tokens, base, grain, utilities
-│   │   └── not-found.tsx           # optional branded 404
+│   │   ├── layout.tsx              # fonts, metadata, provider, header, grain
+│   │   ├── page.tsx                # composes Hero, About, Skills, Projects, Contact
+│   │   └── globals.css             # Tailwind import, tokens, shared classes, grain
 │   ├── components/
 │   │   ├── layout/
-│   │   │   ├── SiteHeader.tsx
-│   │   │   ├── MobileMenu.tsx
-│   │   │   ├── SiteFooter.tsx
+│   │   │   ├── SiteHeader.tsx / .module.css
+│   │   │   ├── MobileMenu.tsx / .module.css
 │   │   │   └── SkipLink.tsx
 │   │   ├── providers/
 │   │   │   └── SmoothScrollProvider.tsx
 │   │   ├── primitives/
-│   │   │   ├── Button.tsx
-│   │   │   ├── TextLink.tsx
-│   │   │   ├── ChapterMarker.tsx
-│   │   │   ├── Label.tsx
-│   │   │   ├── Hairline.tsx
-│   │   │   ├── Sparkle.tsx
-│   │   │   ├── OrbitLine.tsx
-│   │   │   ├── SectionShell.tsx
-│   │   │   └── Reveal.tsx
+│   │   │   └── AmMonogram.tsx
 │   │   ├── artifacts/
-│   │   │   ├── AmMonogram.tsx
-│   │   │   ├── IconTile.tsx
-│   │   │   ├── ToolGlyphs.tsx
-│   │   │   ├── GlassPanel.tsx
-│   │   │   ├── CodeWindow.tsx
-│   │   │   ├── TerminalCard.tsx
-│   │   │   ├── BrowserFrame.tsx
-│   │   │   ├── TechStackBar.tsx
-│   │   │   ├── FilmStrip.tsx
-│   │   │   ├── PaletteCard.tsx
-│   │   │   ├── ColorWheel.tsx
-│   │   │   └── GrainOverlay.tsx
+│   │   │   ├── GrainOverlay.tsx
+│   │   │   └── SocialGlyphs.tsx
 │   │   ├── sections/
-│   │   │   ├── Hero/
-│   │   │   │   ├── Hero.tsx
-│   │   │   │   ├── HeroPortrait.tsx
-│   │   │   │   ├── HeroTimeline.tsx
-│   │   │   │   └── Hero.module.css
-│   │   │   ├── About/
-│   │   │   │   ├── About.tsx
-│   │   │   │   ├── AboutArt.tsx
-│   │   │   │   ├── InterestsRail.tsx
-│   │   │   │   └── About.module.css
-│   │   │   ├── Skills/
-│   │   │   │   ├── Skills.tsx
-│   │   │   │   ├── SkillRail.tsx
-│   │   │   │   ├── SkillChapter.tsx
-│   │   │   │   ├── DevelopmentScene.tsx
-│   │   │   │   ├── VisualDesignScene.tsx
-│   │   │   │   ├── VideoEditingScene.tsx
-│   │   │   │   ├── AiFilmmakingScene.tsx
-│   │   │   │   └── Skills.module.css
-│   │   │   ├── Projects/
-│   │   │   │   ├── Projects.tsx
-│   │   │   │   ├── ProjectRail.tsx
-│   │   │   │   ├── ProjectCard.tsx
-│   │   │   │   └── Projects.module.css
-│   │   │   ├── Experience/
-│   │   │   │   └── Experience.tsx   # only if confirmed content exists
-│   │   │   ├── Contact/
-│   │   │   │   ├── Contact.tsx
-│   │   │   │   └── Contact.module.css
-│   │   │   └── Footer/
-│   │   │       └── Footer.tsx
-│   │   └── three/
-│   │       ├── ChromeRing.tsx       # client-only, dynamic import
-│   │       └── ChromeRingFallback.tsx
+│   │   │   ├── Hero/      (Hero.tsx, Hero.module.css)
+│   │   │   ├── About/     (About.tsx, About.module.css)
+│   │   │   ├── Skills/    (Skills.tsx, Skills.module.css)
+│   │   │   ├── Projects/  (Projects.tsx, Projects.module.css)
+│   │   │   └── Contact/   (Contact.tsx, Contact.module.css)
 │   ├── data/
 │   │   ├── profile.ts
 │   │   ├── navigation.ts
 │   │   ├── skills.ts
 │   │   ├── projects.ts
-│   │   ├── experience.ts
-│   │   ├── socials.ts
-│   │   └── seo.ts
+│   │   └── socials.ts
 │   ├── lib/
 │   │   ├── gsap.ts
 │   │   ├── motion.ts
-│   │   ├── cn.ts
-│   │   └── format.ts
+│   │   └── cn.ts
 │   └── types/
 │       └── content.ts
-├── qa/                              # local Playwright scripts/screenshots (not shipped)
+├── qa/                              # local Playwright scripts/screenshots (not committed)
 ├── next.config.ts                   # preserve existing Turbopack + cache settings
 ├── package.json
 └── tsconfig.json
@@ -129,10 +77,10 @@ Client/
 
 ### Notes
 
-- Co-locate CSS Modules with the scene they style.
+- Co-locate CSS Modules with the section they style.
 - No generic `components/ui` barrel. Import directly to keep dependencies obvious.
-- Keep `artifacts/` for reusable physical objects; keep scene-only art inside the section folder if it is not reused.
-- `qa/` should be ignored by Git or clearly marked local-only.
+- Keeping the root lean: no unused artifacts, primitives, or section folders.
+- `qa/` is local-only and is cleaned up after review.
 
 ---
 
@@ -140,31 +88,22 @@ Client/
 
 ### Server components (default)
 
-- `app/layout.tsx`
-- `app/page.tsx`
-- Static copy blocks and data imports
-- SEO/metadata
-- Footer (unless it needs scroll state)
+- `app/layout.tsx`, `app/page.tsx`
+- `SkipLink`, `AmMonogram`, `GrainOverlay`, `SocialGlyphs` (pure SVG/static)
 
 ### Client components (`"use client"`)
 
-- `SiteHeader` (scroll direction, menu)
-- `MobileMenu` (focus trap, Escape)
-- `SmoothScrollProvider` (Lenis)
-- `Hero` (load timeline, pointer parallax)
-- `About` (scroll reveals, terminal line cycling)
-- `Skills` scenes (scroll-linked artifacts, interactions)
-- `ProjectRail` (filter, drag, arrows, progress)
-- `Contact` (copy email, reveal)
-- `ChromeRing` (WebGL)
-- Anything using `useGSAP`, browser APIs, or state
+- `SiteHeader` (active-section observer, scroll state, menu state)
+- `MobileMenu` (focus trap, Escape, scroll lock)
+- `SmoothScrollProvider` (Lenis + ScrollTrigger sync)
+- `Hero`, `About`, `Skills`, `Projects`, `Contact` (GSAP entrances / parallax / scroll-to)
+- `lib/gsap.ts` (plugin registration module)
 
 ### Boundary discipline
 
 - Do not mark the whole page `"use client"`.
 - Do not pass functions or GSAP instances across the server/client boundary.
-- Data modules must be serialisable plain objects.
-- `ChromeRing` uses `dynamic(() => import("@/components/three/ChromeRing"), { ssr: false })` inside a client wrapper.
+- Data modules are serialisable plain objects.
 
 ### Next.js 16 notes
 
@@ -274,66 +213,39 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 ### CSS Modules vs utilities
 
 - Use utilities for: grids, flex, gaps, padding, font sizes, colours, simple borders.
-- Use CSS Modules for: hero type overlap, orbit geometry, glass slab stacks, film strip curves, poster collages, project rail transforms, masking.
+- Use CSS Modules for: hero split and masked type, portrait reveal, plate clip-path/parallax, card hovers, mobile menu overlay, section-specific grids.
 - Do not mix three styling approaches (no styled-components, no SCSS, no inline style objects for static styling). Inline styles are acceptable only for dynamic transforms driven by JS.
 
 ### Class naming
 
-- CSS Modules: semantic camelCase (`.heroStage`, `.orbitLine`, `.monolithStack`).
-- Global utilities: use Tailwind.
-- Data attributes for JS hooks: `data-hero-name`, `data-monolith`, `data-reveal`. Do not use styling classes as JS selectors.
+- CSS Modules: semantic camelCase (`.portraitFrame`, `.titleSerif`, `.cardMedia`).
+- Shared classes in `globals.css`: `.container`, `.btn`, `.displaySans`, `.displaySerif`, `.grain-overlay`, `.skip-link`.
+- Data attributes for JS hooks: `data-hero-line`, `data-about-copy`, `data-skill-plate`, `data-project-card`. Do not use styling classes as JS selectors.
 
 ---
 
 ## 6. Component contracts
 
-### `SectionShell`
+### `SiteHeader`
 
-- Renders `<section id>`, optional chapter marker, optional `aria-labelledby`.
-- Handles consistent vertical padding and max-width.
-- Does not own animation.
+- Fixed header; `data-scrolled` toggles the cream backdrop once `scrollY > 24`.
+- Tracks the active section with an `IntersectionObserver` over `[data-section]` and sets `aria-current="location"`.
+- Anchors call `preventDefault()` and use `scrollTo()` from `SmoothScrollProvider` (Lenis when motion is allowed, instant fallback under reduced motion).
+- Menu button swaps `Menu`/`X` icons, sets `aria-expanded`/`aria-controls`, and closes on desktop breakpoint change.
 
-### `Button`
+### `MobileMenu`
 
-- Polymorphic (`button` or `a`).
-- Variants: `primary`, `ghost`, `icon`.
-- Requires accessible label for icon-only usage.
-- Forwards ref.
+- Rendered only while open (`role="dialog"`, `aria-modal`).
+- Locks body scroll, stops Lenis, focuses the first link, traps Tab/Shift+Tab, closes on Escape.
+- Cleanup restores overflow and restarts Lenis; `SiteHeader.closeMenu` returns focus to the trigger.
+- Navigation links use bold sans; Contact is Playfair italic.
 
-### `IconTile`
+### Section components (`Hero`, `About`, `Skills`, `Projects`, `Contact`)
 
-- Props: `glyph`, `label` (for accessible name if meaningful), `size`, `depth`, `className`.
-- Renders decorative tile by default (`aria-hidden`), unless it links somewhere.
-- No continuous animation; hover lift only.
-
-### `CodeWindow`
-
-- Props: filename, tree, code lines, status.
-- Code is rendered as real text in a `<pre>`/`<code>` with `aria-label`.
-- Syntax highlighting uses spans with token classes; no heavy highlighter dependency.
-- Typing animation must not hide the full text from assistive tech; provide a visually hidden full version or animate only once after mount.
-
-### `FilmStrip`
-
-- Props: frames (src/alt), direction, curve, speed.
-- CSS/SVG frame geometry; frames are `<Image>` or decorative if no meaningful content.
-- Pauses when offscreen and under reduced motion.
-
-### `ChromeRing`
-
-- Client-only, lazy.
-- Props: `className`, `reducedMotionFallback`.
-- Owns renderer lifecycle and disposal.
-- Pauses `frameloop` when offscreen.
-- Accessible description via a surrounding `<figure>` and caption; canvas `aria-hidden`.
-
-### `ProjectRail`
-
-- Receives published projects.
-- Handles filter state, arrow navigation, drag/scroll, keyboard.
-- Provides a visible progress indicator and `aria-live` count.
-- No tilt/rotation.
-- Empty state is a clear message, not fake cards.
+- Each owns its layout CSS Module and a scoped `useGSAP` block wrapped in `gsap.matchMedia()`.
+- Reveals (masked lines, fades, clip-path plates) fire once on scroll; image parallax scrubs within the section.
+- Under reduced motion, `matchMedia` skips all tweens so the final layout renders immediately.
+- `Contact` is the closing `<footer id="contact">`; the other four sit inside `<main>`.
 
 ---
 
@@ -370,9 +282,7 @@ Import from this module everywhere. Never register plugins twice.
 
 ### 3D
 
-- Only `ChromeRing`.
-- Dynamic import, IntersectionObserver mount, DPR cap, no postprocessing.
-- Unmount/dispose when far offscreen or on reduced motion.
+- **None active.** The previous chrome ring and custom skill scenes were removed; Three.js packages remain installed but are not imported anywhere. Do not add another canvas without approval.
 
 Full conventions: `Docs/project/ANIMATION-GUIDELINES.md`.
 
@@ -386,7 +296,7 @@ Full conventions: `Docs/project/ANIMATION-GUIDELINES.md`.
 - `next/image` for raster; inline SVG for marks and linework.
 - Reference images stay in `Docs/UI-images/` and are never served.
 - Licence/source log in `Docs/project/ASSET-INVENTORY.md`.
-- The portrait source copy is `public/assets/portrait/abdul-moiz-portrait-source.png`; the final optimized cutout will replace it in usage, not overwrite the source without approval.
+- The portrait source copy is `public/assets/portrait/abdul-moiz-portrait-source.png`; `abdul-moiz-portrait.webp` is the transparent derivative used in the hero (full colour). Never overwrite the source.
 
 ---
 
@@ -394,12 +304,9 @@ Full conventions: `Docs/project/ANIMATION-GUIDELINES.md`.
 
 Use local React state only:
 
-- Mobile menu open/closed.
-- Active skill chapter (if a rail highlights the current scene).
-- Project filter.
-- Project rail progress/index.
-- Copy-email confirmation.
-- WebGL availability/reduced-motion.
+- Mobile menu open/closed (`SiteHeader`).
+- Header scrolled flag and active section id.
+- Scroll lock / focus management inside `MobileMenu`.
 
 No Redux, Zustand, Jotai, or React Query. There is no server data to cache.
 
@@ -438,7 +345,7 @@ If a value must be shared across distant components (e.g. Lenis instance), use a
 
 - Static page, minimal client hydration.
 - GSAP + ScrollTrigger + SplitText bundled once; no duplicate imports.
-- Three.js/Drei in a separate dynamic chunk.
+- Three.js/Drei are not imported in the current build (no WebGL canvas).
 - Lucide icons imported individually (`import { ArrowUpRight } from "lucide-react"`).
 - Images: AVIF/WebP, `sizes`, lazy except hero.
 - Fonts: two families, latin subset, `display: swap`.
@@ -453,10 +360,9 @@ Targets: Lighthouse mobile ≥90, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms.
 
 ## 13. Error and fallback strategy
 
-- If JS fails, the page must still show all content in its final state. Avoid CSS that permanently hides elements until JS runs.
-- If WebGL fails, show `ChromeRingFallback` (CSS chrome) or a static composition.
-- If `backdrop-filter` is unsupported, glass becomes a translucent solid panel.
-- If images fail, show a neutral tonal background and alt text; layout must not collapse.
+- If JS fails, the page must still show all content in its final state. Animations use `gsap.from()` only after mount; nothing is hidden by CSS awaiting JS.
+- No WebGL to fail over; if one is reintroduced later it needs a static fallback.
+- If images fail, the `cream-300` mat and alt text remain; layout does not collapse.
 - Empty projects state: a clear message, not fabricated cards.
 - Contact email unavailable: hide the action rather than shipping a broken link.
 - 404 page: simple branded return link.

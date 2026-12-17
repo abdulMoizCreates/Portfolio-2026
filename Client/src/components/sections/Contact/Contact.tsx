@@ -39,23 +39,14 @@ export function Contact() {
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const trigger = {
           trigger: scope.current,
-          start: "top 70%",
+          start: "top 72%",
           once: true,
         };
-
-        gsap.from("[data-contact-meta]", {
-          y: 8,
-          opacity: 0,
-          duration: 0.5,
-          ease: "power3.out",
-          scrollTrigger: trigger,
-        });
 
         gsap.from("[data-contact-line]", {
           yPercent: 112,
           duration: 1.05,
           stagger: 0.1,
-          delay: 0.06,
           ease: "expo.out",
           scrollTrigger: trigger,
         });
@@ -64,8 +55,8 @@ export function Contact() {
           y: 20,
           opacity: 0,
           duration: 0.7,
-          stagger: 0.07,
-          delay: 0.26,
+          stagger: 0.08,
+          delay: 0.22,
           ease: "power3.out",
           scrollTrigger: trigger,
         });
@@ -85,28 +76,19 @@ export function Contact() {
       aria-labelledby="contact-title"
     >
       <div className={cn("container", styles.inner)}>
-        <div className={styles.meta} data-contact-meta>
-          <span className={styles.metaLabel}>04 / Contact</span>
-          <span className={styles.metaRule} aria-hidden="true" />
-          <span className={styles.metaStatus}>
-            <span className={styles.metaDot} aria-hidden="true" />
-            {profile.availability}
-          </span>
-        </div>
-
         <h2 id="contact-title" className={styles.headline}>
           <span className={styles.mask}>
-            <span className={styles.line} data-contact-line>
+            <span className={cn("displaySerif", styles.lineLead)} data-contact-line>
               {profile.contactHeadline}
             </span>
           </span>
           <span className={styles.mask}>
-            <span className={styles.line} data-contact-line>
+            <span className={cn("displaySerif", styles.lineLead)} data-contact-line>
               {profile.contactHeadlineLineTwo}
             </span>
           </span>
-          <span className={styles.mask}>
-            <span className={cn(styles.line, styles.lineSerif)} data-contact-line>
+          <span className={cn(styles.mask, styles.maskFocus)}>
+            <span className={cn("displaySans", styles.lineFocus)} data-contact-line>
               {profile.contactHeadlineEmphasis}
             </span>
           </span>
@@ -183,12 +165,10 @@ export function Contact() {
         </div>
 
         <div className={styles.bottom} data-contact-fade>
-          <p className={styles.copyright}>
-            <span className={styles.labelSquare} aria-hidden="true" />©{" "}
-            {profile.copyrightYear} {profile.name}. All rights reserved.
+          <p>
+            © {profile.copyrightYear} {profile.name}. All rights reserved.
           </p>
-
-          <p className={styles.note}>{profile.footerNote}</p>
+          <p>{profile.footerNote}</p>
         </div>
       </div>
     </footer>

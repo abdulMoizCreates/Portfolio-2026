@@ -26,22 +26,12 @@ export type Capability = {
   detail: string;
 };
 
-export type Feature = {
-  title: string;
-  detail: string;
-};
-
 export type SkillChapter = {
   id: "development" | "visual-design" | "video-editing" | "ai-filmmaking";
-  index: string;
-  navLabel: string;
-  kicker: string;
-  displaySans: string;
-  displaySerif: string;
+  headlineLead: string;
+  headlineFocus: string;
   body: string;
-  ctaLabel: string;
   capabilities: Capability[];
-  features: Feature[];
 };
 
 export type Project = {

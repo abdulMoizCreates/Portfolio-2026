@@ -61,11 +61,7 @@ export const projectFilters = [
 
 // Chapter copy from the approved projects reference.
 export const projectsIntro = {
-  index: "03",
-  label: "My Work",
-  kicker: "Featured projects",
-  displaySans: "My",
-  displaySerif: "Projects",
+  headlineLead: "My",
+  headlineFocus: "Projects",
   body: "A selection of ideas, products and creative work I've built.",
-  note: "Turning ideas into impactful solutions.",
 } as const;

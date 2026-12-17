@@ -1,7 +1,7 @@
 "use client";
 
-import { Menu } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
@@ -71,6 +71,11 @@ export function SiteHeader() {
     window.setTimeout(() => scrollTo(href), 40);
   };
 
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuButtonRef.current?.focus();
+  }, []);
+
   return (
     <>
       <header
@@ -122,14 +127,18 @@ export function SiteHeader() {
             aria-label={menuOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
-            onClick={() => setMenuOpen((value) => !value)}
+            onClick={() => (menuOpen ? closeMenu() : setMenuOpen(true))}
           >
-            <Menu size={20} strokeWidth={1.5} aria-hidden="true" />
+            {menuOpen ? (
+              <X size={20} strokeWidth={1.5} aria-hidden="true" />
+            ) : (
+              <Menu size={20} strokeWidth={1.5} aria-hidden="true" />
+            )}
           </button>
         </div>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenu open={menuOpen} onClose={closeMenu} />
     </>
   );
 }

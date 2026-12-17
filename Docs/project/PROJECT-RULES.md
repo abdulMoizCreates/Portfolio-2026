@@ -19,8 +19,8 @@
 
 | Topic | Source |
 | --- | --- |
-| Personal facts | `Docs/data/about.json` + owner confirmation |
-| Visual references | `Docs/UI-images/` |
+| Personal facts | `src/data/profile.ts` + owner confirmation (original `Docs/data/about.json` was removed) |
+| Visual references | `Docs/UI-images/` + `Docs/Inspirations/` |
 | Design tokens | `Docs/project/DESIGN-SYSTEM.md` |
 | Architecture | `Docs/project/ARCHITECTURE.md` |
 | Motion | `Docs/project/ANIMATION-GUIDELINES.md` |
@@ -48,36 +48,37 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 ### Typography
 
-- Primary: **Inter**. Secondary: **Playfair Display italic** for expressive emphasis.
+- Primary: **Inter**. Secondary: **Playfair Display italic** for expressive support only.
 - No third display family.
 - Monospace only inside code/terminal artifacts.
-- One italic serif phrase per headline, not every headline.
+- **Emphasis rule:** important words are bold, large Inter sans (weight 800); supporting phrases are italic Playfair serif; body paragraphs are plain, readable Inter sans. One serif-italic supporting phrase per headline.
 - Display type must be real text, never an image.
 - Body copy at least 16px on mobile.
 - Keep body line length ≤68ch.
+- No micro-labels, overlines, counters, or uppercase captions beyond the button style and navigation.
 
 ### Colour
 
 - Canvas: cream `#EDE6DE`.
 - Text/dark: ink `#171412`.
 - Accent: oxblood `#4F1010`.
-- No blue, purple, teal, green, neon, rainbow gradients, or second accent.
+- Editorial does **not** mean black and white: keep colour photography, and keep the hero portrait full colour and unfiltered. Apply at most a light unifying grade to plates.
+- No blue, purple, teal, green, neon, rainbow gradients, or second accent introduced by UI (photography may contain natural colour).
 - Oxblood occupies roughly 3–7% of a viewport.
-- Do not introduce a dark theme or colour mode without approval.
+- Do not introduce a dark theme or colour mode without approval; the dark Contact panel is the single approved dark surface.
 
 ### Composition
 
 - Every section must have its own composition. Do not repeat the same card arrangement or floating-object pattern.
-- Project cards are straight. No tilt, rotation, or confusing overlap.
-- Glass only on physical artifacts, max two per viewport.
+- Project cards are straight landscape cards. No tilt, rotation, or confusing overlap.
+- No decorative glass panels, orbiting lines, floating tiles, or chrome artifacts.
 - Use generous whitespace; do not fill empty space with decorative cards.
-- Chapter numbers only where content is genuinely sequential.
-- No generic gradient blobs, emoji icons, floating badges, or SaaS-style feature grids.
+- Chapter numbers, kickers and decorative rules are not used; only essential content remains.
 
 ### Motion
 
 - GSAP is the only animation engine. No Framer Motion, AOS, Locomotive Scroll, or CSS animation libraries.
-- One Lenis instance. One WebGL canvas. No scroll hijacking of the whole page.
+- One Lenis instance. No WebGL canvas is active in the current direction; do not add one without approval. No scroll hijacking of the whole page.
 - Respect `prefers-reduced-motion`.
 - If the page is not beautiful with animation off, fix the static design.
 
@@ -108,7 +109,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 ### Components
 
-- Keep components focused. Extract artifacts (`CodeWindow`, `FilmStrip`, `IconTile`) when reused or when JSX exceeds ~150 lines.
+- Keep components focused. Extract reusable presentational pieces (grain overlay, monogram, glyphs) into `components/artifacts` or `components/primitives`; keep section-only markup inside the section.
 - Props are explicit and typed. Avoid sprawling `...props` unless wrapping a primitive.
 - Use `forwardRef` where a primitive needs a DOM ref.
 - Use semantic HTML first; ARIA only when necessary.
@@ -119,7 +120,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 ### Styling
 
 - Tailwind 4 utilities for layout, spacing, type, colour.
-- CSS Modules for complex art-directed geometry (hero overlap, glass stacks, film curves, poster collages).
+- CSS Modules for section-specific composition (hero split, masked type, plate parallax, card grid, mobile overlay).
 - Tokens live in `globals.css`; do not hardcode hex values in components.
 - Use `clamp()` for fluid type and spacing.
 - No SCSS, styled-components, Emotion, or CSS-in-JS runtime.
@@ -136,7 +137,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 | Type | Convention | Example |
 | --- | --- | --- |
-| Components | PascalCase | `ProjectRail.tsx` |
+| Components | PascalCase | `ProjectCard.tsx` |
 | Hooks | `use` + PascalCase | `useReducedMotion.ts` |
 | Data modules | camelCase | `projects.ts` |
 | CSS Modules | camelCase classes | `.projectRail` |
@@ -208,11 +209,11 @@ Required breakpoints:
 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560
 ```
 
-- No horizontal overflow at 360px. The project rail is the only intentional horizontal region.
+- No horizontal overflow at 360px. Projects use a flat grid (3 → 2 → 1 columns), not a horizontal rail.
 - Recompose, do not shrink.
-- Mobile hero uses the symmetric reference; desktop uses the asymmetric reference.
-- Move side rails below copy on tablet/mobile.
-- Reduce decorative artifacts when they crowd content.
+- Hero: desktop uses the asymmetric text/portrait split with the portrait flush right; below 900px it stacks name → portrait → intro.
+- Move side content below copy on tablet/mobile.
+- Simplify plates or spacing when content crowds.
 - Touch targets ≥44×44px.
 - Sticky header must not cover anchors.
 - Test with browser zoom at 200%.
@@ -241,13 +242,13 @@ Required breakpoints:
 
 - Static page; keep client components small.
 - No duplicate libraries.
-- Dynamic import for Three.js and the chrome scene.
-- Lazy-load offscreen imagery.
+- No Three.js/WebGL chunk is loaded in the current build.
+- Lazy-load offscreen imagery; keep the hero portrait as the only prioritized image.
 - Two font families, latin subset, `display: swap`.
 - No huge PNGs, no unoptimized video, no remote runtime assets.
 - Grain via SVG filter or small tile.
 - Limit `backdrop-filter` to small glass surfaces.
-- Budget: initial JS ≤ ~250KB gzipped (excluding lazy 3D), 3D chunk lazy, images within inventory ceilings.
+- Budget: initial JS ≤ ~250KB gzipped, images within inventory ceilings.
 - Targets: Lighthouse mobile ≥90, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms.
 - Test with 4× CPU throttling and Fast 3G.
 

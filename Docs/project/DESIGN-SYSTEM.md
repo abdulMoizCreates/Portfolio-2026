@@ -1,22 +1,16 @@
 # Design System — Portfolio 2026
 
-**Status:** Canonical. Changes require owner approval.  
-**Source:** Sampled from `Docs/UI-images/` and the master brief.  
-**Implementation home:** `Client/src/app/globals.css` (design tokens), CSS Modules (scene composition), Tailwind utilities (layout and type).
+**Status:** Canonical. Reflects the implemented editorial direction (updated 17 December 2026).  
+**Sources:** `Docs/UI-images/` (section references) and `Docs/Inspirations/` (editorial art direction).  
+**Implementation home:** `Client/src/app/globals.css` (tokens, shared classes), CSS Modules per section.
 
 ---
 
 ## 1. Design intent
 
-The system combines:
-
-- **Swiss modernism** — rigorous grid, hairlines, asymmetry, typographic scale, whitespace.
-- **Editorial art direction** — chapter numbers, pull quotes, serif italic interruptions, printed-matter texture.
-- **Cinematic atmosphere** — grain, soft directional light, glass, chrome, film strips, deep oxblood.
-- **Tactile physicality** — objects cast long soft shadows and feel placed, not pasted.
-- **Restraint** — one accent, two typefaces, a small set of motifs repeated with discipline.
-
-The design is warm and human, not cold-minimal. It is premium without gold, gloss, or neon.
+- **Muted modernist editorial** — generous whitespace, oversized mixed typography, straight landscape media, no decorative clutter.
+- **Editorial is not monochrome** — warm cream paper and ink typography carry the frame, but colour photography, the full-colour portrait and the oxblood accent supply the life. Never make the whole page black and white.
+- **Restraint** — one accent, two typefaces, one grain overlay, very few labels. Remove anything that does not help the visitor read or navigate.
 
 ---
 
@@ -27,65 +21,50 @@ The design is warm and human, not cold-minimal. It is premium without gold, glos
 | Token | Hex | Role |
 | --- | --- | --- |
 | `--cream-50` | `#F8F3EC` | Highest highlight, paper edge |
-| `--cream-100` | `#F3ECE4` | Light panel |
+| `--cream-100` | `#F3ECE4` | Button text, light text on ink |
 | `--cream-200` | `#EDE6DE` | **Canonical page canvas** |
-| `--cream-300` | `#E4DAD0` | Inset panel, soft rule fill |
-| `--cream-400` | `#D8CCC0` | Deeper paper, image mat |
-| `--ink-950` | `#121010` | Deepest black, video/contact panel |
-| `--ink-900` | `#171412` | **Canonical text / dark surface** |
-| `--ink-800` | `#1D1A18` | Secondary dark |
-| `--ink-700` | `#2A2724` | Charcoal card |
-| `--ink-600` | `#3A3632` | Dark neutral |
-| `--ink-500` | `#55504B` | Secondary body text |
-| `--grey-400` | `#8A827A` | Muted text, metadata |
-| `--grey-300` | `#B5ACA2` | Disabled, hairlines on dark |
-| `--oxblood-900` | `#3E0D0C` | Deepest accent, shadow |
+| `--cream-300` | `#E4DAD0` | Media mat, inset panel |
+| `--cream-400` | `#D8CCC0` | Deeper paper (palette reserve) |
+| `--ink-950` | `#121010` | Deepest black (palette reserve) |
+| `--ink-900` | `#171412` | **Canonical text / dark Contact surface** |
+| `--ink-800` | `#1D1A18` | Secondary dark (reserve) |
+| `--ink-700` | `#2A2724` | Header links, button hover |
+| `--ink-600` | `#3A3632` | Body copy |
+| `--ink-500` | `#55504B` | Secondary body text, leads, metadata |
+| `--grey-400` | `#8A827A` | Muted reserve |
+| `--grey-300` | `#B5ACA2` | Disabled reserve |
+| `--oxblood-900` | `#3E0D0C` | Accent shadow (reserve) |
 | `--oxblood-800` | `#4F1010` | **Canonical accent** |
-| `--oxblood-700` | `#5E1612` | Hover/active |
-| `--oxblood-600` | `#6E1C17` | Small emphasis text on cream |
-| `--sand-500` | `#A98F78` | Very sparing earthy warmth |
-| `--sand-400` | `#C0AC95` | Hover warmth, illustration tone |
+| `--oxblood-700` | `#5E1612` | Accent hover (reserve) |
+| `--oxblood-600` | `#6E1C17` | Focus ring on cream |
+| `--sand-500` | `#A98F78` | Warm reserve |
+| `--sand-400` | `#C0AC95` | Serif lead lines on dark Contact |
 
-### Functional colours
+### Functional tokens
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--line` | `rgba(23, 20, 18, 0.14)` | Hairlines on cream |
-| `--line-strong` | `rgba(23, 20, 18, 0.28)` | Strong rules, active underline |
-| `--line-inverse` | `rgba(237, 230, 222, 0.18)` | Hairlines on dark |
-| `--glass-light` | `rgba(255, 255, 255, 0.34)` | Glass on cream/photo |
-| `--glass-dark` | `rgba(18, 16, 15, 0.42)` | Glass on dark/photo |
+| `--line` | `rgba(23, 20, 18, 0.12)` | Hairlines on cream |
 | `--focus` | `#6E1C17` | Focus ring on cream |
 | `--focus-inverse` | `#F3ECE4` | Focus ring on dark |
-| `--danger` | `#8C2A22` | Form errors (future) |
+| `--gutter` | `clamp(1.25rem, 4vw, 4.5rem)` | Page inset |
+| `--section-y` | `clamp(4.5rem, 7vw, 8rem)` | Section rhythm |
+| `--header-h` | `clamp(4rem, 4.8vw, 5.25rem)` | Fixed header height |
+| `--max-width` | `1600px` | Max content width |
 
 ### Usage rules
 
 - Canvas is **cream**, never pure white or neutral grey.
-- Body text is `ink-900` or `ink-500`; never pure `#000`.
-- Oxblood is an accent: strips, rules, dots, one italic phrase, progress fills, hover states. It should occupy roughly 3–7% of any viewport.
+- Body text is `ink-600`; leads and metadata `ink-500`; headlines `ink-900`.
+- Oxblood is an accent only: hero dot, selection, focus, link hover, mobile-menu emphasis. Roughly 3–7% of a viewport.
 - No blue, teal, purple, green, neon, or multi-stop rainbow gradients.
-- Sand is optional and must not become a second accent. Use only in photography grading or one small detail.
-- Dark sections are justified only for cinematic contrast (e.g. a single contact panel or the inside of a code/edit window). Do not alternate light/dark every section.
+- **Photography keeps its colour.** Plates use a light unifying grade (`saturate(0.72–0.82) sepia(0.08) contrast(1.03) brightness(0.96)`), lifting back toward full colour on hover for project covers.
+- The **hero portrait is full colour, unfiltered**. Never grayscale the portrait.
+- Dark surface is reserved for the closing **Contact** section only (flat `ink-900`, no gradients).
 
-### Dark surface recipe
+### Grain
 
-```css
-background:
-  radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.06), transparent 55%),
-  linear-gradient(160deg, #211D1B 0%, #171412 55%, #121010 100%);
-color: var(--cream-100);
-border: 1px solid rgba(255,255,255,.08);
-```
-
-Use sparingly. The default page remains cream.
-
-### Grain and texture
-
-- Global grain: SVG `feTurbulence` overlay or a small tiling WebP, opacity `0.035–0.06`, `mix-blend-mode: multiply` on cream.
-- Paper fibre: very low-opacity repeating linear gradients or noise.
-- Film strip frames: fine grain, slightly lifted blacks, warm monochrome grade.
-- Never add grain inside text components; apply it to a full-bleed overlay so type stays crisp.
+- One fixed SVG `feTurbulence` overlay (`opacity: 0.032`, `mix-blend-mode: multiply`), `aria-hidden`, `pointer-events: none`.
 
 ---
 
@@ -93,388 +72,142 @@ Use sparingly. The default page remains cream.
 
 ### Families
 
-**Primary — Inter**
+- **Inter** — everything structural: display emphasis words, navigation, body, buttons, metadata. Weights 400–800. CSS variable `--font-inter`.
+- **Playfair Display** — italic expressive emphasis only: lead-in phrases, supporting headline lines, one menu link. Weights 500. CSS variable `--font-playfair`.
+- No third display family. System monospace only inside code-style artifacts (none currently shipped).
 
-- Navigation, labels, buttons, body, captions, large grotesque display.
-- Weights: 300, 400, 500, 600, 700, 800.
-- Loaded via `next/font/google` with `subsets: ["latin"]`, `display: "swap"`, CSS variable `--font-inter`.
+### Emphasis rule (core to the direction)
 
-**Secondary — Playfair Display**
+1. **Important words** are **bold, large, Inter sans** (`font-weight: 800`, tight tracking).
+2. **Supporting phrases** are **italic Playfair serif** at a similar or slightly smaller size.
+3. **Body paragraphs** are plain, highly readable Inter sans.
 
-- Expressive italic words and editorial statements only.
-- Styles: normal 400–600, italic 400–600.
-- CSS variable `--font-playfair`.
-- The Visual Design reference explicitly labels the pairing “Inter / Playfair Display”.
+Examples in the live page:
 
-**Functional monospace**
-
-- Code windows, terminal, file trees, microseconds/timecodes.
-- Use the system monospace stack (`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`).
-- Do not load a third web font for code.
+| Section | Serif italic (support) | Bold sans (emphasis) |
+| --- | --- | --- |
+| Hero | “I am” | “Abdul Moiz.” |
+| About | “on a creative journey.” | “A curious mind,” |
+| Skills | “From logic to” / “Visual” / “Video” / “AI” | “Reality.” / “Design” / “Editing” / “Filmmaking” |
+| Projects | “My” | “Projects” |
+| Contact | “Let's Create Something” | “Extraordinary.” |
 
 ### Type roles
 
-| Role | Family | Size | Weight | Line height | Tracking | Notes |
-| --- | --- | --- | --- | --- | --- | --- |
-| Hero name (sans) | Inter | `clamp(5.5rem, 14vw, 14rem)` | 800 | 0.78 | -0.07em | Optical cap-height alignment |
-| Hero name (serif) | Playfair italic | `clamp(4.5rem, 12vw, 12rem)` | 500 | 0.78 | -0.02em | Overlaps/continues the sans line |
-| Scene display sans | Inter | `clamp(3.25rem, 7.4vw, 7.5rem)` | 800 | 0.84 | -0.06em | “My”, “Visual”, “Video”, “AI” |
-| Scene display serif | Playfair italic | `clamp(3rem, 7vw, 7.2rem)` | 500 | 0.88 | -0.015em | “Projects”, “Design”, “Editing” |
-| Statement serif | Playfair | `clamp(2.75rem, 6vw, 6.5rem)` | 500 | 0.98 | -0.02em | About/contact statement |
-| Section title | Inter | `clamp(2rem, 3.6vw, 3.5rem)` | 700 | 1.0 | -0.04em | Compact section headers |
-| Item title | Inter | `clamp(1.05rem, 1.35vw, 1.35rem)` | 600 | 1.25 | -0.015em | Interest/project/capability |
-| Lead body | Inter | `clamp(1.05rem, 1.25vw, 1.2rem)` | 400 | 1.6 | -0.005em | Max 58ch |
-| Body | Inter | `1rem` | 400 | 1.65 | 0 | Max 68ch |
-| Small body | Inter | `0.875rem` | 400 | 1.55 | 0 | Metadata |
-| Label | Inter | `0.6875rem` | 500 | 1.2 | 0.18em | Uppercase |
-| Micro | Inter | `0.625rem` | 500 | 1.2 | 0.16em | Counters, captions |
-| Button | Inter | `0.9375rem` | 500 | 1 | 0.005em | 44–56px height |
-| Nav | Inter | `0.9375rem` | 400 | 1 | 0.005em | 15px |
-| Code | Mono | `0.8125rem` | 400 | 1.7 | 0 | Syntax colour limited to neutral/burgundy |
+| Role | Family | Size | Weight | Line height | Tracking |
+| --- | --- | --- | --- | --- | --- |
+| Hero name | Inter | `clamp(4.2rem, 10.8vw, 11.25rem)` | 800 | 0.82 | -0.065em |
+| Hero lead (“I am”) | Playfair italic | `clamp(1.5rem, 2.6vw, 2.4rem)` | 500 | 1.0 | — |
+| Section display sans | Inter | `clamp(2.4rem–3.4rem … 5.5rem–8rem)` per section | 800 | 0.86–0.94 | -0.055em |
+| Section display serif | Playfair italic | ~1.04× sans | 500 | 0.92–0.98 | -0.025em |
+| Contact display sans | Inter | `clamp(2.6rem, 8.6vw, 8.5rem)` | 800 | 0.9 | -0.055em |
+| Lead phrase | Playfair italic | `clamp(1.3rem, 1.8vw, 1.7rem)` | 500 | 1.0 | — |
+| Stat value | Inter | `clamp(2rem, 3.2vw, 3.2rem)` | 800 | 1.0 | -0.05em |
+| Card title | Inter | `clamp(1.4rem, 1.9vw, 1.95rem)` | 700 | 1.05 | -0.035em |
+| Body | Inter | `clamp(1rem, 1.08vw, 1.125rem)` | 400 | 1.65 | 0 |
+| Capability detail / meta | Inter | `0.875–0.9375rem` | 400 | 1.4–1.5 | 0 |
+| Navigation | Inter | `0.875–0.99rem` | 400 | 1 | 0 |
+| Button | Inter | `0.75rem` | 600 | 1 | 0.14em, uppercase |
 
 ### Type rules
 
-- Use **one italic serif phrase per headline**, not every headline.
-- Never set Playfair for body copy longer than two sentences.
-- Display type must be real text, not an image.
-- Use `text-wrap: balance` on headlines and `text-wrap: pretty` on paragraphs where supported.
-- Body line length: 45–68 characters.
-- Labels are used only for real structure: chapter, section, status, field. Do not label every block.
-- Avoid all-caps body copy. All-caps is reserved for small labels.
-- Do not use letter-spacing below `-0.07em`; it causes collisions at small sizes.
-- At mobile, reduce display scale but preserve the size contrast; never let the hero name wrap awkwardly into three lines.
-
-### Loading
-
-```ts
-import { Inter, Playfair_Display } from "next/font/google";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  variable: "--font-playfair",
-  display: "swap",
-  style: ["normal", "italic"],
-});
-```
-
-Apply both variables to `<html>` and map them in Tailwind `@theme`:
-
-```css
-@theme inline {
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
-}
-```
+- One serif-italic supporting phrase per headline; emphasis words are always sans-bold.
+- Body copy is Inter, max ~46ch (hero ~34ch), `text-wrap: pretty`.
+- No micro-labels, overlines, counters, chapter numbers or uppercase captions beyond the button style and navigation.
+- Do not set Playfair for body copy longer than one line.
+- Display line-height stays ≤ 0.98; `padding-bottom`/negative margin on mask wrappers prevents descender clipping.
+- Mobile: reduce display scale with `clamp()`; never let the hero name wrap across three lines.
 
 ---
 
-## 4. Spacing
+## 4. Spacing and layout
 
-### Base scale
+- 4px base scale: `4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64`.
+- Section vertical rhythm `--section-y`; stacked mobile sections tighten to `clamp(3.5rem, 12vw, 4.5rem)`.
+- Container max width 1600px, centred, with `--gutter` padding.
 
-4px base: `4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80, 96, 120, 160, 200`.
+### Section compositions
 
-### Layout spacing
-
-| Token | Value | Usage |
-| --- | --- | --- |
-| `--gutter` | `clamp(1.25rem, 4.5vw, 4.5rem)` | Page left/right inset |
-| `--section-y` | `clamp(5.5rem, 9vw, 10rem)` | Vertical section padding |
-| `--section-y-tight` | `clamp(4rem, 6vw, 7rem)` | Compact bands |
-| `--header-h` | `clamp(4.5rem, 6vw, 6.25rem)` | Header height |
-| `--rail-gap` | `clamp(1.5rem, 3vw, 3rem)` | Column gap |
-| `--stack-sm` | `0.5rem` | Label → small text |
-| `--stack-md` | `1rem` | Paragraph spacing |
-| `--stack-lg` | `clamp(1.5rem, 2.5vw, 2.5rem)` | Headline → body |
-| `--stack-xl` | `clamp(2.5rem, 4vw, 4rem)` | Copy → CTA |
+| Section | Composition |
+| --- | --- |
+| **Hero** | Full-height two-column split: serif “I am” + oversized two-line name + intro + button on the left; full-colour portrait anchored flush right, bottom-aligned with the copy block. Stacks to name → portrait → intro on mobile. |
+| **About** | Split spread: serif lead, two-line mixed headline, body, 3-stat row on the left; tall 4:5 architecture plate on the right. |
+| **Skills** | Four alternating chapters (copy left / plate right, then reversed). Each has serif lead + bold focus word, body, and a three-row capability list (bold Inter title + muted detail). One straight landscape plate per chapter. |
+| **Projects** | Intro row (serif “My” + bold “Projects” left, supporting sentence right), then three straight 16:10 landscape cards in a flat grid with title, subtitle and one meta line. A single “Project links are coming soon.” note closes the section while destinations are pending. |
+| **Contact** | Full-bleed dark ink closing panel: three-line display headline (serif support + bold sans emphasis), supporting sentence, Explore and Connect columns, copyright bar. |
 
 ### Rules
 
-- Section padding is generous but not uniform: hero is viewport-height; About and Skills breathe; Projects are tighter; footer is compact.
-- Use whitespace to isolate a single idea, not to pad every component.
-- Maximum content width: `1680px`; optimal reading measure: `1280–1440px`.
-- Gutters must increase with viewport, not stay at 16px on desktop.
+- Every section has a distinct composition; no repeated card grid or floating-object arrangement.
+- Project cards stay straight — never tilt, rotate or overlap.
+- Show whitespace; do not fill empty space with decorative cards.
+- On tablet (≤ 899px) Skills stacks copy then plate; Projects becomes two columns with the third card full-width, then one column ≤ 639px.
 
 ---
 
-## 5. Grid and layout
+## 5. Components
 
-### Desktop grid
+### Buttons (`.btn`)
 
-- 12 columns.
-- Column gap: `clamp(16px, 2vw, 32px)`.
-- Page gutter: `var(--gutter)`.
-- Full-bleed art may escape the grid; text columns align to it.
-
-### Common splits
-
-- Hero: `5.2 / 6.8` (copy / portrait), with the portrait allowed to bleed right.
-- About: `4.6 / 4.4 / 3` (copy / glass art / interests rail).
-- Skills: `4.4 / 7.6` (copy / artifact stage); feature row full width.
-- Projects: `3.6 / 8.4` (sticky title / horizontal rail).
-- Contact: `7 / 5` (statement / actions), with the film strip bleeding top-right.
-- Footer: `5 / 2.4 / 2.4 / 2.2` (identity / explore / more / social).
-
-### Asymmetry rules
-
-- Asymmetry must be balanced by visual weight, not equal columns.
-- A large empty left column is acceptable if a heavy artifact sits right.
-- Avoid centering everything; only the Contact statement may be roughly centered.
-- Align optical edges (cap heights, icon centres), not just bounding boxes.
-
-### Section structure
-
-Every scene should contain:
-
-1. **Chapter marker** — index + name, or a meaningful label.
-2. **Display statement** — the one thing the visitor reads first.
-3. **Supporting copy** — short, specific.
-4. **Artifact stage** — the visual proof.
-5. **Detail row** — capabilities, stats, or features.
-6. **Transition** — a hairline, counter, or pager that leads to the next scene.
-
-Not every scene needs all six, but the rhythm should be consistent.
-
----
-
-## 6. Components
-
-### Buttons
-
-**Primary pill**
-
-- Height: 48–56px.
-- Padding: `0 1.5rem` (24px).
-- Radius: 999px.
-- Background: `ink-900`.
-- Text: `cream-100`, Inter 500, 15px.
-- Arrow: 16px, 8px gap, slight diagonal.
-- Hover: background `ink-700`, arrow translates 3px right and 3px up.
-- Active: scale 0.98.
-- Focus-visible: 2px oxblood ring, 3px offset.
-- Transition: 220ms `power2.out`.
-
-**Ghost text link**
-
-- No box.
-- Underline via 1px bottom border or an animated line.
-- Hover: line grows from left; arrow shifts.
-- Focus: visible ring.
-
-**Round icon button**
-
-- 44–48px diameter.
-- 1px border, transparent or cream fill.
-- Hover: ink fill, cream icon.
-- Used for carousel arrows, social links, menu close.
-
-**Filter tab**
-
-- Text + animated underline.
-- Active: ink text, 2px oxblood/ink underline.
-- Inactive: grey text, transparent underline.
-- Keyboard: arrow keys move between tabs.
-
-### Cards
-
-- **Project card:** straight, landscape (16:10 or 16:9), radius 4–6px, dark image area, thin inner border, metadata below or overlaid at the bottom. No tilt, no rotation, no overlapping stack.
-- **Interest row:** icon + title + subtitle, separated by hairlines; no card background.
-- **Feature row:** icon + title + subtitle in a 3–4 column row with vertical rules; no boxes.
-- **Stat:** large number (sans or serif) + small label; no card.
-- **Tool tile:** dark squircle, 84–120px, radius ~26%, layered gradient, brand glyph, soft shadow. Used only in Hero and selected skill artifacts; do not repeat in every section.
-- **Glass panel:** 12–16px radius, 1px translucent border, inner highlight, restrained blur.
+- Rectangular (radius 0), ink fill, cream uppercase Inter 600 `0.75rem`, `0.14em` tracking, min-height `3.1rem`, padding `0.95rem 1.35rem`.
+- Arrow icon 16px; on hover the background lifts to `ink-700` and the arrow translates 3px up-right.
+- Active scales to 0.985. Focus uses the global 2px oxblood ring with 3px offset.
 
 ### Navigation
 
-- Fixed/sticky header, transparent or cream with a subtle bottom hairline after scroll.
-- Left: AM monogram, serif, overlapping letterforms.
-- Center: Work, About, Skills, Contact (pending approval).
-- Right: availability dot + text.
-- Active link: short underline, 1px or 2px.
-- Mobile: monogram + menu button; full-screen cream menu with large serif/sans links, social row, email.
-- Header hides on scroll down, reveals on scroll up; reduced motion keeps it visible.
+- Fixed header; transparent over the hero, cream with a bottom hairline once scrolled.
+- Left: Playfair “AM” monogram. Centre: Work / About / Skills / Contact with an animated underline on hover/active. Right: ink dot + availability status.
+- ≤ 900px: monogram + circular outlined menu button (Menu icon → X when open).
+- Mobile menu: full-screen cream overlay, oversized bold sans links (Contact in Playfair italic), closing line and primary button. Traps focus, closes on Escape, returns focus to the trigger.
 
-### Forms
+### Media plates
 
-- Not required in the first implementation if contact uses `mailto:`.
-- If added: large underlined fields, cream background, ink text, oxblood focus line, no rounded boxes.
-- Labels always visible; placeholder is not a label.
+- Sharp corners (radius 0), `cream-300` mat, `next/image` cover fill.
+- Subtle graded colour filter; images inside overflow-hidden figure wrappers with a slow vertical parallax scrub (disabled for reduced motion).
+- Captions are removed; `alt` text carries meaning for assistive tech.
 
----
+### Project cards
 
-## 7. Radius and borders
+- Straight 16:10 cover, title, subtitle, one meta line (`year · role`).
+- Title becomes an underlined link only when a verified `href` exists; until then the section shows one pending-links note.
 
-| Element | Radius |
-| --- | --- |
-| Pill buttons | `999px` |
-| Project cards | `4px` |
-| Media frames | `6px` |
-| Glass panels | `14px` |
-| Tool tiles | `26%` |
-| Small chips | `999px` |
-| Code/terminal windows | `10–14px` |
-| Browser mockups | `12px` |
-| Inputs (if any) | `0` (underline style) |
+### Footer / Contact
 
-Borders are hairlines: `1px solid var(--line)`. Never use thick decorative borders. On dark surfaces, use `rgba(255,255,255,.10–.18)`.
+- Disabled social buttons stay visible but inert while URLs are pending; a short note says links are coming soon.
+- No forms; email remains pending owner input.
 
 ---
 
-## 8. Shadows and elevation
+## 6. Motion
 
-Shadows must feel like soft studio light, not CSS defaults.
-
-```css
---shadow-tile:
-  0 40px 70px -28px rgba(15, 12, 10, 0.55),
-  0 14px 28px -14px rgba(15, 12, 10, 0.42),
-  inset 0 1px 0 rgba(255, 255, 255, 0.14);
-
---shadow-glass:
-  0 30px 70px -34px rgba(30, 24, 20, 0.38),
-  0 8px 18px -12px rgba(30, 24, 20, 0.20),
-  inset 0 1px 0 rgba(255, 255, 255, 0.55);
-
---shadow-paper:
-  0 34px 80px -40px rgba(30, 24, 20, 0.34),
-  0 2px 4px rgba(30, 24, 20, 0.06);
-
---shadow-text:
-  0 1px 0 rgba(255, 255, 255, 0.18);
-```
-
-Rules:
-
-- No glow.
-- No coloured shadows except a very subtle oxblood tint under accent strips.
-- Large artifacts can cast long shadows; small text never does.
-- Use inner top highlights on glass and metal.
-- Shadows should not animate on scroll; transform the whole object instead.
+- GSAP + ScrollTrigger + `@gsap/react`; one Lenis instance; `useGSAP` per section with `gsap.matchMedia()`.
+- **Hero:** lead fade-up, masked line reveals (`yPercent: 114`), portrait clip-path reveal, image settle scale, intro/button fade.
+- **Sections:** masked headline reveals, short copy fades, plate clip-path reveals with subtle image parallax scrub.
+- **Tokens:** micro 180–260ms; reveals 600–1100ms; ease `power3.out` / `expo.out`; no bounce, elastic or overshoot.
+- Animate only `transform`, `opacity`, `clip-path`.
+- `prefers-reduced-motion: reduce`: all content renders in final state, Lenis is not initialized, CSS transitions collapse. No WebGL scene is currently mounted.
 
 ---
 
-## 9. Glass, chrome, and material recipes
+## 7. Accessibility
 
-### Glass
-
-```css
-.glass {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.42),
-    rgba(255, 255, 255, 0.12) 45%,
-    rgba(255, 255, 255, 0.26)
-  );
-  border: 1px solid rgba(255, 255, 255, 0.48);
-  box-shadow: var(--shadow-glass);
-  backdrop-filter: blur(12px) saturate(105%);
-}
-```
-
-- Limit to small/medium artifacts.
-- Do not use glass for long text.
-- Provide a solid fallback when `backdrop-filter` is unsupported.
-
-### Chrome
-
-- R3F: metalness 1, roughness 0.06–0.12, sharp environment bands.
-- CSS fallback: layered `conic-gradient` + `radial-gradient` highlights, not rainbow iridescence.
-- Chrome should reflect a neutral studio, not colours from the page.
-
-### Paper
-
-- Slight warm cast, fine noise, soft edge shadow.
-- Paper cards may have a 1px cream border and a subtly deckled/rough edge only if it does not hurt performance.
-
-### Film
-
-- Warm monochrome, lifted blacks, fine grain, no heavy vignette.
-- Perforations and frame edges should be crisp; stills can be softer.
-- Use real stills only with a recorded licence.
+- One `<h1>` (hero); each section has an `<h2>`; card titles are `<h3>`; Contact column titles are `<h2>` inside `<footer>`.
+- Skip link first in DOM; focus-visible ring 2px `--focus` (cream) / `--focus-inverse` (dark), 3px offset.
+- Contrast: ink on cream ≈ 13:1; cream on ink ≈ 13:1; muted copy kept ≥ 4.5:1.
+- All images have descriptive alt text; decorative grain/iconography is `aria-hidden`.
+- Mobile menu focus trap + Escape + focus return; disabled socials are skipped in tab order.
+- Anchor scrolling lands section tops below the fixed header because each section owns its top padding.
 
 ---
 
-## 10. Icons
+## 8. Design QA checklist
 
-- Use Lucide React for UI icons (arrow, play, pen, camera, code, layers, etc.).
-- Use custom inline SVG for brand/tool marks and the AM monogram.
-- Stroke width: 1.25–1.5px at 24px.
-- Icon size: 18–24px in rows, 28–40px in feature blocks.
-- Icons inherit text colour; no multi-colour icons except brand glyphs.
-- Decorative icons are `aria-hidden`; icon-only controls require `aria-label`.
-
----
-
-## 11. Motion tokens
-
-Defined fully in `ANIMATION-GUIDELINES.md`.
-
-- Micro: 180–260ms.
-- Reveal: 500–700ms.
-- Scene: 800–1100ms.
-- Stagger: 50–80ms.
-- Ease: `power2.out`, `power3.out`, `power3.inOut`, `expo.out`.
-- No bounce, elastic, or overshoot.
-- Scroll scrub: `1` for atmosphere; precise only when necessary.
-
----
-
-## 12. Responsive rules
-
-### Breakpoints
-
-| Name | Min width | Behaviour |
-| --- | --- | --- |
-| `xs` | 0 | Single column, 20px gutter, 15px body |
-| `sm` | 480 | Larger type, two-up feature rows |
-| `md` | 768 | Copy/art stack, 24px gutter |
-| `lg` | 1024 | Asymmetric splits begin, rail appears |
-| `xl` | 1280 | Full desktop composition |
-| `2xl` | 1600 | Maximum whitespace, content capped |
-
-### Rules
-
-- Use `clamp()` for type and spacing; test at 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560.
-- Recompose, don't shrink: rails move below, portraits recenter, artifacts simplify, decorative elements hide.
-- Never allow horizontal overflow. The project rail is the only intentional horizontal scroll region.
-- Body text never below 16px on mobile.
-- Touch targets at least 44×44px.
-- Keep display type from colliding with the header on short screens.
-
----
-
-## 13. Accessibility
-
-- Contrast: ink on cream ≈ 13:1; cream on oxblood ≈ 8:1; muted grey only for secondary text ≥4.5:1.
-- Focus-visible ring: 2px `--focus`, 3px offset.
-- Respect `prefers-reduced-motion`.
-- All images have alt text; decorative art is `alt=""`.
-- One H1; logical heading order.
-- Filters and skill chapters use proper tab semantics.
-- Do not rely on hover for essential information.
-- No text baked into images except inside clearly decorative artifacts.
-
----
-
-## 14. Design QA checklist
-
-- [ ] Canvas is cream `#EDE6DE`, not white/grey.
-- [ ] Only Inter + Playfair italic; no third display font.
-- [ ] One oxblood accent, used sparingly.
-- [ ] No purple/blue gradients or neon.
-- [ ] Each section has a distinct composition.
-- [ ] Type scale is fluid and survives 360px.
-- [ ] Hairlines align across columns.
-- [ ] Glass appears only on physical artifacts.
-- [ ] Shadows are soft and directional.
-- [ ] Buttons and focus states match the system.
-- [ ] Project cards are straight.
-- [ ] Motion is restrained and purposeful.
-- [ ] Reduced-motion view is complete.
-- [ ] No generic card grid or repeated floating-object pattern.
+- [ ] Canvas is cream `#EDE6DE`; ink `#171412`; oxblood accent only.
+- [ ] Only Inter + Playfair italic.
+- [ ] Hero portrait is full colour and aligned to the right gutter on desktop.
+- [ ] Emphasis words bold sans; supporting phrases serif italic; body plain Inter.
+- [ ] No stray micro-labels, overlines, counters or decorative rules.
+- [ ] Every section composition is distinct; cards are straight.
+- [ ] Photography keeps colour with a light unifying grade.
+- [ ] Motion respects reduced motion; no console errors; no horizontal overflow.
+- [ ] Pending content shown honestly (no invented links or details).
