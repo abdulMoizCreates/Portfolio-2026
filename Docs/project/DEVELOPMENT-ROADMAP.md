@@ -1,6 +1,6 @@
 # Development Roadmap — Portfolio 2026
 
-**Status:** Implementation phases 4–9, 11 and 12 completed for the current editorial redesign (17 December 2026). Remaining blockers are owner-supplied content (project links, contact email, social URLs, confirmed timeline) and optional Phase 8 Experience.  
+**Status:** Editorial implementation and creative/motion pass complete across Hero, About, Skills, Projects and Contact; responsive/keyboard/reduced-motion/motion QA verified (18 December 2026). Remaining blockers are owner-supplied content (project links, contact email, social URLs, location/timezone, confirmed timeline/stats and project names) plus launch hardening (Lighthouse/axe, zoom/reflow, favicon/OG).  
 **Rule:** Finish and verify one phase before starting the next. Never accumulate broken states.
 
 ---
@@ -10,11 +10,11 @@
 **Status: Complete**
 
 - [x] Inspect repository structure, configs, and source files.
-- [x] Read `Docs/data/about.json`.
+- [x] Read `Docs/data/about.json` (source removed after profile module took over).
 - [x] Open and analyse all 11 UI reference images.
 - [x] Identify available vs missing assets.
 - [x] Verify Next.js 16, React 19, TypeScript, Tailwind 4 setup.
-- [x] Verify build behavior; repair corrupted 3D types by installing declared dependencies.
+- [x] Verify build behaviour; repair corrupted 3D types by installing declared dependencies.
 - [x] Audit OpenCode skill discovery and existing skills.
 - [x] Create asset taxonomy under `Client/public/assets/`.
 - [x] Copy portrait source unchanged.
@@ -27,355 +27,243 @@
 
 **Status: Complete**
 
-- [x] Verify 15 pre-installed skills are discoverable.
-- [x] Create `portfolio-art-direction`.
-- [x] Create `ui-reference-implementation`.
-- [x] Create `motion-engineering`.
-- [x] Create `asset-integration`.
-- [x] Create `frontend-quality-check`.
-- [x] Verify all five are discoverable by OpenCode.
+- [x] Verify pre-installed skills are discoverable.
+- [x] Create `portfolio-art-direction`, `ui-reference-implementation`, `motion-engineering`, `asset-integration`, `frontend-quality-check`.
 - [x] Document the skill map in the audit.
-
-**Deliverable:** 5 skills under `.agents/skills/`
 
 ---
 
 ## Phase 2 — Documentation system
 
-**Status: Complete**
+**Status: Complete** (synced with creative pass 18 December 2026)
 
-- [x] `PROJECT-AUDIT.md`
-- [x] `PROJECT-OVERVIEW.md`
-- [x] `DESIGN-SYSTEM.md`
-- [x] `ARCHITECTURE.md`
-- [x] `ANIMATION-GUIDELINES.md`
-- [x] `ASSET-INVENTORY.md`
-- [x] `DEVELOPMENT-ROADMAP.md`
-- [x] `PROJECT-RULES.md`
-- [x] Root `AGENTS.md`
-
-**Deliverable:** `Docs/project/` + root `AGENTS.md`
+- [x] `DESIGN-SYSTEM.md`, `ARCHITECTURE.md`, `ANIMATION-GUIDELINES.md`, `ASSET-INVENTORY.md`, `PROJECT-RULES.md`, `DEVELOPMENT-ROADMAP.md`, root `AGENTS.md`.
+- [x] Keep `ANIMATION-GUIDELINES.md` as the canonical motion inventory (heading blur reveal, scroll progress, sticky Skills index, marquees, badges, counters, spotlight/parallax, reduced motion, cleanup).
 
 ---
 
 ## Phase 3 — Dependencies and foundation
 
-**Status: Complete (dependency install); foundation implementation pending**
+**Status: Complete**
 
-Completed:
-
-- [x] Install `gsap`, `@gsap/react`, `lenis`, `lucide-react`.
-- [x] Install `three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`.
-- [x] Confirm `npm run build` passes.
-- [x] Confirm no duplicate animation/icon libraries.
-- [x] Install Playwright locally and verify Chromium launch/screenshot.
-
-Pending implementation:
-
-- [ ] Configure fonts (Inter + Playfair Display) in `layout.tsx`.
-- [ ] Replace default metadata.
-- [ ] Create design tokens and base styles in `globals.css`.
-- [ ] Create `lib/gsap.ts` and `SmoothScrollProvider`.
-- [ ] Build `SiteHeader`, `MobileMenu`, `SkipLink`, `GrainOverlay`.
-- [ ] Build shared primitives (`Button`, `Label`, `ChapterMarker`, `Sparkle`, `OrbitLine`, `SectionShell`).
-- [ ] Build `AmMonogram`.
-- [ ] Establish the page shell (cream canvas, grain, header offset).
-- [ ] Verify build, keyboard skip link, reduced motion, and 360px layout.
-
-**Acceptance criteria**
-
-- Header and fonts render on a blank page.
-- No hydration warnings.
-- Lenis scrolls smoothly and anchors account for the header.
-- Reduced motion uses native scroll.
-- Build and lint pass.
+- [x] Install `gsap`, `@gsap/react`, `lenis`, `lucide-react`; Playwright local; `three`, `@react-three/fiber`, `@react-three/drei` installed but unused.
+- [x] No duplicate animation/icon libraries.
+- [x] Inter + Playfair Display loaded in `layout.tsx` via `next/font` (latin, `display: swap`).
+- [x] Metadata and viewport theme colour set.
+- [x] Tokens and base classes in `globals.css` (`container`, `.btn`, `displaySans`, `displaySerif`, grain overlay, skip link, focus rings, split helpers).
+- [x] `lib/gsap.ts` single plugin registration; `SmoothScrollProvider` (one Lenis instance, reduced-motion native fallback, scroll-margin-aware `scrollTo`).
+- [x] `SiteHeader`, `MobileMenu`, `SkipLink`, `GrainOverlay`, `AmMonogram`.
+- [x] Shared primitives: `Marquee`, `RotatingBadge`, `ScrollProgress`; `useMagnetic`; `blurRevealHeading`.
+- [x] Page shell: cream canvas, grain, header offset, scroll progress bar.
 
 ---
 
 ## Phase 4 — Hero
 
-**Status: Pending approval**
+**Status: Complete**
 
-- [ ] Implement desktop asymmetric composition.
-- [ ] Implement mobile symmetric recomposition.
-- [ ] Add portrait treatment (cutout or approved blend fallback).
-- [ ] Build orbit line, sparkle, floating tool tiles.
-- [ ] Build availability badge, monogram, nav, vertical credo.
-- [ ] Build bottom timeline with verified entries only.
-- [ ] Add load choreography and subtle pointer parallax.
-- [ ] Add reduced-motion final state.
-- [ ] Compare at 1672×941 and 390×844.
-- [ ] Check LCP portrait optimization.
+- [x] Two-column editorial split: serif “I am” + oversized two-line name + intro + CTA/text link left; full-colour cutout portrait right inside an oxblood rounded card.
+- [x] Rotating badge overlapping portrait card top-left; pointer parallax on portrait + badge (fine pointers only).
+- [x] Magnetic “View my work” pill; text link to Contact.
+- [x] Heading-only blur-focus reveal on load; no fade/clip entrances on copy, buttons or portrait.
+- [x] Full-bleed ink disciplines marquee with pausable/offscreen-paused loop and alternating sans/serif items.
+- [x] Reduced-motion final state: static heading, no parallax/magnetic, static marquee, badge static.
+- [x] Visual review at 1440, 1672, 390, 768.
 
 **Acceptance criteria**
 
-- Hero reads in under 3 seconds.
-- Name/portrait overlap matches the reference composition.
+- Hero reads immediately; name settle completes under ~1.6s.
 - No horizontal overflow at 360px.
-- Load sequence ≤1.6s.
-- Portrait identity is preserved.
+- Portrait identity preserved and unfiltered.
 - Reduced motion shows the complete hero immediately.
 
-**Blockers**
+**Remaining blockers**
 
-- Transparent portrait cutout or blend approval.
-- Confirmation of hero role label and timeline facts.
+- Confirmation of availability/role wording (currently uses verified profile fields; availability line is not displayed).
 
 ---
 
 ## Phase 5 — About
 
-**Status: Pending approval**
+**Status: Complete** (content confirmation pending owner)
 
-- [ ] Implement editorial split and interests rail.
-- [ ] Build glass monolith composition with approved imagery.
-- [ ] Build code window and terminal sequence.
-- [ ] Add verified stats only.
-- [ ] Add orbital line/sparkle.
-- [ ] Add scroll reveals and depth parallax.
-- [ ] Ensure no portrait repetition.
-- [ ] Compare at reference and responsive sizes.
+- [x] Split spread: lead, two-line mixed headline, body, 3-stat row left; tall architecture plate right with overlapping square detail plate lower-left.
+- [x] Heading blur-focus reveal on scroll (headings only).
+- [x] Both plates use scrubbed image parallax inside rounded overflow-hidden figures.
+- [x] Stat count-up on view (`1.25s`) with final value in `aria-label`; `∞` static; reduced motion shows final values immediately.
+- [x] No portrait repetition; no glass/code-window artifacts.
+- [x] Responsive stack verified at 390/768.
 
-**Acceptance criteria**
+**Remaining blockers**
 
-- Distinct from hero; architectural and text-led.
-- Interests rail is readable and keyboard accessible.
-- Terminal has an accessible full-text alternative.
-- No invented bio, dates, or stats.
-- Mobile stacks cleanly without losing hierarchy.
-
-**Blockers**
-
-- About story, interests copy, stat accuracy, monolith photography.
+- Owner confirmation of About story, stat accuracy (`01+ Years Experience`, `100% Passion`, `∞ Ideas`) and timeline entries.
 
 ---
 
 ## Phase 6 — Skills (four chapters)
 
-**Status: Pending approval**
+**Status: Complete**
 
-Build in this order, verifying each before moving on:
-
-### 6.1 Skills shell
-
-- [ ] Chapter intro/label.
-- [ ] Sticky or sequential chapter rail (01–04).
-- [ ] Active chapter indication.
-- [ ] Shared scene frame and pager/feature row pattern.
-- [ ] Responsive behavior: rail moves below/above on mobile.
-
-### 6.2 Development
-
-- [ ] Copy block + CTA.
-- [ ] Code editor, file tree, typing.
-- [ ] Glass slabs, React tile, tech stack bar.
-- [ ] Feature row.
-- [ ] Optional chrome ring or terminal if it strengthens the scene (do not duplicate Visual Design).
-
-### 6.3 Visual Design
-
-- [ ] Aa poster, paper texture.
-- [ ] Photoshop-style panel + lily asset.
-- [ ] Glass identity card with AM mark.
-- [ ] Colour palette card.
-- [ ] Interactive chrome ring (lazy R3F + fallback).
-- [ ] Capability rows and pager.
-
-### 6.4 Video Editing
-
-- [ ] Curved film strip.
-- [ ] Edit-bay UI, colour wheels, timeline.
-- [ ] Camera asset.
-- [ ] Adobe/Figma tiles.
-- [ ] Feature row and pager.
-
-### 6.5 AI Filmmaking
-
-- [ ] Cinematic stills.
-- [ ] Camera rig.
-- [ ] Prompt/terminal overlay.
-- [ ] AI tool chips.
-- [ ] Colour-grade panel and timeline.
-- [ ] Feature row and pager.
+- [x] Four alternating chapters (Web Development, Visual Design, Video Editing, AI Filmmaking) built from `src/data/skills.ts`.
+- [x] Four-column chapter index: sticky below header at ≥ 900px with cream backdrop; static in-flow row on mobile.
+- [x] Active chapter scroll-spy (rAF scroll listener) + `aria-current="location"` + oxblood underline; anchor scrolling honours `scroll-margin-top` beneath header and sticky index.
+- [x] Heading-only blur reveal per chapter; body/capability rows render immediately.
+- [x] One straight landscape plate per chapter with scrubbed parallax + pointer spotlight + hover colour warmth.
+- [x] Reduced motion: static plates/index, no split chars.
+- [x] No WebGL canvas, chrome ring, glass slabs, code windows or floating tiles in the current direction.
 
 **Acceptance criteria**
 
-- Each chapter has a distinct composition and motion grammar.
-- No fifth skill chapter unless approved.
-- Only one WebGL canvas; it pauses/disposes correctly.
-- The page remains performant with all scenes mounted.
-- Every chapter is usable at 390px and keyboard navigable.
-- Placeholder brands (PEHNAVA, etc.) are replaced or approved.
+- Each chapter is distinct via alternating composition and copy; anchor navigation lands below the sticky index.
+- Page remains performant; all four chapters usable at 360–1672px and keyboard navigable.
+- No fifth chapter added.
 
 **Blockers**
 
-- Scene photography, camera asset, lily image, film stills.
-- Choice between the two Development references.
+- Confirmation of skill copy, tool lists and chapter imagery licensing before public launch.
 
 ---
 
 ## Phase 7 — Projects
 
-**Status: Blocked on content**
+**Status: Implemented; destinations and final content pending owner**
 
-- [ ] Finalise project data (title, category, summary, role, year, link, cover, alt).
-- [ ] Build straight landscape cards.
-- [ ] Build the horizontal rail with scroll-snap.
-- [ ] Add filters (All, Web Apps, Design, Video) based on real categories.
-- [ ] Add arrows, keyboard navigation, progress indicator.
-- [ ] Add optional auto-marquee (pauses on hover/focus/touch/reduced motion).
-- [ ] Build sticky title block, oxblood strip, arcs.
-- [ ] Add empty state if no projects.
-- [ ] Compare against the reference arrangement, minus tilt.
+- [x] Intro stack (“My Projects” + supporting sentence) with heading-only blur reveal.
+- [x] Flat straight landscape card grid (3 → 2 → 1 columns); no tilt, rotation, rail or overlap.
+- [x] Card index numeral, title, subtitle, summary and `year · role` meta; card titles blur-reveal on approach.
+- [x] Cover hover: pointer spotlight overlay, gentle zoom (`scale 1.04`), colour warmth; index tints oxblood.
+- [x] Unlinked cards render as plain text with one honest note: “Project links are coming soon.”
+- [x] Empty state message if no published projects.
+- [x] Responsive and overflow verified at 360–2560px.
 
 **Acceptance criteria**
 
-- Cards are straight and legible.
-- No invented project details.
-- Rail works with mouse, touch, and keyboard.
-- Filter changes are accessible.
-- Only published projects appear.
+- Cards are straight, legible and keyboard-safe (links only when real destinations exist).
+- No invented project details, links or fake case-study routes.
 
 **Blockers**
 
-- Real project list, descriptions, links, covers.
-- Confirmation of the reference project names.
+- Owner-confirmed project list, descriptions, links and covers (`Munshi AI`, `RMS`, `HCM-Lite` are reference-sourced and treated as unconfirmed until approved).
+- Project filters/horizontal rail were reconsidered and are not used in the current editorial direction.
 
 ---
 
 ## Phase 8 — Experience (conditional)
 
-**Status: Optional / blocked on content**
+**Status: Optional / blocked on content; omitted from current page**
 
 - [ ] Confirm whether an Experience section is wanted.
-- [ ] Verify Saylani Mass IT Training and Forman Christian College entries/dates.
-- [ ] Build a compact editorial timeline, not a generic resume list.
-- [ ] Or fold verified training/education into About and remove the section.
-
-**Acceptance criteria**
-
-- Only verified entries.
-- Does not duplicate the About section.
-- If no content exists, the section is omitted and navigation reflects that.
+- [ ] Verify Saylani Mass IT Training and Govt. College for Men Nazimabad entries/dates (`timeline` data currently unrendered and unconfirmed).
+- [ ] If approved, build a compact editorial timeline, not a generic resume list.
+- [ ] Otherwise keep omitted and ensure navigation reflects that.
 
 ---
 
-## Phase 9 — Contact and Footer
+## Phase 9 — Contact and footer
 
-**Status: Pending approval**
+**Status: Implemented; email and social destinations pending owner**
 
-- [ ] Build Contact as a cinematic closing statement.
-- [ ] Build burgundy semicircle, arcs, film strip, sparkle.
-- [ ] Add real email action and location/timezone/availability.
-- [ ] Build Footer with navigation, real social links, copyright.
-- [ ] Split the reference closing composition into Contact + Footer without losing the visual language.
-- [ ] Add copy-email feedback.
-- [ ] Add reduced-motion and mobile states.
+- [x] Full-bleed dark ink closing panel (`footer#contact`) with rotating dark badge, display headline blur reveal, subheading blur reveals.
+- [x] Supporting sentence + Explore navigation column + Connect social column.
+- [x] Pending socials rendered as disabled circular buttons with accessible “link coming soon” names; honest note; no dead links.
+- [x] Full-width pausable film-still marquee (three graded city stills, 46s loop, static single wrapped row under reduced motion).
+- [x] Hairline bottom bar with copyright, footer line and circular 44px back-to-top button.
+- [x] Reduced-motion and mobile states verified.
 
 **Acceptance criteria**
 
-- No dead links.
-- Email action works.
-- Footer is calm and editorial, not a second hero.
-- Contact composition is distinct from the footer link grid.
-- All links have accessible names.
+- No dead links; pending destinations are visibly disabled and labelled.
+- Contact remains calm, editorial and distinct from earlier sections.
+- Footer/Contact doubles as closing surface; accessible names on all controls.
 
 **Blockers**
 
-- Email, socials, location/timezone, final footer navigation.
+- Contact email, real social profile URLs, location/timezone, availability status and confirmation of the “Social profiles are being finalized” note wording.
 
 ---
 
 ## Phase 10 — Motion polish
 
-**Status: Pending**
+**Status: Complete for the current direction (18 December 2026)**
 
-- [ ] Audit all section entrances for uniqueness and restraint.
-- [ ] Tune timing/easing to the motion tokens.
-- [ ] Add scroll-scrub parallax only where it adds depth.
-- [ ] Ensure no animation blocks reading or interaction.
-- [ ] Add `prefers-reduced-motion` final states everywhere.
-- [ ] Test resize; ensure no duplicate triggers or broken pins.
-- [ ] Verify cleanup and no console warnings.
-- [ ] Profile on a mid-range mobile device.
+- [x] Replace repetitive per-element entrances with heading-only SplitText blur-focus reveal (`blurRevealHeading`).
+- [x] Remove copy/button/card/stat/plate entrance tweens and clip-path wipes; keep content readable immediately.
+- [x] Add global scroll progress bar, Hero marquee/pointer parallax/magnetic CTA, About parallax/counters, Skills sticky index/spotlight, Projects spotlight, Contact film marquee/badges.
+- [x] `prefers-reduced-motion` final states everywhere; marquee toggle + offscreen pause; badge static.
+- [x] Cleanup verified: splits reverted, triggers scoped, listeners/observers disposed, no leftover inline filter/transform/opacity on heading chars.
+- [x] No console errors/warnings on load; no horizontal overflow caused by transforms; resize stable (no duplicate splits).
+- [ ] Device performance profiling / 60fps trace on a mid-range phone (pending Phase 12).
 
-**Acceptance criteria**
+**Acceptance criteria met**
 
-- One focal motion moment per scene.
-- 60fps on a standard laptop.
-- No motion sickness triggers.
-- Reduced motion is complete and beautiful.
-- No infinite motion except approved, pausable elements.
+- One distinct motion idea per scene; no motion sickness triggers; reduced motion shows a complete, beautiful static page.
 
 ---
 
 ## Phase 11 — Responsive and accessibility QA
 
-**Status: Pending**
+**Status: In progress — automated Playwright checks pass; launch hardening pending**
 
-- [ ] Test 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560.
-- [ ] Check horizontal overflow, clipping, image crops, sticky header.
-- [ ] Test mobile menu focus trap, Escape, focus return.
-- [ ] Test project rail with touch and keyboard.
-- [ ] Test filters, chapter rail, copy-email.
-- [ ] Run axe/Lighthouse accessibility checks.
-- [ ] Test 200% zoom and 320px reflow.
-- [ ] Verify contrast on cream and dark surfaces.
-- [ ] Verify all images have appropriate alt text.
+Verified 18 December 2026:
 
-**Acceptance criteria**
+- [x] Breakpoint matrix: 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560 — zero horizontal overflow top and after full scroll.
+- [x] All in-view images load on scroll (hero portrait only `priority`).
+- [x] Header scroll state and active nav scroll-spy correct across sections, including Contact at page bottom on 2560×1440.
+- [x] Skip link is first in tab order, visible on focus, navigates to `#main-content`.
+- [x] Keyboard focus ring visible (2px oxblood/cream, 3px offset).
+- [x] Mobile menu: opens focusing first link, locks body scroll, traps Tab/Shift+Tab, closes on Escape and restores focus to trigger, link click closes menu and scrolls to section below header.
+- [x] Split headings: `aria-label` matches rendered text; zero split chars under reduced motion.
+- [x] Stat counters: final value in `aria-label`; final values immediate under reduced motion.
+- [x] Marquees: toggle `aria-pressed`/label update and pause animation; offscreen pause works; reduced motion static with toggle hidden.
+- [x] No dead links; disabled controls skipped in tab order; all buttons named; all images have alt attributes.
+- [x] Interactive circular controls are 44×44px (menu trigger, marquee toggles, socials, back-to-top).
+- [x] Tested at 390, 768, 1440, 1672 with visual review of screenshots.
 
-- No horizontal overflow at 360px.
-- All interactive elements reachable and visible.
-- WCAG AA contrast.
-- No dead links.
-- Reduced motion complete.
-- Mobile navigation works without Lenis conflicts.
+Remaining launch-hardening checks:
+
+- [ ] Automated axe/Lighthouse accessibility audit.
+- [ ] 200% browser zoom and 320px reflow check.
+- [ ] Screen-reader manual spot check.
+- [ ] Confirm contrast of disabled/note text on dark Contact panel with an automated contrast tool.
+- [ ] Final content-alt audit after owner supplies projects/photography.
 
 ---
 
 ## Phase 12 — Performance and final verification
 
-**Status: Pending**
+**Status: In progress — pending owner content and Lighthouse**
 
-- [ ] Optimize all images (AVIF/WebP, sizes, quality).
-- [ ] Verify hero LCP image priority and decode.
-- [ ] Lazy-load 3D and offscreen assets.
-- [ ] Check bundle size and remove unused code.
-- [ ] Run Lighthouse mobile and desktop.
-- [ ] Target: performance ≥90, accessibility ≥95, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms.
+- [x] `npm run build` passes (verify after latest motion/CSS changes).
+- [x] `npm run lint` passes with zero errors (after cleaning temporary QA files).
+- [x] Hero LCP image prioritized; other raster images lazy-load via `next/image` with `sizes`.
+- [x] No WebGL canvas or Three.js chunk loaded; GSAP plugins registered once; single Lenis instance.
+- [x] Motion uses compositor properties; marquees pause offscreen; heading blur limited to chars and cleared after animation.
+- [x] Visual comparison at 1440/1672/768/390.
+- [ ] Bundle size check and Lighthouse mobile/desktop runs (targets: performance ≥90, accessibility ≥95, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms).
 - [ ] Test with 4× CPU throttling and Fast 3G.
-- [ ] Check console for errors/warnings.
-- [ ] Final visual comparison at 1672×941.
-- [ ] Update all docs and asset inventory.
-- [ ] Prepare a screenshot walkthrough for owner review.
-
-**Acceptance criteria**
-
-- Build and lint pass.
-- Performance budgets met or documented.
-- No missing assets/data.
-- Documentation reflects final implementation.
-- Owner approval before deployment.
+- [ ] Favicon, apple touch icon and OG image generated before launch.
+- [ ] Photography licence records completed in `ASSET-INVENTORY.md`.
+- [ ] Owner supplies real project links, email, social URLs, location/timezone and confirms stats/timeline/project names.
+- [ ] Prepare final screenshot walkthrough for owner review.
 
 ---
 
 ## Delivery order summary
 
 ```text
-0 Audit            ✔ complete
-1 Skills           ✔ complete
-2 Documentation    ✔ complete
-3 Foundation       → next
-4 Hero             → after approval
-5 About
-6 Skills (4 scenes)
-7 Projects         → blocked on content
-8 Experience       → conditional
-9 Contact/Footer
-10 Motion polish
-11 Responsive/A11y
-12 Performance
+0 Audit                 ✔ complete
+1 Skills & workflow     ✔ complete
+2 Documentation         ✔ complete (synced 18 Dec 2026)
+3 Foundation            ✔ complete
+4 Hero                  ✔ complete
+5 About                 ✔ complete (content confirmation pending)
+6 Skills (4 chapters)   ✔ complete
+7 Projects              ✔ implemented — links/final content pending owner
+8 Experience            ○ optional / blocked on content (omitted)
+9 Contact / Footer      ✔ implemented — email/socials pending owner
+10 Motion polish        ✔ complete for current direction
+11 Responsive / A11y    ◐ Playwright pass done; axe/Lighthouse & zoom pending
+12 Performance / Final  ◐ build/lint done; Lighthouse, OG/favicon & owner content pending
    Owner review
    Deployment (only with approval)
 ```

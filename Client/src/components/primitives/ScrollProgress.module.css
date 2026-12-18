@@ -1,0 +1,19 @@
+.progress {
+  position: fixed;
+  z-index: 86;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 3px;
+  pointer-events: none;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--oxblood-800);
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  will-change: transform;
+}

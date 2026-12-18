@@ -25,10 +25,11 @@ Also read `Client/AGENTS.md` for Next.js 16-specific agent rules. The bundled do
 
 ## Current status
 
-- Phases 0–2 (audit, skills, documentation) and the editorial implementation of Hero, About, Skills, Projects and Contact are complete in `Client/`.
-- `npm run build` and `npm run lint` pass; six-viewport, reduced-motion, keyboard and overflow checks pass.
-- The current direction is **muted modernist editorial**: warm paper + oversized mixed type (bold Inter emphasis words, Playfair italic support), full-colour hero portrait kept, colour photography retained, dark ink Contact panel. See `Docs/project/DESIGN-SYSTEM.md`.
-- Remaining blockers are owner-supplied content (project links, email, social URLs, confirmed timeline/stats). Keep those pending rather than inventing them.
+- Phases 0–2 (audit, skills, documentation) and the implemented editorial portfolio — Hero, About, Skills, Projects, Contact — are complete in `Client/`, including the creative/motion pass.
+- Current direction: **muted modernist editorial** — warm cream paper, oversized mixed type (bold Inter emphasis words, Playfair italic support), full-colour portrait inside an oxblood rounded card, colour photography, dark ink Contact panel with a film-still marquee. See `Docs/project/DESIGN-SYSTEM.md`.
+- Motion: heading-only blur-focus reveals (`src/lib/blurReveal.ts`); no generic fade-up entrances on copy/buttons/cards/stats. Section-specific craft: scroll progress bar, Hero pointer parallax + magnetic CTA + disciplines marquee, About parallax plates + stat counters, Skills sticky chapter index + spotlight plates, Projects spotlight covers, Contact film marquee + rotating badges. Reduced motion shows the complete static page. No WebGL canvas.
+- Verified (18 Dec 2026): `npm run lint`, `npm run build`, Playwright QA across 360/390/768/1024/1280/1440/1672/1920/2560 (zero horizontal overflow, images load, header active state, heading reveal cleanup, skip link, mobile focus trap/Escape/focus return, reduced-motion static state, zero console errors).
+- Remaining blockers are owner-supplied content (project links, email, social URLs, location/timezone, confirmed timeline/stats and project names). Keep those pending rather than inventing them. Automated Lighthouse/axe, 200% zoom and 320px reflow checks remain for launch hardening.
 
 ## Workflow
 
@@ -47,7 +48,9 @@ Also read `Client/AGENTS.md` for Next.js 16-specific agent rules. The bundled do
 - Editorial does not mean monochrome: hero portrait stays full colour and unfiltered; photographs keep colour with only a light unifying grade.
 - Every section has its own composition. Do not repeat the same card grid or floating-object arrangement.
 - Project cards are **straight landscape cards**. Never tilt, rotate, or overlap them confusingly.
-- Glass only on physical artifacts, max two per viewport. No global glassmorphism.
+- Motion reveals **headings only** (blurred/low → sharp in place); never put generic fade-up/slide-up entrances on body copy, buttons, cards, stats or plates. Section identity comes from distinct composition + one motion idea per section.
+- Glass only on physical artifacts, max two per viewport. No global glassmorphism; no glass artifacts in the current direction.
+- **No square-shaped containers with sharp borders.** Buttons, media plates, image frames, cards and icon controls use rounded corners (pill buttons, rounded media frames, circular icon buttons) or no visible border. Never ship sharp-cornered bordered boxes.
 - No blue/purple/teal/neon gradients, gradient blobs, emoji icons, or generic SaaS patterns.
 - Keep the portrait's facial identity intact. Background removal is allowed; generative alteration is not.
 - Never use a complete UI reference screenshot as a page background or final asset.
@@ -56,6 +59,7 @@ Also read `Client/AGENTS.md` for Next.js 16-specific agent rules. The bundled do
 
 - Do not add a second animation library, icon library, or state manager.
 - GSAP + ScrollTrigger + SplitText + `@gsap/react` + Lenis; one registration, one Lenis instance.
+- Marquee/badge loops are CSS keyframes, pausable and offscreen-paused; no second animation library. Heading chars use SplitText through `blurRevealHeading`; cleanup kills tweens and reverts splits.
 - No WebGL canvas is active in the current direction; do not add one without owner approval.
 - Server components by default; `"use client"` only for interaction/motion.
 - No backend, database, auth, CMS, deployment, or analytics without approval.

@@ -28,6 +28,7 @@ export type Capability = {
 
 export type SkillChapter = {
   id: "development" | "visual-design" | "video-editing" | "ai-filmmaking";
+  label: string;
   headlineLead: string;
   headlineFocus: string;
   body: string;

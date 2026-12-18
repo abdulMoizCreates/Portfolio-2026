@@ -4,6 +4,7 @@ import { Inter, Playfair_Display } from "next/font/google";
 import { GrainOverlay } from "@/components/artifacts/GrainOverlay";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
+import { ScrollProgress } from "@/components/primitives/ScrollProgress";
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider";
 
 import "./globals.css";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SmoothScrollProvider>
           <SkipLink />
           <div id="top" />
+          <ScrollProgress />
           <SiteHeader />
           {children}
           <GrainOverlay />

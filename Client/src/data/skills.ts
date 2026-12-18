@@ -3,6 +3,7 @@ import type { SkillChapter } from "@/types/content";
 export const skillChapters: SkillChapter[] = [
   {
     id: "development",
+    label: "Web Development",
     headlineLead: "From logic to",
     headlineFocus: "Reality.",
     body:
@@ -15,6 +16,7 @@ export const skillChapters: SkillChapter[] = [
   },
   {
     id: "visual-design",
+    label: "Visual Design",
     headlineLead: "Visual",
     headlineFocus: "Design",
     body:
@@ -27,6 +29,7 @@ export const skillChapters: SkillChapter[] = [
   },
   {
     id: "video-editing",
+    label: "Video Editing",
     headlineLead: "Video",
     headlineFocus: "Editing",
     body:
@@ -39,6 +42,7 @@ export const skillChapters: SkillChapter[] = [
   },
   {
     id: "ai-filmmaking",
+    label: "AI Filmmaking",
     headlineLead: "AI",
     headlineFocus: "Filmmaking",
     body:

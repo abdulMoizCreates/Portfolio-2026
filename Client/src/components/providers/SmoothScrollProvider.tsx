@@ -71,7 +71,13 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    const top = element.getBoundingClientRect().top + window.scrollY + (options?.offset ?? HEADER_OFFSET);
+    const scrollMarginTop =
+      Number.parseFloat(window.getComputedStyle(element).scrollMarginTop) || 0;
+    const top =
+      element.getBoundingClientRect().top +
+      window.scrollY -
+      scrollMarginTop +
+      (options?.offset ?? HEADER_OFFSET);
     window.scrollTo({ top, behavior: "auto" });
   }, []);
 

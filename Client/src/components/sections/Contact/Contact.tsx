@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { ArrowUp } from "lucide-react";
 import { useRef, type ReactElement } from "react";
 
 import {
@@ -8,11 +10,14 @@ import {
   XGlyph,
   YouTubeGlyph,
 } from "@/components/artifacts/SocialGlyphs";
+import { Marquee } from "@/components/primitives/Marquee";
+import { RotatingBadge } from "@/components/primitives/RotatingBadge";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import type { SocialLink } from "@/types/content";
+import { blurRevealHeading } from "@/lib/blurReveal";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
@@ -28,41 +33,60 @@ const socialGlyphs: Record<
   x: XGlyph,
 };
 
+const filmStills = [
+  "/assets/scenes/contact-film-01.webp",
+  "/assets/scenes/contact-film-02.webp",
+  "/assets/scenes/contact-film-03.webp",
+];
+
+const filmDescription =
+  "City film stills: a skyline at golden hour, a busy avenue, and a neon-lit street at dusk.";
+
 export function Contact() {
   const scope = useRef<HTMLElement>(null);
   const { scrollTo } = useSmoothScroll();
 
   useGSAP(
     () => {
+      const cleanups: Array<() => void> = [];
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const trigger = {
-          trigger: scope.current,
-          start: "top 72%",
-          once: true,
-        };
+        const headline = scope.current?.querySelector<HTMLElement>(
+          "[data-contact-heading]",
+        );
+        if (headline) {
+          cleanups.push(
+            blurRevealHeading(headline, {
+              scrollTrigger: { trigger: headline, start: "top 82%", once: true },
+              duration: 0.9,
+              stagger: 0.02,
+              y: 24,
+              blur: 10,
+            }),
+          );
+        }
 
-        gsap.from("[data-contact-line]", {
-          yPercent: 112,
-          duration: 1.05,
-          stagger: 0.1,
-          ease: "expo.out",
-          scrollTrigger: trigger,
-        });
+        const subheadings =
+          scope.current?.querySelectorAll<HTMLElement>("[data-contact-subheading]") ?? [];
 
-        gsap.from("[data-contact-fade]", {
-          y: 20,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.08,
-          delay: 0.22,
-          ease: "power3.out",
-          scrollTrigger: trigger,
+        subheadings.forEach((title) => {
+          cleanups.push(
+            blurRevealHeading(title, {
+              scrollTrigger: { trigger: title, start: "top 94%", once: true },
+              duration: 0.5,
+              stagger: 0.02,
+              y: 10,
+              blur: 5,
+            }),
+          );
         });
       });
 
-      return () => mm.revert();
+      return () => {
+        mm.revert();
+        cleanups.forEach((cleanup) => cleanup());
+      };
     },
     { scope },
   );
@@ -76,32 +100,27 @@ export function Contact() {
       aria-labelledby="contact-title"
     >
       <div className={cn("container", styles.inner)}>
-        <h2 id="contact-title" className={styles.headline}>
-          <span className={styles.mask}>
-            <span className={cn("displaySerif", styles.lineLead)} data-contact-line>
-              {profile.contactHeadline}
-            </span>
-          </span>
-          <span className={styles.mask}>
-            <span className={cn("displaySerif", styles.lineLead)} data-contact-line>
-              {profile.contactHeadlineLineTwo}
-            </span>
-          </span>
-          <span className={cn(styles.mask, styles.maskFocus)}>
-            <span className={cn("displaySans", styles.lineFocus)} data-contact-line>
-              {profile.contactHeadlineEmphasis}
-            </span>
+        <div className={styles.badgeWrap}>
+          <RotatingBadge tone="dark" text="Let's create something extraordinary · " />
+        </div>
+
+        <h2 id="contact-title" className={styles.headline} data-contact-heading>
+          <span className={cn("displaySerif", styles.lineLead)}>
+            {profile.contactHeadline} {profile.contactHeadlineLineTwo}
+          </span>{" "}
+          <span className={cn("displaySans", styles.lineFocus)}>
+            {profile.contactHeadlineEmphasis}
           </span>
         </h2>
 
         <div className={styles.lower}>
-          <p className={styles.body} data-contact-fade>
-            {profile.contactBody}
-          </p>
+          <p className={styles.body}>{profile.contactBody}</p>
 
           <div className={styles.columns}>
-            <nav className={styles.col} aria-label="Explore" data-contact-fade>
-              <h2 className={styles.colTitle}>Explore</h2>
+            <nav className={styles.col} aria-label="Explore">
+              <h2 className={styles.colTitle} data-contact-subheading>
+                Explore
+              </h2>
               <ul className={styles.colList}>
                 {navigation.map((item) => (
                   <li key={item.id}>
@@ -119,8 +138,10 @@ export function Contact() {
               </ul>
             </nav>
 
-            <div className={styles.col} data-contact-fade>
-              <h2 className={styles.colTitle}>Connect</h2>
+            <div className={styles.col}>
+              <h2 className={styles.colTitle} data-contact-subheading>
+                Connect
+              </h2>
 
               <div className={styles.socials}>
                 {socials.map((social) => {
@@ -163,12 +184,45 @@ export function Contact() {
             </div>
           </div>
         </div>
+      </div>
 
-        <div className={styles.bottom} data-contact-fade>
+      <div className={styles.filmBand}>
+        <Marquee
+          variant="film"
+          label="Film stills"
+          description={filmDescription}
+          duration={46}
+        >
+          {filmStills.map((src) => (
+            <figure className={styles.filmStill} key={src}>
+              <Image
+                src={src}
+                alt=""
+                fill
+                sizes="(max-width: 639px) 58vw, 24vw"
+                className={styles.filmImage}
+              />
+            </figure>
+          ))}
+        </Marquee>
+      </div>
+
+      <div className="container">
+        <div className={styles.bottom}>
           <p>
             © {profile.copyrightYear} {profile.name}. All rights reserved.
           </p>
-          <p>{profile.footerNote}</p>
+          <div className={styles.bottomRight}>
+            <p>{profile.footerNote}</p>
+            <button
+              type="button"
+              className={styles.toTop}
+              aria-label="Back to top"
+              onClick={() => scrollTo("#top", { offset: 0 })}
+            >
+              <ArrowUp size={16} strokeWidth={1.6} aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,6 +1,6 @@
 # Architecture — Portfolio 2026
 
-**Status:** Implemented architecture (updated 17 December 2026).  
+**Status:** Implemented architecture (updated 18 December 2026).  
 **Framework:** Next.js 16.5.1 App Router, React 19.3.1, TypeScript strict.  
 **Rendering model:** Statically prerendered single page with client-side islands for motion and interaction.  
 **Backend:** None. `server/` remains untouched.
@@ -27,18 +27,18 @@
 Client/
 ├── public/
 │   └── assets/
-│       ├── portrait/
-│       ├── projects/
-│       ├── scenes/
+│       ├── portrait/              # original source + transparent cutout webp
+│       ├── scenes/                # about, skills and contact film stills
+│       ├── projects/              # project covers
 │       ├── textures/
 │       ├── icons/
 │       ├── social/
 │       └── og/
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx              # fonts, metadata, provider, header, grain
+│   │   ├── layout.tsx              # fonts, metadata, provider, skip link, progress, header, grain
 │   │   ├── page.tsx                # composes Hero, About, Skills, Projects, Contact
-│   │   └── globals.css             # Tailwind import, tokens, shared classes, grain
+│   │   └── globals.css             # Tailwind import, tokens, shared classes, split helpers, grain
 │   ├── components/
 │   │   ├── layout/
 │   │   │   ├── SiteHeader.tsx / .module.css
@@ -47,16 +47,21 @@ Client/
 │   │   ├── providers/
 │   │   │   └── SmoothScrollProvider.tsx
 │   │   ├── primitives/
-│   │   │   └── AmMonogram.tsx
+│   │   │   ├── AmMonogram.tsx
+│   │   │   ├── Marquee.tsx / .module.css
+│   │   │   ├── RotatingBadge.tsx / .module.css
+│   │   │   └── ScrollProgress.tsx / .module.css
 │   │   ├── artifacts/
 │   │   │   ├── GrainOverlay.tsx
 │   │   │   └── SocialGlyphs.tsx
-│   │   ├── sections/
-│   │   │   ├── Hero/      (Hero.tsx, Hero.module.css)
-│   │   │   ├── About/     (About.tsx, About.module.css)
-│   │   │   ├── Skills/    (Skills.tsx, Skills.module.css)
-│   │   │   ├── Projects/  (Projects.tsx, Projects.module.css)
-│   │   │   └── Contact/   (Contact.tsx, Contact.module.css)
+│   │   └── sections/
+│   │       ├── Hero/      (Hero.tsx, Hero.module.css)
+│   │       ├── About/     (About.tsx, About.module.css)
+│   │       ├── Skills/    (Skills.tsx, Skills.module.css)
+│   │       ├── Projects/  (Projects.tsx, Projects.module.css)
+│   │       └── Contact/   (Contact.tsx, Contact.module.css)
+│   ├── hooks/
+│   │   └── useMagnetic.ts
 │   ├── data/
 │   │   ├── profile.ts
 │   │   ├── navigation.ts
@@ -65,12 +70,12 @@ Client/
 │   │   └── socials.ts
 │   ├── lib/
 │   │   ├── gsap.ts
-│   │   ├── motion.ts
+│   │   ├── blurReveal.ts
 │   │   └── cn.ts
 │   └── types/
 │       └── content.ts
-├── qa/                              # local Playwright scripts/screenshots (not committed)
-├── next.config.ts                   # preserve existing Turbopack + cache settings
+├── qa-temp/                          # local-only Playwright scripts/screenshots (deleted after review)
+├── next.config.ts                    # preserve existing Turbopack + cache settings
 ├── package.json
 └── tsconfig.json
 ```
@@ -80,7 +85,7 @@ Client/
 - Co-locate CSS Modules with the section they style.
 - No generic `components/ui` barrel. Import directly to keep dependencies obvious.
 - Keeping the root lean: no unused artifacts, primitives, or section folders.
-- `qa/` is local-only and is cleaned up after review.
+- Temporary QA scripts/screenshots live in `qa-temp/` and are removed after review (never committed).
 
 ---
 
@@ -93,11 +98,13 @@ Client/
 
 ### Client components (`"use client"`)
 
-- `SiteHeader` (active-section observer, scroll state, menu state)
+- `SiteHeader` (scroll-spy active section, scrolled state, menu state)
 - `MobileMenu` (focus trap, Escape, scroll lock)
-- `SmoothScrollProvider` (Lenis + ScrollTrigger sync)
-- `Hero`, `About`, `Skills`, `Projects`, `Contact` (GSAP entrances / parallax / scroll-to)
-- `lib/gsap.ts` (plugin registration module)
+- `SmoothScrollProvider` (Lenis + ScrollTrigger sync + scroll-margin-aware anchor scrolling)
+- `ScrollProgress` (rAF-throttled progress bar)
+- `Marquee` (pause state + offscreen observer)
+- `Hero`, `About`, `Skills`, `Projects`, `Contact` (GSAP heading reveals / parallax / counters / pointer spotlight / scroll-to)
+- `lib/gsap.ts`, `lib/blurReveal.ts`, `hooks/useMagnetic.ts` (client-only helpers)
 
 ### Boundary discipline
 
@@ -149,10 +156,9 @@ export type SkillChapter = {
 
 ### Source of truth
 
-- Personal facts originate in `Docs/data/about.json`.
-- `src/data/profile.ts` mirrors only verified fields and uses `null` for unknowns.
-- The JSON uses `"personal-details"` with a hyphen; do not import it directly into UI code. Normalise it in the data module and keep a comment pointing to the source.
-- Projects, experience, and socials have no source file yet. They must remain explicitly empty/pending until the owner supplies data.
+- Personal facts were originally supplied in `Docs/data/about.json` (since removed) and are mirrored in `src/data/profile.ts`; `null` marks unknown fields.
+- Derive verifiable values only; do not invent fields the source did not confirm.
+- Projects, experience, and socials have no final source data yet. They remain explicitly empty/pending until the owner supplies verified content.
 - Never import `Docs/` into the client bundle. Docs are project documentation, not runtime data.
 
 ### Pending content pattern
@@ -212,15 +218,15 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 
 ### CSS Modules vs utilities
 
-- Use utilities for: grids, flex, gaps, padding, font sizes, colours, simple borders.
-- Use CSS Modules for: hero split and masked type, portrait reveal, plate clip-path/parallax, card hovers, mobile menu overlay, section-specific grids.
-- Do not mix three styling approaches (no styled-components, no SCSS, no inline style objects for static styling). Inline styles are acceptable only for dynamic transforms driven by JS.
+- Use utilities sparingly (Tailwind 4 is installed; most composition lives in CSS Modules).
+- Use CSS Modules for: hero split and marquee, heading reveal wrappers, plate parallax, sticky chapter index, card spotlight hovers, mobile menu overlay, section-specific grids.
+- Do not mix three styling approaches (no styled-components, no SCSS, no inline style objects for static styling). Inline styles are acceptable only for JS-driven dynamic custom properties (e.g. `--progress`, `--spot-x`, `--marquee-duration`).
 
 ### Class naming
 
 - CSS Modules: semantic camelCase (`.portraitFrame`, `.titleSerif`, `.cardMedia`).
 - Shared classes in `globals.css`: `.container`, `.btn`, `.displaySans`, `.displaySerif`, `.grain-overlay`, `.skip-link`.
-- Data attributes for JS hooks: `data-hero-line`, `data-about-copy`, `data-skill-plate`, `data-project-card`. Do not use styling classes as JS selectors.
+- Data attributes for JS hooks: `data-hero-heading`, `data-about-heading`, `data-skill-heading`, `data-project-title`, `data-contact-heading`. Do not use styling classes as JS selectors.
 
 ---
 
@@ -229,8 +235,8 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 ### `SiteHeader`
 
 - Fixed header; `data-scrolled` toggles the cream backdrop once `scrollY > 24`.
-- Tracks the active section with an `IntersectionObserver` over `[data-section]` and sets `aria-current="location"`.
-- Anchors call `preventDefault()` and use `scrollTo()` from `SmoothScrollProvider` (Lenis when motion is allowed, instant fallback under reduced motion).
+- Tracks the active section with a rAF-throttled scroll-spy over `[data-section]` (line at 42% viewport; bottom forces last section) and sets `aria-current="location"`.
+- Anchors call `preventDefault()` and use `scrollTo()` from `SmoothScrollProvider` (Lenis when motion is allowed, scroll-margin-aware instant fallback under reduced motion).
 - Menu button swaps `Menu`/`X` icons, sets `aria-expanded`/`aria-controls`, and closes on desktop breakpoint change.
 
 ### `MobileMenu`
@@ -243,8 +249,8 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 ### Section components (`Hero`, `About`, `Skills`, `Projects`, `Contact`)
 
 - Each owns its layout CSS Module and a scoped `useGSAP` block wrapped in `gsap.matchMedia()`.
-- Reveals (masked lines, fades, clip-path plates) fire once on scroll; image parallax scrubs within the section.
-- Under reduced motion, `matchMedia` skips all tweens so the final layout renders immediately.
+- Heading-only blur-focus reveals (`blurRevealHeading`) fire once on load/scroll; image parallax scrubs within About/Skills; About counters count once; Skills chapter index and header active nav use scroll-spy listeners.
+- Under reduced motion, `matchMedia` skips all tweens/listeners so the final layout renders immediately.
 - `Contact` is the closing `<footer id="contact">`; the other four sit inside `<main>`.
 
 ---
@@ -275,10 +281,11 @@ Import from this module everywhere. Never register plugins twice.
 ### Scene animation
 
 - Each animated section is a client component with a local ref and `useGSAP({ scope })`.
-- Responsive behavior via `gsap.matchMedia()`.
-- Reduced motion via `matchMedia` query; render final states.
-- SplitText instances reverted on cleanup.
-- ScrollTrigger refreshed after `document.fonts.ready` and hero image decode.
+- Heading reveals go through `blurRevealHeading` (SplitText `words,chars`, `tag:"span"`, `aria:"auto"`, `autoSplit:false`); cleanup kills tween + reverts split.
+- Responsive/reduced-motion behavior via `gsap.matchMedia()`.
+- Image parallax scrubs with `fromTo` + `scrub: true`; stat counters keep final value in `aria-label`.
+- Marquees and rotating badges use plain CSS keyframes (pausable/offscreen-paused, static under reduced motion), no JS ticker.
+- `ScrollTrigger.refresh()` once after `document.fonts.ready`; `SmoothScrollProvider` destroys Lenis and ticker callback on unmount.
 
 ### 3D
 
@@ -360,7 +367,7 @@ Targets: Lighthouse mobile ≥90, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms.
 
 ## 13. Error and fallback strategy
 
-- If JS fails, the page must still show all content in its final state. Animations use `gsap.from()` only after mount; nothing is hidden by CSS awaiting JS.
+- If JS fails, the page must still show all content in its final state. CSS never hides content awaiting JS; heading reveal tweens only run client-side after mount inside a `matchMedia` gate and fully revert on cleanup/reduced motion.
 - No WebGL to fail over; if one is reintroduced later it needs a static fallback.
 - If images fail, the `cream-300` mat and alt text remain; layout does not collapse.
 - Empty projects state: a clear message, not fabricated cards.
@@ -395,8 +402,8 @@ cd Client
 npm run dev
 npm run lint
 npm run build
-node qa/capture.mjs   # local screenshot script, when added
-npx playwright test   # if/when a formal test suite is added
+node qa-temp/capture.mjs   # local screenshot script, when added
+npx playwright test        # if/when a formal test suite is added
 ```
 
 `playwright` is installed as a local dev dependency; Chromium is installed in the user-level Playwright cache.

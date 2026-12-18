@@ -94,23 +94,13 @@
   transform: scaleX(1);
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
+.contactBtn {
   justify-self: end;
-  gap: 0.55rem;
-  color: var(--ink-700);
-  font-size: clamp(0.75rem, 0.78vw, 0.875rem);
-  font-weight: 400;
-  line-height: 1;
-  white-space: nowrap;
 }
 
-.statusDot {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--ink-900);
+.header .contactBtn {
+  min-height: 2.75rem;
+  padding: 0.7rem 1.35rem;
 }
 
 .menuButton {
@@ -136,8 +126,8 @@
     grid-template-columns: 1fr auto;
   }
 
-  .nav,
-  .status {
+  .header .nav,
+  .header .contactBtn {
     display: none;
   }
 

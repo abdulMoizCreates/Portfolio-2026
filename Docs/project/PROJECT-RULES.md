@@ -39,7 +39,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 - Do not claim “Available for opportunities” unless the owner confirms it.
 - Do not ship dead links (`href="#"`, `#journal`, missing socials, privacy pages that do not exist).
 - Project cards must contain real descriptions and covers; if data is missing, show an honest empty/coming-soon state or omit the section.
-- All copy must be proofread. Use sentence case for body; uppercase only for structural labels.
+- Use sentence case for body, navigation and buttons. Avoid uppercase labels and micro-copy.
 - Do not use AI to generate personal claims or project results.
 
 ---
@@ -55,7 +55,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 - Display type must be real text, never an image.
 - Body copy at least 16px on mobile.
 - Keep body line length ≤68ch.
-- No micro-labels, overlines, counters, or uppercase captions beyond the button style and navigation.
+- No micro-labels, overlines, counters, or uppercase captions; navigation and buttons are sentence case.
 
 ### Colour
 
@@ -73,7 +73,8 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 - Project cards are straight landscape cards. No tilt, rotation, or confusing overlap.
 - No decorative glass panels, orbiting lines, floating tiles, or chrome artifacts.
 - Use generous whitespace; do not fill empty space with decorative cards.
-- Chapter numbers, kickers and decorative rules are not used; only essential content remains.
+- Chapter numbers, kickers and decorative rules are not used; only essential content remains (the Skills chapter index numbers are navigation).
+- **No square-shaped containers with sharp borders.** Buttons are pill/rounded; media plates and image frames have rounded corners; icon controls are circular; bordered surfaces never have sharp 90° corners.
 
 ### Motion
 
@@ -97,7 +98,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 ### React / Next.js
 
-- Default to server components. Add `"use client"` only for state, effects, browser APIs, GSAP, or WebGL.
+- Default to server components. Add `"use client"` only for state, effects, browser APIs, or GSAP.
 - Do not mark the page or layout as a client component.
 - Use the App Router. No pages router.
 - One component per file; file name matches the component.
@@ -119,8 +120,9 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 ### Styling
 
-- Tailwind 4 utilities for layout, spacing, type, colour.
-- CSS Modules for section-specific composition (hero split, masked type, plate parallax, card grid, mobile overlay).
+- Tailwind 4 is installed for utility classes (e.g. monogram styling); section layout and art direction live in CSS Modules.
+- Shared tokens and small base classes (`container`, `btn`, `displaySans`, `displaySerif`, `grain-overlay`, `skip-link`) live in `globals.css`.
+- CSS Modules for section-specific composition (hero split, heading reveal wrappers, plate parallax, chapter index, card grid, mobile overlay, marquee and badge primitives).
 - Tokens live in `globals.css`; do not hardcode hex values in components.
 - Use `clamp()` for fluid type and spacing.
 - No SCSS, styled-components, Emotion, or CSS-in-JS runtime.
@@ -138,17 +140,17 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 | Type | Convention | Example |
 | --- | --- | --- |
 | Components | PascalCase | `ProjectCard.tsx` |
-| Hooks | `use` + PascalCase | `useReducedMotion.ts` |
+| Hooks | `use` + PascalCase | `useSmoothScroll` |
 | Data modules | camelCase | `projects.ts` |
-| CSS Modules | camelCase classes | `.projectRail` |
+| CSS Modules | camelCase classes | `.portraitFrame` |
 | Constants | SCREAMING_SNAKE | `MAX_PROJECTS` |
 | Types | PascalCase | `Project` |
-| Data attributes | kebab-case | `data-project-card` |
+| Data attributes | kebab-case | `data-project-title` |
 | Assets | kebab-case | `about-monolith-01.webp` |
 | Section ids | kebab-case | `#work`, `#skills` |
 
 - No abbreviations except widely understood ones (`CTA`, `SEO`, `SVG`).
-- No `utils.ts` dumping ground; use focused files (`format.ts`, `cn.ts`, `motion.ts`).
+- No `utils.ts` dumping ground; use focused files (`format.ts`, `cn.ts`, `blurReveal.ts`).
 
 ### Comments
 
@@ -187,16 +189,17 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 ## 8. Motion rules
 
-- GSAP + ScrollTrigger + SplitText + `useGSAP`; Lenis for smooth scroll.
+- GSAP + ScrollTrigger + SplitText + `useGSAP`; Lenis for smooth scroll; CSS keyframes only for marquee/badge loops and short state transitions.
 - Register plugins once in `src/lib/gsap.ts`.
 - One Lenis instance in `SmoothScrollProvider`.
-- Animate transform/opacity only; avoid layout properties and large blur filters.
+- Reveals animate **headings only** through `blurRevealHeading` (SplitText words/chars, opacity + y + blur → sharp in place, `clearProps`). No entrance tweens on copy, buttons, stats, cards or plates.
+- Marquees are pausable via a labelled `aria-pressed` toggle, pause offscreen (`IntersectionObserver`), and collapse to a static wrapped row under reduced motion; rotating badges stop under reduced motion. Those and the 3px scroll progress bar are the only continuous/idle motion.
+- Animate transform/opacity (plus short-lived heading-char blur); avoid layout properties, large blur filters and animating box-shadow.
 - No bounce/elastic easing.
-- No more than one pinned section; prefer entrances over pinning.
-- Every animation needs a reduced-motion final state.
-- Clean up triggers, Lenis, SplitText, observers, RAF loops, and WebGL resources.
-- Cap DPR at 1.5; no postprocessing; lazy-load Three.js.
-- Pause offscreen/inactive loops.
+- No pinned sections in the current direction; prefer focus reveals + parallax + hover craft over pinning.
+- Every animation needs a reduced-motion final state; stat counters keep the final value in `aria-label`.
+- Clean up triggers, Lenis, observers, pointer listeners, RAF loops, and timeouts; revert SplitText.
+- No WebGL/Three.js chunk is loaded in the current build; do not add one without approval.
 - Do not use animation to hide missing content.
 
 ---
@@ -211,10 +214,11 @@ Required breakpoints:
 
 - No horizontal overflow at 360px. Projects use a flat grid (3 → 2 → 1 columns), not a horizontal rail.
 - Recompose, do not shrink.
-- Hero: desktop uses the asymmetric text/portrait split with the portrait flush right; below 900px it stacks name → portrait → intro.
+- Hero: desktop uses the text split on the left and the oxblood rounded portrait card on the right; below 900px it stacks name/copy → portrait, with the disciplines marquee below. The desktop nav hides below 901px in favour of the circular menu trigger.
+- Skills chapter index is sticky below the header at ≥ 900px and becomes a static in-flow row on smaller screens; chapter anchors use `scroll-margin-top`.
 - Move side content below copy on tablet/mobile.
 - Simplify plates or spacing when content crowds.
-- Touch targets ≥44×44px.
+- Touch targets ≥44×44px (marquee toggles, social buttons, back-to-top and menu trigger are 44px circles).
 - Sticky header must not cover anchors.
 - Test with browser zoom at 200%.
 
@@ -225,6 +229,9 @@ Required breakpoints:
 - `SkipLink` first in DOM.
 - One `<h1>`; logical `<h2>`/`<h3>` order.
 - Semantic landmarks: `header`, `nav`, `main`, `section`, `footer`.
+- Split headings keep an `aria-label` equal to readable text; decorative split spans are hidden.
+- Stat counters keep the final value as `aria-label` while counting.
+- Marquees expose `role="group"`, label, sr-only description and a labelled pause/play toggle; duplicated tracks are `aria-hidden`.
 - Every input has a visible label.
 - Icon-only controls have `aria-label`.
 - Keyboard focus is always visible.

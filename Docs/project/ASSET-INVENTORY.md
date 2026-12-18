@@ -1,6 +1,6 @@
 # Asset Inventory — Portfolio 2026
 
-**Last updated:** 17 December 2026  
+**Last updated:** 18 December 2026  
 **Asset root:** `Client/public/assets/`  
 **Reference roots:** `Docs/UI-images/` (section references), `Docs/Inspirations/` (editorial direction) — never shipped.
 
@@ -22,14 +22,14 @@
 | File | Format | Dimensions | Status | Use |
 | --- | --- | --- | --- | --- |
 | `portrait/abdul-moiz-portrait-source.png` | PNG RGBA | 756×756 | Source | Preserved original (white background, opaque) |
-| `portrait/abdul-moiz-portrait.webp` | WebP RGBA | 756×756, ~30KB | **In use** | Hero LCP portrait — **full colour, no filter** |
+| `portrait/abdul-moiz-portrait.webp` | WebP RGBA | 756×756, ~30KB | **In use** | Hero portrait inside oxblood rounded card — **full colour, no filter** |
 | `portrait/abdul-moiz-portrait-cutout.png` | PNG RGBA | 756×756, ~600KB | Available | Earlier high-quality cutout; kept for reference |
 
 Rules:
 
 - The portrait is never grayscaled, regenerated, or face-altered.
 - Source resolution is 756×756; at desktop sizes beyond ~640px CSS the image is upscaled. A higher-resolution owner export would improve sharpness.
-- Background removal was performed earlier; hair/suit edges sit cleanly on the cream canvas.
+- Background removal was performed earlier; hair/suit edges sit cleanly on the oxblood card.
 
 ---
 
@@ -39,26 +39,26 @@ Rules:
 
 | Section | File | Dimensions | Notes |
 | --- | --- | --- | --- |
-| About plate (4:5) | `scenes/about-monolith-02.webp` | present | Glass towers under a stormy sky; lightly graded colour |
-| Skills — Development | `scenes/ai-still-city.webp` | present | Aerial city skyline over water |
+| About — main plate (4:5) | `scenes/about-monolith-02.webp` | present | Glass towers under a stormy sky; light grade |
+| About — overlapping detail plate | `scenes/about-monolith-01.webp` | present | Angular white/glass facade against pale sky; light grade |
+| Skills — Web Development | `scenes/ai-still-city.webp` | present | Aerial city skyline over water |
 | Skills — Visual Design | `scenes/visual-lily.webp` | present | Hands holding a bouquet of pink/yellow flowers on pink |
 | Skills — Video Editing | `scenes/film-still-desert.webp` | present | Layered mountain ridges in peach sunrise haze |
 | Skills — AI Filmmaking | `scenes/ai-still-tree.webp` | present | Sunlit forest path |
 | Projects — Munshi AI | `projects/munshi-ai-cover.webp` | present | General-store interior |
 | Projects — RMS | `projects/rms-cover.webp` | present | Restaurant interior |
 | Projects — HCM-Lite | `projects/hcm-lite-cover.webp` | present | Modern glass office corridor |
+| Contact — film band | `scenes/contact-film-01.webp`, `contact-film-02.webp`, `contact-film-03.webp` | present | Pausable film-still marquee; `alt=""` (group labelled + described in sr-only text), darker unifying grade |
 
-All in-use photography retains colour with a light unifying CSS grade (`saturate(0.72–0.82) sepia(0.08) contrast(1.03) brightness(0.95)`); project covers lift back toward full colour on hover. No grayscale filter.
+All in-use photography retains colour with a light unifying CSS grade (`saturate(0.72–0.82) sepia(0.08) contrast(1.03) brightness(0.95)`); project covers and Skills plates lift back toward full colour on hover. Contact film stills use a slightly darker grade (`saturate(0.62) sepia(0.08) contrast(1.04) brightness(0.82)`), lifting on hover. No grayscale filter.
 
 ### Available, not currently referenced
 
 | File | Notes |
 | --- | --- |
-| `scenes/about-monolith-01.webp` | Alternate architecture plate |
 | `scenes/about-monolith-03.webp` | Tree-reflection facade |
 | `scenes/dev-facade.webp` | Duplicate of `about-monolith-03.webp` |
 | `scenes/film-still-mountain.webp` | Mountain still |
-| `scenes/contact-film-01.webp`, `contact-film-02.webp`, `contact-film-03.webp` | Film stills reserved for the Contact section if photography is added there |
 
 ### Licence status
 
@@ -73,7 +73,12 @@ The scene and project covers were supplied/committed earlier in the project. The
 | AM monogram | `components/primitives/AmMonogram.tsx` (serif type) |
 | Social glyphs (GitHub, YouTube, LinkedIn, X) | `components/artifacts/SocialGlyphs.tsx` (inline SVG) |
 | Grain overlay | `components/artifacts/GrainOverlay.tsx` + `.grain-overlay` in `globals.css` |
-| Arrows / menu icons | `lucide-react` (`ArrowUpRight`, `Menu`, `X`) |
+| Icon set | `lucide-react` (`ArrowRight`, `ArrowUpRight`, `ArrowUp`, `Menu`, `X`, `Play`, `Pause`) |
+| Marquee band / film strip | `components/primitives/Marquee.tsx` + `.module.css` (CSS keyframe track, pause toggle, offscreen pause, reduced-motion static row) |
+| Rotating badge | `components/primitives/RotatingBadge.tsx` + `.module.css` (SVG `<textPath>` + four-point star; CSS 26s spin) |
+| Scroll progress bar | `components/primitives/ScrollProgress.tsx` + `.module.css` (3px oxblood top bar) |
+| Heading reveal helper | `lib/blurReveal.ts` (SplitText words/chars + GSAP blur-focus reveal) |
+| Pointer effects | `hooks/useMagnetic.ts` (magnetic CTA), inline spotlight/parallax handlers |
 
 ---
 
@@ -84,11 +89,12 @@ The scene and project covers were supplied/committed earlier in the project. The
 | 1 | Real project links | Project cards / "Explore" links | Supply URLs (cards show one “Project links are coming soon.” note) |
 | 2 | Contact email | Contact action | Supply email address |
 | 3 | Social profile URLs | Contact Connect row | Supply URLs (currently disabled buttons + note) |
-| 4 | Confirmed About story, stats and timeline | Experience section (omitted) | Confirm entries or keep omitted |
+| 4 | Confirmed About story, stats and timeline | About copy/stats and optional Experience section | Confirm entries or keep omitted |
 | 5 | Confirm `Munshi AI`, `RMS`, `HCM-Lite` names/roles/years | Projects | Owner confirmation |
 | 6 | Favicon / Apple touch icon / OG image | Launch polish | Can be generated from the AM mark |
 | 7 | Photography licence records | Public launch | Supply source/licence details |
 | 8 | Higher-resolution portrait | Sharper large screens | Optional owner export |
+| 9 | Contact email/location/timezone/availability | Contact detail | Supply verified values |
 
 ---
 
@@ -97,7 +103,7 @@ The scene and project covers were supplied/committed earlier in the project. The
 | File | Source | Author | Licence | Date | Attribution |
 | --- | --- | --- | --- | --- | --- |
 | `abdul-moiz-portrait-source.png` | Owner-supplied | Abdul Moiz | Owner-owned | 2026-12-09 | None |
-| `scenes/*`, `projects/*-cover.webp` | Supplied earlier in project | Pending record | Pending record | — | — |
+| `scenes/*`, `projects/*-cover.webp` (including `contact-film-*` used in Contact) | Supplied earlier in project | Pending record | Pending record | — | — |
 
 ---
 

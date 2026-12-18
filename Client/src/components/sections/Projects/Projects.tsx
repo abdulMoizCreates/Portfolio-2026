@@ -1,45 +1,59 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, type PointerEvent as ReactPointerEvent } from "react";
 
 import { projects, projectsIntro } from "@/data/projects";
 import type { Project } from "@/types/content";
+import { blurRevealHeading } from "@/lib/blurReveal";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 import styles from "./Projects.module.css";
 
 function ProjectCard({ project }: { project: Project }) {
+  const handleSpotlight = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "touch") return;
+    const element = event.currentTarget;
+    const bounds = element.getBoundingClientRect();
+    element.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
+    element.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
+  };
+
   return (
-    <article className={styles.card} data-project-card>
-      <div className={styles.cardMedia}>
+    <article className={styles.card}>
+      <div className={styles.cardMedia} onPointerMove={handleSpotlight}>
         <Image
           src={project.cover}
           alt={project.alt}
           fill
           sizes="(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 31vw"
           className={styles.cardImage}
-          data-project-image
         />
       </div>
 
       <div className={styles.cardBody}>
-        <h3 className={styles.cardTitle}>
-          {project.href ? (
-            <a
-              className={styles.cardLink}
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {project.title}
-            </a>
-          ) : (
-            project.title
-          )}
-        </h3>
+        <div className={styles.cardHead}>
+          <h3 className={styles.cardTitle} data-project-title>
+            {project.href ? (
+              <a
+                className={styles.cardLink}
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
+          </h3>
+          <span className={styles.cardIndex} aria-hidden="true">
+            {project.index}
+          </span>
+        </div>
         <p className={styles.cardSubtitle}>{project.subtitle}</p>
+        <p className={styles.cardSummary}>{project.summary}</p>
         <p className={styles.cardMeta}>
           {project.year} · {project.role}
         </p>
@@ -55,59 +69,43 @@ export function Projects() {
 
   useGSAP(
     () => {
+      const cleanups: Array<() => void> = [];
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const trigger = {
-          trigger: scope.current,
-          start: "top 74%",
-          once: true,
-        };
+        const heading = scope.current?.querySelector<HTMLElement>("[data-work-heading]");
+        if (heading) {
+          cleanups.push(
+            blurRevealHeading(heading, {
+              scrollTrigger: { trigger: heading, start: "top 84%", once: true },
+              duration: 0.86,
+              stagger: 0.018,
+              y: 24,
+              blur: 10,
+            }),
+          );
+        }
 
-        gsap.from("[data-work-line]", {
-          yPercent: 112,
-          duration: 1,
-          stagger: 0.09,
-          delay: 0.05,
-          ease: "expo.out",
-          scrollTrigger: trigger,
-        });
+        const cardTitles =
+          scope.current?.querySelectorAll<HTMLElement>("[data-project-title]") ?? [];
 
-        gsap.from("[data-work-copy]", {
-          y: 18,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.07,
-          delay: 0.12,
-          ease: "power3.out",
-          scrollTrigger: trigger,
-        });
-
-        const grid = scope.current?.querySelector<HTMLElement>("[data-work-grid]");
-        if (!grid) return;
-
-        const gridTrigger = { trigger: grid, start: "top 80%", once: true };
-
-        gsap.from("[data-project-card]", {
-          y: 32,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.11,
-          ease: "power3.out",
-          scrollTrigger: gridTrigger,
-        });
-
-        gsap.from("[data-project-image]", {
-          scale: 1.14,
-          duration: 1.25,
-          stagger: 0.11,
-          ease: "expo.out",
-          clearProps: "transform",
-          scrollTrigger: gridTrigger,
+        cardTitles.forEach((title) => {
+          cleanups.push(
+            blurRevealHeading(title, {
+              scrollTrigger: { trigger: title, start: "top 94%", once: true },
+              duration: 0.6,
+              stagger: 0.012,
+              y: 14,
+              blur: 6,
+            }),
+          );
         });
       });
 
-      return () => mm.revert();
+      return () => {
+        mm.revert();
+        cleanups.forEach((cleanup) => cleanup());
+      };
     },
     { scope },
   );
@@ -122,28 +120,22 @@ export function Projects() {
     >
       <div className={cn("container", styles.inner)}>
         <div className={styles.intro}>
-          <h2 id="work-title" className={styles.display}>
-            <span className={styles.mask}>
-              <span className={cn("displaySerif", styles.lineLead)} data-work-line>
-                {projectsIntro.headlineLead}
-              </span>
-            </span>
-            <span className={cn(styles.mask, styles.maskFocus)}>
-              <span className={cn("displaySans", styles.lineFocus)} data-work-line>
-                {projectsIntro.headlineFocus}
-              </span>
+          <h2 id="work-title" className={styles.display} data-work-heading>
+            <span className={cn("displaySerif", styles.lineLead)}>
+              {projectsIntro.headlineLead}
+            </span>{" "}
+            <span className={cn("displaySans", styles.lineFocus)}>
+              {projectsIntro.headlineFocus}
             </span>
           </h2>
 
-          <p className={styles.body} data-work-copy>
-            {projectsIntro.body}
-          </p>
+          <p className={styles.body}>{projectsIntro.body}</p>
         </div>
 
         {visible.length === 0 ? (
           <p className={styles.empty}>No published projects yet.</p>
         ) : (
-          <div className={styles.grid} data-work-grid>
+          <div className={styles.grid}>
             {visible.map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}

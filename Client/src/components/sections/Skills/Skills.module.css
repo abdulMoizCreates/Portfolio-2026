@@ -1,18 +1,98 @@
 .skills {
   position: relative;
-  padding-block: var(--section-y);
+  padding-top: calc(var(--header-h) + var(--section-clearance));
+  padding-bottom: var(--section-y);
   overflow: clip;
 }
+
+/* Chapter index ----------------------------------------------------------- */
+
+.chapterNav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: clamp(2rem, 4.5vw, 3.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.chapterLink {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 1rem clamp(0.5rem, 1.2vw, 1rem) 1rem 0;
+}
+
+.chapterLink + .chapterLink {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(0.75rem, 1.6vw, 1.25rem);
+}
+
+.chapterLink::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  background: var(--oxblood-800);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapterLink:hover::after,
+.chapterLink[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+.chapterNum {
+  color: var(--ink-500);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1;
+  transition: color 240ms ease;
+}
+
+.chapterLink:hover .chapterNum,
+.chapterLink[data-active="true"] .chapterNum {
+  color: var(--oxblood-800);
+}
+
+.chapterLabel {
+  color: var(--ink-600);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.9rem, 1vw, 1rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  transition:
+    color 240ms ease,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapterLink:hover .chapterLabel {
+  color: var(--ink-900);
+  transform: translateX(3px);
+}
+
+.chapterLink[data-active="true"] .chapterLabel {
+  color: var(--ink-900);
+}
+
+/* Chapters ---------------------------------------------------------------- */
 
 .chapter {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
   column-gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  padding-block: clamp(2.25rem, 4vw, 3.75rem);
+  scroll-margin-top: calc(var(--header-h) + 1.25rem);
 }
 
-.chapter:first-child {
+.chapter:first-of-type {
   padding-top: 0;
 }
 
@@ -31,29 +111,16 @@
 }
 
 .headline {
-  font-size: clamp(2.9rem, 5.4vw, 5.5rem);
-  line-height: 0.92;
-}
-
-.mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.maskFocus {
-  padding-right: 0.1em;
-  margin-right: -0.1em;
-  margin-top: clamp(0.15rem, 0.4vw, 0.35rem);
+  font-size: var(--display-section);
+  line-height: 0.94;
 }
 
 .lineLead {
-  line-height: 0.98;
+  line-height: 1;
 }
 
 .lineFocus {
-  line-height: 0.9;
+  line-height: 0.94;
 }
 
 .body {
@@ -67,16 +134,40 @@
 
 .capabilities {
   display: grid;
-  gap: 0.7rem;
   max-width: 36rem;
   margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  border-top: 1px solid var(--line);
 }
 
 .capability {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: baseline;
   gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: 0.8rem;
+}
+
+.capability::before {
+  position: absolute;
+  top: calc(0.8rem + 0.65rem);
+  left: 0;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--oxblood-800);
+  content: "";
+  opacity: 0;
+  transform: translateY(-50%) scale(0.4);
+  transition:
+    opacity 240ms ease,
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capability:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
 }
 
 .capabilityTitle {
@@ -85,12 +176,22 @@
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.4;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .capabilityDetail {
   color: var(--ink-500);
   font-size: 0.9rem;
   line-height: 1.5;
+  transition: color 260ms ease;
+}
+
+.capability:hover .capabilityTitle {
+  transform: translateX(0.9rem);
+}
+
+.capability:hover .capabilityDetail {
+  color: var(--ink-700);
 }
 
 /* Plate ------------------------------------------------------------------- */
@@ -100,30 +201,75 @@
   aspect-ratio: 5 / 4;
   margin: 0;
   overflow: hidden;
+  border-radius: var(--radius-media);
   background: var(--cream-300);
+  box-shadow: 0 24px 60px rgba(23, 20, 18, 0.1);
+}
+
+.plate::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(
+    18rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(248, 243, 236, 0.28),
+    transparent 62%
+  );
+  content: "";
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.plate:hover::after {
+  opacity: 1;
 }
 
 .plateImg {
   object-fit: cover;
   filter: saturate(0.72) sepia(0.08) contrast(1.03) brightness(0.95);
+  transition: filter 520ms ease;
+}
+
+.plate:hover .plateImg {
+  filter: saturate(1) sepia(0) contrast(1.02) brightness(1.02);
 }
 
 /* Responsive -------------------------------------------------------------- */
+
+/* Sticky chapter index keeps the four disciplines in view while reading. */
+@media (min-width: 900px) {
+  .chapterNav {
+    position: sticky;
+    z-index: 6;
+    top: var(--header-h);
+    background: var(--cream-200);
+  }
+
+  .chapterNav::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(-1 * var(--gutter));
+    background: var(--cream-200);
+    content: "";
+  }
+
+  .chapter {
+    scroll-margin-top: calc(var(--header-h) + 5.65rem);
+  }
+}
 
 @media (max-width: 899px) {
   .chapter,
   .chapter:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
     row-gap: clamp(1.75rem, 4vw, 2.5rem);
-    padding-block: clamp(2.25rem, 6vw, 3.25rem);
+    padding-block: clamp(2rem, 5.5vw, 3rem);
   }
 
   .chapter:nth-child(even) .plate {
     order: 0;
-  }
-
-  .headline {
-    font-size: clamp(2.6rem, 8vw, 4.4rem);
   }
 
   .plate {
@@ -133,16 +279,38 @@
 
 @media (max-width: 639px) {
   .skills {
-    padding-block: clamp(3.5rem, 12vw, 4.5rem);
+    padding-bottom: clamp(3.5rem, 12vw, 4.5rem);
   }
 
-  .headline {
-    font-size: clamp(2.4rem, 11.5vw, 3.4rem);
+  .chapterNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chapterLink {
+    padding-block: 0.85rem;
+  }
+
+  .chapterLink + .chapterLink {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .chapterLink:nth-child(even) {
+    border-left: 1px solid var(--line);
+    padding-left: 0.9rem;
+  }
+
+  .chapterLink:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
   }
 
   .capability {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.1rem;
+  }
+
+  .capability::before {
+    top: calc(0.8rem + 0.65rem);
   }
 
   .capabilityDetail {

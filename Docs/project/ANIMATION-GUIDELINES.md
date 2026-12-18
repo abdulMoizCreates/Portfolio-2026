@@ -1,10 +1,24 @@
 # Animation Guidelines — Portfolio 2026
 
-**Status:** Canonical motion specification (updated to current implementation, 17 December 2026).  
-**Libraries:** GSAP 3.15.1, ScrollTrigger, SplitText, `@gsap/react`, Lenis 1.3.30. No WebGL scene is active; Three.js packages remain installed but unused.  
-**Related:** `.agents/skills/motion-engineering/SKILL.md`, `.agents/skills/gsap-*`, `.agents/skills/threejs-*`.
+**Status:** Canonical motion specification (updated to current implementation, 18 December 2026).  
+**Libraries:** GSAP 3.15.1, ScrollTrigger, SplitText, `@gsap/react`, Lenis 1.3.30. No WebGL canvas is active; Three.js packages remain installed but unused.  
+**Related:** `.agents/skills/motion-engineering/SKILL.md`, `.agents/skills/gsap-*`, `.agents/skills/threejs-*`, `Docs/project/DESIGN-SYSTEM.md`.
 
-**Current motion inventory:** Hero entrance (lead fade, masked name lines, portrait clip reveal, image settle, intro/button fade); section scroll reveals (masked headline lines, copy fades, plate clip-path reveal + image parallax scrub); Projects card stagger; mobile-menu entrance; header/nav/link/button hover states. No ticker, no marquee, no pins, no WebGL.
+**Current motion inventory:**
+
+| Moment | Implementation |
+| --- | --- |
+| Heading reveals | `src/lib/blurReveal.ts` — SplitText words → chars start blurred, slightly low and transparent, then sharpen/settle in place. Headings only (Hero `h1`, section `h2`s, project card `h3`s, Contact subheadings). |
+| Scroll & document progress | Fixed 3px oxblood `ScrollProgress` bar (`--progress` scaled with `transform: scaleX`). |
+| Hero | Load-triggered heading blur reveal; pointer parallax on portrait and rotating badge (fine pointers only); magnetic “View my work” pill; full-bleed pausable disciplines marquee. |
+| About | Heading blur reveal; main + detail architecture plates scrub parallax; stat count-up (`01+`, `100%`, `∞`) with final-value `aria-label`. |
+| Skills | Sticky four-chapter index on desktop with scroll-spy + active underline, anchor scrolling via Lenis; heading blur reveal per chapter; plate scrub parallax and pointer spotlight hover. |
+| Projects | Heading + card-title blur reveals; straight cards with pointer spotlight hover and image zoom. |
+| Contact | Heading + subheading blur reveals; rotating dark badge; slow pausable film-still marquee (3 stills, duplicated for loop); overview badges. |
+| Header & menu | Transparent → cream hairline on scroll; active nav underline via scroll-spy; mobile overlay fade/slide with focus trap, Escape and focus return. |
+| Pausable / static art | Marquees pause via their toggle and automatically offscreen (`IntersectionObserver`, 160px margin); reduced motion shows a static wrapped set with no toggle. Rotating badges spin continuously and stop under reduced motion. |
+
+**Removed from the earlier direction:** generic fade-up entrances on copy, buttons, stats, cards and list rows; clip-path wipes and scale-settle entrances on image plates; orbit lines, floating tool tiles, glass slabs, code windows, WebGL/chrome artifacts; pins; endless background loops.
 
 ---
 
@@ -12,13 +26,13 @@
 
 Motion is **editing**, not decoration.
 
-The site should feel like a title sequence and a well-cut film: elements enter with intention, the camera drifts, type reveals in masks, objects settle with weight, and nothing moves without a reason. The visitor should never wait for an animation to finish before they can read or click.
+The site should feel like a printed editorial spread brought to life by a title sequence and a well-cut film: headlines focus into place like a camera pulling focus, the camera drifts over photography as you scroll, typographic bands travel calmly, and details respond to the pointer. Nothing moves without a reason, and the visitor never waits for an animation before reading or clicking.
 
 Three rules:
 
-1. **One orchestrated moment per scene.** A masked headline, a camera move, a film strip, a project rail. Not ten small effects.
-2. **Motion follows hierarchy.** The eye is led from chapter marker → display type → body → artifact → action.
-3. **The static page must already be beautiful.** Animation enhances; it never rescues a weak composition.
+1. **One authored motion idea per section.** Headline focus, parallax depth, marquee rhythm, sticky chapter index, spotlight hover. Not the same entrance repeated on every element.
+2. **Motion follows hierarchy.** Headlines animate; supporting copy, buttons and images are present immediately. The eye is led from headline → body → photography → action.
+3. **The static page must already be beautiful.** Animation enhances; it never rescues a weak composition, and never hides content that should be readable now.
 
 ---
 
@@ -26,7 +40,7 @@ Three rules:
 
 ### Registration
 
-Create one client module, `src/lib/gsap.ts`:
+One client module, `src/lib/gsap.ts`:
 
 ```ts
 "use client";
@@ -46,103 +60,70 @@ export { gsap, ScrollTrigger, SplitText, useGSAP };
 - Do not import GSAP in server components.
 - `useGSAP` is a React hook and must run inside a client component.
 
+### Heading reveal helper
+
+`src/lib/blurReveal.ts` is the single implementation of the heading motion:
+
+```ts
+blurRevealHeading(element, {
+  scrollTrigger: { trigger: element, start: "top 84%", once: true }, // omit for load-triggered
+  delay: 0,
+  stagger: 0.014,
+  duration: 0.8,
+  y: 20,
+  blur: 9,
+});
+```
+
+Details:
+
+- Splits with `SplitText.create(element, { type: "words,chars", wordsClass: "split-word", charsClass: "split-char", tag: "span", aria: "auto", autoSplit: false })`.
+- Animates with `gsap.fromTo(chars, { opacity: 0, y, filter: "blur(Npx)" }, { opacity: 1, y: 0, filter: "blur(0px)", ease: "power3.out", clearProps: "filter,transform,opacity" })`.
+- Returns a cleanup function that kills the tween and calls `split.revert()`.
+- JSX headings keep explicit `{" "}` between line spans so SplitText does not concatenate words across spans. `aria: "auto"` preserves the readable `aria-label` (verified to match rendered text, e.g. `"A curious mind, on a creative journey."`).
+- `tag: "span"` keeps spans inline inside the heading so inline-block split chars baseline-align correctly.
+- Never call this on body copy, navigation, buttons, capability rows, notes or labels.
+
 ### Lenis
 
-Create one `SmoothScrollProvider` at the root. It owns Lenis, syncs ScrollTrigger, and exposes `scrollTo`, `stop`, and `start` through context for the header/mobile menu.
+One `SmoothScrollProvider` at the root owns Lenis, syncs ScrollTrigger, and exposes `scrollTo`, `stop`, and `start`.
 
-```tsx
-"use client";
+```ts
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) return; // native scrolling, instant anchors
 
-import { createContext, useContext, useEffect, useRef, useState } from "react";
-import Lenis from "lenis";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+const lenis = new Lenis({
+  duration: 1.1,
+  smoothWheel: true,
+  wheelMultiplier: 0.9,
+  touchMultiplier: 1.2,
+});
+const onScroll = () => ScrollTrigger.update();
+lenis.on("scroll", onScroll);
 
-type SmoothScrollContextValue = {
-  scrollTo: (target: string | HTMLElement, options?: { offset?: number }) => void;
-  stop: () => void;
-  start: () => void;
+const raf = (time: number) => lenis.raf(time * 1000);
+gsap.ticker.add(raf);
+gsap.ticker.lagSmoothing(0);
+
+document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+return () => {
+  lenis.off("scroll", onScroll);
+  lenis.destroy();
+  gsap.ticker.remove(raf);
 };
-
-const SmoothScrollContext = createContext<SmoothScrollContextValue | null>(null);
-
-export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
-  const lenisRef = useRef<Lenis | null>(null);
-  const [ready, setReady] = useState(false);
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) return;
-
-    const lenis = new Lenis({
-      duration: 1.1,
-      smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.2,
-    });
-    lenisRef.current = lenis;
-    setReady(true);
-
-    const onScroll = () => ScrollTrigger.update();
-    lenis.on("scroll", onScroll);
-
-    const raf = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(raf);
-    gsap.ticker.lagSmoothing(0);
-
-    return () => {
-      lenis.off("scroll", onScroll);
-      lenis.destroy();
-      lenisRef.current = null;
-      setReady(false);
-      gsap.ticker.remove(raf);
-    };
-  }, []);
-
-  return (
-    <SmoothScrollContext.Provider
-      value={{
-        scrollTo: (target, options) => lenisRef.current?.scrollTo(target, { offset: -96, ...options }),
-        stop: () => lenisRef.current?.stop(),
-        start: () => lenisRef.current?.start(),
-      }}
-    >
-      {children}
-    </SmoothScrollContext.Provider>
-  );
-}
-
-export function useSmoothScroll() {
-  const ctx = useContext(SmoothScrollContext);
-  if (!ctx) throw new Error("useSmoothScroll must be used inside SmoothScrollProvider");
-  return ctx;
-}
 ```
 
 Rules:
 
 - One Lenis instance. Never instantiate inside a section.
 - Do not combine Lenis with CSS `scroll-behavior: smooth`.
-- Anchor navigation uses Lenis `scrollTo` with the header offset.
+- Anchor scrolling uses `scrollTo(target, { offset })`. Lenis honours CSS `scroll-margin-top`; the reduced-motion fallback computes the target from `scroll-margin-top` too, so chapter links land below the fixed header (and sticky Skills index on desktop).
+- `window.scrollY` / `window.scrollTo` drive the scroll-spies and progress bar; Lenis updates native scroll position.
 - Stop Lenis while the mobile menu is open; restart on close.
 - On reduced motion, do not create Lenis. Native scrolling is used.
-- `ScrollTrigger.update()` must be called on Lenis scroll.
-- Remove the ticker callback and destroy Lenis on unmount.
-
-### ScrollTrigger refresh
-
-After fonts and the hero image are ready:
-
-```ts
-document.fonts.ready.then(() => ScrollTrigger.refresh());
-```
-
-Also refresh after:
-- The project rail mounts/unmounts.
-- A responsive layout switch.
-- A filter changes the number of cards.
-- The mobile menu closes (if it changes layout).
-
-Never call `ScrollTrigger.refresh()` in a scroll handler or animation loop.
+- Remove the ticker callback and destroy Lenis on unmount. The font-ready refresh runs once on mount.
+- `ScrollTrigger.refresh()` once after fonts are ready; never in a scroll handler or animation loop.
 
 ---
 
@@ -152,273 +133,210 @@ Never call `ScrollTrigger.refresh()` in a scroll handler or animation loop.
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `micro` | `0.18–0.26s` | Hover, arrow shift, focus |
-| `reveal` | `0.5–0.7s` | Paragraphs, rows, small artifacts |
-| `scene` | `0.8–1.1s` | Headline masks, large artifact entrances |
-| `cinematic` | `1.0–1.4s` | Hero title sequence, contact statement |
-| `ambient` | `8–20s` | Slow parallax drift, film strip travel |
+| `micro` | `0.18–0.26s` | Hover, arrow shift, underline, focus |
+| `reveal` | `0.5–0.86s` | Heading blur reveals, subheadings, card titles |
+| `scene` | `0.8–0.95s` | Hero name and section display headings |
+| `counter` | `1.25s` | Stat count-up |
+| `ambient` | `26s` | Rotating badge ring spin |
+| `marquee` | `36–46s` | Disciplines band (36s) and Contact film strip (46s) |
 
 ### Easing
 
-- Default: `power2.out`
-- Entrances: `power3.out` or `expo.out`
-- Exits/transitions: `power3.inOut`
-- Scroll scrub: linear by definition; use `scrub: 1` for a slight lag
-- Hover: `power2.out`
+- Default: `power2.out` / `power3.out`
+- Heading reveals: `power3.out`
+- Counters: `power2.out`
+- Pointer quickTo: `power3.out` (0.45–0.9s settle)
+- Marquee: `linear` infinite
+- Scroll scrub: `linear` (`scrub: true`)
+- CSS hovers: `cubic-bezier(0.22, 1, 0.36, 1)` or `ease`
 - **Never:** `back`, `elastic`, `bounce`, or spring overshoot
 
-### Stagger
+### Per-heading reveal values
 
-- Text lines: `0.06–0.08s`
-- Rows/items: `0.05–0.07s`
-- Artifacts: `0.08–0.12s`
-- Maximum total stagger sequence: `0.4s` before the last item begins
+| Heading | Trigger | Duration | Stagger | y | blur |
+| --- | --- | --- | --- | --- | --- |
+| Hero name | on mount, delay `0.16s` | `0.92s` | `0.026s` | `26` | `12px` |
+| About `h2` | heading `top 84%`, once | `0.82s` | `0.016s` | `22` | `10px` |
+| Skills chapter `h2` | heading `top 85%`, once | `0.78s` | `0.014s` | `20` | `9px` |
+| Projects `h2` | heading `top 84%`, once | `0.86s` | `0.018s` | `24` | `10px` |
+| Project card `h3` | title `top 94%`, once | `0.6s` | `0.012s` | `14` | `6px` |
+| Contact `h2` | heading `top 82%`, once | `0.9s` | `0.02s` | `24` | `10px` |
+| Contact subheadings | each title `top 94%`, once | `0.5s` | `0.02s` | `10` | `5px` |
 
-### Delay
-
-- First hero reveal may start `0.1s` after mount.
-- Section reveals start when 15–20% of the section is visible.
-- Never delay content beyond `0.4s` after it enters the viewport.
+Total heading sequence stays short; the heading is fully sharp and settled within ~1.2–1.6s of entering. Content is never delayed behind it.
 
 ---
 
 ## 4. Section choreography
 
-### Hero — “title sequence”
+All GSAP setup lives in each section's `useGSAP` scoped to its ref, gated behind `gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", ...)`, with `mm.revert()` and helper cleanups returned on unmount.
 
-1. Page background and grain are already present.
-2. `Hi, I’m` label fades up (`0.4s`).
-3. `ABDUL` mask-reveals from below (`0.9s`, `expo.out`).
-4. `MOIZ` italic mask-reveals with `0.08s` stagger (`1.0s`).
-5. Portrait settles from `scale 1.03`, `y 24` to final (`1.1s`).
-6. Orbit line draws (`0.8s`, delay `0.5s`).
-7. Tool tiles stagger in (`0.08s` each, slight rotation to 0).
-8. Nav, availability, timeline, scroll cue fade in (`0.5s`, delay `0.4s`).
+### Hero — entrance
 
-Constraints:
+1. Name `h1` blur-reveals: letters start `opacity: 0`, `y: 26`, `filter: blur(12px)` and settle sharp at their final position (`delay 0.16`, `0.92s`, `stagger 0.026`, `clearProps`). This is the only load animation.
+2. Lead “I am”, intro paragraph, buttons, portrait card and marquee are visible immediately (no fade-up/clip-path entrance).
+3. Portrait stage (fine pointer + no-preference only): pointer move parallaxes the portrait `±8px x / ±7px y` and the rotating badge `±5px / ±4px` with `gsap.quickTo` (0.8–0.9s settle); resets to 0 on pointer leave. Listeners removed on cleanup.
+4. “View my work” pill uses `useMagnetic` (strength `0.3`, max `12px`, `quickTo` 0.45s, fine pointer + no-preference only); resets on pointer leave/blur; kills tweens on unmount. Does not move layout.
+5. Hero portrait sits in an oxblood rounded card (`--radius-media`, 12px) with the full-colour cutout; a rotating circular badge overlaps its top-left corner. Portrait remains unfiltered and full colour.
+6. Full-bleed disciplines marquee (`band` variant, 36s) sits at the bottom edge: Web Development, Visual Design, Video Editing, AI Filmmaking, Creative Technologist separated by four-point star marks, alternating sans bold and Playfair italic. Pausable circular control on the right; pauses offscreen.
 
-- Entire sequence ≤ `1.6s`.
-- No element remains hidden if JS fails; use a mounted class and `gsap.from`.
-- Pointer parallax: portrait ±6px, tiles ±10px, orbit ±4px. Cap with `quickTo`; never animate on every mousemove with a tween.
-- Idle tile float is optional and slow (12–16s), and must pause offscreen.
+### About
 
-### About — “the studio desk”
+- Heading `h2` blur-reveals on scroll (see table).
+- Lead, headline text, body paragraph, stat labels and plates are visible immediately.
+- Architecture plates: tall main plate on the right, smaller detail plate overlapping its lower-left corner. Both use scrubbed image parallax inside `overflow: hidden` rounded figures:
+  - Main image `yPercent -4 → 4` at `scale 1.1` across `section top bottom → bottom top`.
+  - Detail image `yPercent 4 → -4` at `scale 1.14` across the same range.
+- Stats: numeric stat values count up once when the stat row reaches `top 88%` (`1.25s`, `power2.out`, prefix/suffix/padding preserved). `∞` is left as static text. Each `<dd>` carries `aria-label` with the final value and restores the raw text on completion, so assistive tech never hears intermediate digits. No entrance fade on the stats.
 
-1. Label and headline lines mask-reveal (`0.7s`).
-2. Paragraph and CTA fade/slide (`0.5s`, stagger `0.08s`).
-3. Monoliths rise from below with different depths (`1.0s`, stagger `0.12s`).
-4. Orbital line draws (`0.9s`).
-5. Code window scales/settles (`0.7s`).
-6. Terminal code begins typing only when the window is 30% visible; types once.
-7. Interest rows stagger (`0.06s`).
-8. Stats count up only if real numbers are verified; otherwise fade.
+### Skills — four chapters
 
-Scroll:
+- Four alternating chapters (`Web Development`, `Visual Design`, `Video Editing`, `AI Filmmaking`), each with serif lead + bold focus word, body, three capability rows and one straight landscape plate. DOM order equals copy → plate; visual order alternates via CSS grid.
+- Chapter index `nav[aria-label="Skill chapters"]`: four equal columns of number + label with a 2px oxblood underline that transitions in on the active link.
+  - Desktop `≥ 900px`: sticky at `top: var(--header-h)` with a cream background extended across the gutters. Each chapter has `scroll-margin-top: calc(var(--header-h) + 5.65rem)`, so anchor jumps clear both header and sticky index.
+  - Mobile `< 900px`: static grid in flow; chapter anchors use section clearance.
+  - Active chapter is driven by a passive scroll listener + `requestAnimationFrame` (line = `innerHeight * 0.42`; last chapter whose top has passed the line) with click-time `setActiveChapter` and `aria-current="location"`. Listener and pending frame are cleaned up.
+- Each chapter heading `h2` blur-reveals on scroll.
+- Each plate image: scrubbed parallax `yPercent -4 → 4` at `scale 1.1` across its chapter, inside a rounded overflow-hidden figure.
+- Plate hover (non-touch): pointer move writes `--spot-x` / `--spot-y`; a soft radial `::after` spotlight fades in (`opacity` transition 420ms, `mix-blend-mode: soft-light`) and the photo warms toward full colour on hover. No tilt, no layout shift.
 
-- Monolith parallax: foreground `-6%`, mid `-3%`, background `+2%` over the section.
-- Do not parallax the code window text.
-- Star sparkle rotates very slowly (`60s`) only if offscreen-paused; otherwise static.
+### Projects
 
-### Skills — four acts
+- Intro `h2` (“My Projects”) blur-reveals on scroll; the intro paragraph renders immediately.
+- Straight 16:10 landscape cards in a flat three-column grid (two columns tablet, one column mobile). No tilt, rotation or overlap.
+- Each card `h3` title blur-reveals when its title approaches the viewport (`top 94%`, once); card body/subtitle/summary/meta and covers render immediately — no card fade-up, stagger or scale-in.
+- Card hover (non-touch pointer): pointer spotlight on the cover media (`--spot-x` / `--spot-y`, soft-light radial overlay fading in) and cover image zooms gently to `scale 1.04` while lifting toward full colour. Index numerals tint oxblood.
+- While project links are pending, a single honest note “Project links are coming soon.” closes the section; titles render as plain text, not dead links.
 
-The four scenes must not share an entrance.
+### Contact — the invitation
 
-#### Development
-
-- Copy: label → display (mask) → body → CTA.
-- Code window rises and settles (`0.8s`).
-- Glass slabs stagger (`0.08s`).
-- Stack bar slides in from the right (`0.7s`).
-- Feature row rules draw (`0.5s`).
-- Optional typing inside the editor, once, short (≤3 lines).
-
-#### Visual Design
-
-- Poster lands like a print (`scale 0.98 → 1`, `y 30 → 0`, `rotate -1.5deg → 0`, `0.8s`).
-- Photoshop panel and palette card follow (`0.08s` stagger).
-- Chrome ring rotates slowly with scroll (`rotateY` tied to scroll).
-- Glass identity card settles last.
-- Capability rows fade/stagger.
-
-#### Video Editing
-
-- Film strip enters from the right edge with a curved path (`x 8% → 0`, `1.0s`).
-- Edit bay rises (`0.9s`).
-- Camera settles (`0.8s`).
-- Pr/Ae/Figma tiles stagger.
-- Timeline playhead can follow pointer on hover; no fake playback.
-- Feature row reveals after the art.
-
-#### AI Filmmaking
-
-- Prompt text types (`1.2s`, once).
-- Result stills crossfade/develop (`opacity` + slight `scale`), like a grade coming up.
-- Camera rig settles.
-- AI tool chips stagger.
-- Grade panel fades in last.
-- Scroll can crossfade the cinematic stills; do not autoplay video.
-
-### Projects — “the exhibition rail”
-
-- Sticky title block: label → display → body → counter.
-- Cards enter from the right (`x 60 → 0`, `opacity 0 → 1`, `0.7s`, stagger `0.08s`).
-- Card hover: image scale `1.03`, metadata arrow shifts; no tilt.
-- Rail:
-  - Native scroll-snap as the base.
-  - Optional GSAP horizontal scrub on desktop with a pinned section; only if it feels better than native and does not trap the page.
-  - Arrows scroll by one card width.
-  - Progress bar tied to rail scroll progress.
-  - Auto-marquee: optional, very slow (`40–60s` loop), pauses on hover/focus/touch/reduced motion. Do not auto-marquee if fewer than 4 cards.
-- Filter change: cards fade/reflow (`0.3s`), no layout jump.
-
-### Contact — “the invitation”
-
-1. Film strip drifts slowly (`-2%` over the section).
-2. Burgundy arc draws (`1.0s`).
-3. `Let’s Create` mask-reveals; `Something` follows; `Extraordinary.` in oxblood italic reveals last (`0.08s` stagger).
-4. Supporting line and email action fade (`0.5s`).
-5. Film strip continues slow parallax; no loop jerk.
-
-Constraints:
-
-- The headline must be fully readable within `1.2s` of entering.
-- Email copy feedback is a small inline confirmation, not a toast.
-
-### Footer — “colophon”
-
-- Top rule draws from left (`0.6s`).
-- Columns stagger (`0.05s`).
-- Social icons fade (`0.4s`).
-- No scroll effects; the page ends calmly.
+- Closing dark `ink-900` panel (`footer#contact`). Badge and headline render in cream; body `cream-300`; notes/bottom bar `grey-300`.
+- Rotating dark-tone badge (text “Let's create something extraordinary ·”) spins via CSS `26s linear infinite`; hidden on `< 900px`; stops under reduced motion.
+- Headline `h2` blur-reveals on scroll (serif “Let's Create Something” + bold sans “Extraordinary.”).
+- Body sentence, Explore links and Connect socials render immediately.
+- Subheadings `Explore` and `Connect` blur-reveal on approach (`top 94%`, once).
+- Connect icons are circular 44px controls; pending socials render as disabled buttons with accessible “link coming soon” names and a single note.
+- Film band: full-width `film` marquee (46s loop) showing three colour-graded city stills (`contact-film-01/02/03.webp`) in 3:2 rounded frames, duplicated for a seamless loop. Pausable circular control; pauses offscreen; images are `alt=""` because the group is labelled and has an sr-only description.
+- Bottom bar: copyright + “Designed & Developed with Passion.” + circular back-to-top button (`aria-label="Back to top"`) that calls `scrollTo("#top", { offset: 0 })`.
+- Contact doubles as the closing footer; no separate footer animation.
 
 ### Header
 
-- Transparent at top; gains cream background + hairline after 40px.
-- Hides on scroll down, reveals on scroll up (`0.3s`).
-- Always visible when focus is inside.
-- Mobile menu: cream full-screen, links stagger `0.04s`, background scales/fades from the button.
+- Transparent at top; scroll listener (`requestAnimationFrame`-throttled, passive) sets `data-scrolled` once `scrollY > 24` to show the cream background and hairline. No hide-on-scroll behaviour.
+- Active section underline follows a scroll-spy over `[data-section]` (About, Skills, Projects, Contact): line at 42% of viewport height picks the last section whose top has passed; at page bottom the last section (Contact) is forced active so tall viewports (e.g. 2560×1440) still highlight Contact. No nav link is active over the Hero. Sets `data-active` and `aria-current="location"`.
+- Mobile menu (`≤ 900px`): cream full-screen overlay with a `320ms` fade/slide-in, oversized links, Contact in Playfair italic, bottom line + pill action. Locks body scroll, stops Lenis, focuses first link, traps Tab/Shift+Tab, closes on Escape, restores focus to trigger and restarts Lenis. Closes automatically on crossing to desktop breakpoint.
+
+### Global primitives
+
+- **ScrollProgress** (`layout.tsx`): fixed 3px oxblood bar at the very top (`z-index: 86`, `pointer-events: none`, `aria-hidden`), spans `scaleX(progress)` via `--progress` updated on rAF-throttled scroll/resize. No transition lag; reads exact document progress.
+- **Marquee** (`role="group"` with `aria-label` + sr-only description):
+  - Duplicated track groups (`aria-hidden="true"`) translate `0 → -50%` with `linear infinite` over `--marquee-duration`; `will-change: transform`.
+  - Pause button: circular 44px, `aria-label` toggles “Pause …”/“Play …”, `aria-pressed` reflects paused state, icon swaps Pause ↔ Play (`lucide-react`, 15px).
+  - Automated pause: `IntersectionObserver` (`rootMargin: 160px 0px`) sets `data-offscreen`; both user pause and offscreen pause set `animation-play-state: paused` on the track.
+  - Reduced motion: single group only (`+ .group { display: none }`), groups wrap naturally, animation removed, toggle hidden — a complete static row.
+  - No hover-pause hijack; the explicit control toggles playback.
+- **RotatingBadge**: circular SVG badge with text on a circular `<textPath>` and a four-point star center; `aria-hidden`. Ring rotates `26s linear infinite`; static under reduced motion. Used on Hero portrait (light) and Contact (dark).
 
 ---
 
 ## 5. ScrollTrigger conventions
 
-### Basic reveal
+### Heading blur reveal (current standard)
 
 ```tsx
-useGSAP(() => {
-  gsap.from("[data-reveal]", {
-    y: 28,
-    opacity: 0,
-    duration: 0.65,
-    ease: "power3.out",
-    stagger: 0.07,
-    scrollTrigger: {
-      trigger: scope.current,
-      start: "top 78%",
-      once: true,
-    },
-  });
-}, { scope });
+const heading = scope.current?.querySelector<HTMLElement>("[data-about-heading]");
+if (heading) {
+  cleanups.push(
+    blurRevealHeading(heading, {
+      scrollTrigger: { trigger: heading, start: "top 84%", once: true },
+      duration: 0.82,
+      stagger: 0.016,
+      y: 22,
+      blur: 10,
+    }),
+  );
+}
 ```
+
+Every animating section wraps per-section setup in `gsap.matchMedia()` gated on `(prefers-reduced-motion: no-preference)`, reverts it and runs helpers' cleanups on unmount.
 
 ### Parallax
 
 ```tsx
-gsap.to("[data-monolith='front']", {
-  yPercent: -6,
-  ease: "none",
-  scrollTrigger: {
-    trigger: scope.current,
-    start: "top bottom",
-    end: "bottom top",
-    scrub: 1,
+gsap.fromTo(
+  image,
+  { yPercent: -4, scale: 1.1 },
+  {
+    yPercent: 4,
+    scale: 1.1,
+    ease: "none",
+    scrollTrigger: {
+      trigger: chapter,
+      start: "top bottom",
+      end: "bottom top",
+      scrub: true,
+    },
+  },
+);
+```
+
+### Counters
+
+```tsx
+gsap.to(counter, {
+  value: target,
+  duration: 1.25,
+  ease: "power2.out",
+  scrollTrigger: { trigger: statsRow, start: "top 88%", once: true },
+  onUpdate: () => {
+    element.textContent = `${prefix}${String(Math.round(counter.value)).padStart(pad, "0")}${suffix}`;
+  },
+  onComplete: () => {
+    element.textContent = raw;
   },
 });
 ```
 
-### Pinning
+The element keeps `aria-label={raw}` throughout so assistive tech reads the final value.
 
-Only if the narrative requires a held stage:
+### Pinning / batching
 
-```tsx
-const mm = gsap.matchMedia();
-mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: stageRef.current,
-      start: "top top",
-      end: "+=120%",
-      pin: true,
-      scrub: 1,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
-    },
-  });
-  // build the scene
-  return () => tl.scrollTrigger?.kill();
-});
-```
-
-Rules:
-
-- Pin a dedicated stage, never the entire page.
-- Pin only on desktop if mobile composition differs.
-- Always define a cleanup.
-- Avoid pinning more than one section on the page.
-- Test with browser zoom and reduced motion.
-
-### Batching
-
-Use `ScrollTrigger.batch()` for repeated rows/cards:
-
-```tsx
-ScrollTrigger.batch("[data-row]", {
-  start: "top 85%",
-  once: true,
-  onEnter: (batch) => gsap.from(batch, { y: 20, opacity: 0, stagger: 0.06, duration: 0.5 }),
-});
-```
+- No pinned sections and no `ScrollTrigger.batch` in the current direction.
+- If a future approved scene genuinely needs pinning, pin a dedicated stage on desktop only (`gsap.matchMedia`), always kill the trigger in cleanup, never pin the whole page, and never run more than one pinned section.
 
 ### Refresh
 
-- After `document.fonts.ready`.
-- After hero image `decode()`.
-- After project filter changes.
-- After resize/layout mode switch.
-
-Do not refresh on every image load.
+- Once after `document.fonts.ready` (provider).
+- After layout-changing breakpoint changes (matchMedia handles re-init).
+- Never on every image load or in a scroll handler.
 
 ---
 
 ## 6. SplitText conventions
 
-Use only for display headlines and one-line statements.
+Use only through `blurRevealHeading` for display headlines and card titles (`.tsx` headings already carry the data attributes).
 
 ```tsx
-const split = new SplitText(headlineRef.current, {
-  type: "lines",
-  linesClass: "line",
-  mask: "lines",
+const split = SplitText.create(element, {
+  type: "words,chars",
+  wordsClass: "split-word",
+  charsClass: "split-char",
+  tag: "span",
+  aria: "auto",
+  autoSplit: false,
 });
-
-gsap.from(split.lines, {
-  yPercent: 110,
-  duration: 0.9,
-  ease: "expo.out",
-  stagger: 0.07,
-});
-
-return () => split.revert();
 ```
 
 Rules:
 
-- Split into lines, not characters. Word-level only for short statements.
-- Preserve accessible text. Recommended: keep the original element with `aria-label`, mark the split clone `aria-hidden="true"`, or avoid splitting content that screen readers need to read linearly.
+- **Headings only.** Never split body copy, navigation, buttons, labels, capability rows or notes.
+- Split into `words,chars` so lines can wrap naturally at word boundaries while chars animate individually; `.split-word` / `.split-char` are `display: inline-block` in `globals.css` (needed for transforms/filters). Headings use `padding-bottom` / negative margin where descenders need clearance from clipping companions.
+- `aria: "auto"` labels the container and hides the decorative split spans; verify `aria-label` equals the heading's readable text (explicit `{" "}` between JSX spans prevents concatenated labels).
+- `tag: "span"` keeps inline flow inside headings.
+- Animate `opacity`, `y` and `filter: blur()` on chars; `clearProps: "filter,transform,opacity"` after completion so nothing stays promoted/transformed.
 - Revert on cleanup and before re-splitting.
-- Do not split body copy, navigation, buttons, labels, or form fields.
-- Ensure the final text is visible without JS. Use `gsap.from` after mount, not CSS `visibility: hidden` in the initial HTML.
-- Check line breaks at 390px and 1672px; re-split on breakpoint change via `matchMedia`.
+- Content is never hidden by CSS awaiting JS; the tween uses `fromTo` after mount within a scoped effect and reverts completely under reduced motion.
+- Check line breaks at 360px and 1672px+; headings wrap at word level because words are the wrapping units.
 
 ---
 
@@ -428,30 +346,40 @@ The reduced-motion experience is a **designed state**, not a broken page.
 
 When `prefers-reduced-motion: reduce`:
 
-- No Lenis.
-- No pinning, scrub, parallax, auto-marquee, or auto-rotation.
-- No SplitText animation; text is fully visible.
-- No idle float.
-- No WebGL scene is mounted.
-- Opacity transitions may remain under `150ms`, or be removed entirely.
-- Video does not autoplay.
-- Hover states still work (they are user-initiated).
-- The page remains visually complete.
+- No Lenis (native scroll; anchor jumps are instant and honour `scroll-margin-top`).
+- No heading splitting; zero `.split-char` nodes; headings are plain visible text.
+- No ScrollTrigger tweens: no parallax, no counters (final stat values render immediately), no reveal animation.
+- No pointer parallax or magnetic movement (`matchMedia` skips setup); no spotlight dependency for understanding content.
+- No marquee animation: single wrapped group, static, toggle hidden.
+- No rotating badge spin: static ring.
+- No pinning, idle float, auto-rotation, or WebGL canvas.
+- Header/nav/underline/menu CSS transitions remain short user-initiated state feedback; mobile menu still opens/closes with focus management.
+- Hover states still work (user-initiated).
+- The page remains visually complete at every breakpoint.
 
 Implementation patterns:
 
 ```tsx
-const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-if (reduce) return; // skip GSAP setup
-```
-
-or:
-
-```tsx
 const mm = gsap.matchMedia();
 mm.add("(prefers-reduced-motion: no-preference)", () => {
-  // animations
+  // tweens, ScrollTriggers, pointer listeners
 });
+return () => mm.revert();
+```
+
+```ts
+// pointer effects
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = window.matchMedia("(pointer: fine)").matches;
+if (reduce || !fine) return;
+```
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .ring { animation: none; }
+  .track { animation: none; width: auto; flex-wrap: wrap; }
+  .toggle { display: none; }
+}
 ```
 
 Always test with Playwright:
@@ -464,25 +392,24 @@ const context = await browser.newContext({ reducedMotion: "reduce" });
 
 ## 8. Cleanup
 
-Every client animation must clean up:
+Every client-side effect must clean up:
 
-- `useGSAP` scope/context handles GSAP tweens and ScrollTriggers created inside it.
-- Manually kill any trigger created outside the context.
-- Revert SplitText.
-- Destroy Lenis and remove the ticker callback.
-- Remove `IntersectionObserver`s.
-- Cancel `requestAnimationFrame` loops.
-- Remove pointer/resize listeners.
-- If WebGL is ever reintroduced, dispose renderer, geometries, materials, and textures.
-- Clear timeouts used for typing or copy feedback.
+- `useGSAP` scope/context handles GSAP tweens and ScrollTriggers created inside it; also call `mm.revert()` and every `blurRevealHeading` cleanup (`tween.kill()` + `split.revert()`).
+- Pointer listeners (Hero parallax, spotlight, magnetic) removed on unmount.
+- Kills tweens on magnetic element; pointer parallax quickTo tweens target scoped nodes and are discarded with the component.
+- Remove scroll/resize listeners and cancel pending frames (Skills chapter spy, SiteHeader active/scrolled, ScrollProgress).
+- Disconnect `IntersectionObserver`s (Marquee offscreen pause, menu components).
+- Destroy Lenis and remove the ticker callback (provider).
+- Restore body overflow and Lenis start on mobile-menu close/unmount.
+- No WebGL resources to dispose while canvas stays unmounted.
 
 Checklist:
 
 - [ ] No duplicate ScrollTriggers after resize or strict-mode double effects.
-- [ ] No orphaned pins.
-- [ ] No memory growth after repeated mount/unmount.
-- [ ] No console warnings.
-- [ ] Reduced-motion mode does not leave transforms applied.
+- [ ] No leftover inline `filter`/`transform`/`opacity` on split chars after reveal.
+- [ ] No orphaned pins, timers, observers or listeners.
+- [ ] No console warnings on load (LCP warning only appears in dev under synthetic scripted scrolling; not in production).
+- [ ] Reduced-motion mode renders complete final state with zero split chars/animations.
 
 ---
 
@@ -490,14 +417,12 @@ Checklist:
 
 ### Animation
 
-- Animate `transform` and `opacity` only.
-- Avoid animating `filter: blur()` on large surfaces.
-- Avoid animating `box-shadow`; animate a pseudo-element's opacity instead.
-- Use `will-change: transform` only during an entrance; remove afterward.
-- Use `force3D: true` sparingly; modern browsers handle it.
-- Pause loops when the tab is hidden (`document.visibilityState`).
-- Pause offscreen art (IntersectionObserver).
-- Avoid animating dozens of DOM nodes simultaneously; batch or simplify.
+- Headline blur runs only on small heading chars and clears after completion; never animate `filter: blur()` on large surfaces or body copy.
+- Animate `transform`, `opacity`, and short-lived char `filter`; never layout properties.
+- `will-change: transform` only on marquee tracks and progress bar (continuous compositor effects); avoid persistent `will-change` on sections.
+- Marquees pause automatically when offscreen (IntersectionObserver, 160px margin) and when the document is hidden (browser automatically deprioritizes CSS animations for hidden tabs).
+- Text stays readable while headings focus in; no animation blocks interaction.
+- No ticker beyond Lenis/GSAP's single ticker; pointer handlers are passive quickTo calls.
 
 ### WebGL
 
@@ -509,7 +434,7 @@ Checklist:
 - No Three.js chunk is loaded (packages unused).
 - No long task > 200ms during load.
 - 60fps on a standard laptop; stable on a mid-range phone.
-- Lighthouse mobile performance ≥ 90 target.
+- Lighthouse mobile performance ≥ 90 target (not yet measured — track in Phase 12).
 
 ---
 
@@ -517,15 +442,16 @@ Checklist:
 
 Reject:
 
-- Fade-up on every section as the only motion idea.
-- Text that animates letter-by-letter like a 2012 agency site.
-- Scroll-hijacking the entire page.
-- Multiple pinned sections in a row.
-- Infinite floating objects everywhere.
-- Parallax on body text.
-- Hover effects that move layout.
+- A generic fade-up/slide-up entrance on every section as the motion idea; no entrance animation on body copy, buttons, stat rows, notes or cards (headings only).
+- Clip-path wipes, scale-settle entrances or rotation entrances on media plates/cards.
+- Letter-by-letter animation on body copy, navigation, labels or buttons; heading chars animate only through the blur-sharpen focus reveal.
+- Scroll-hijacking the entire page; pinned sections.
+- Multiple stacked reveals with long delays; content hidden before JS runs.
+- Infinite floating objects, decorative loops, orbit lines, or unapproved marquee content.
+- Marquees without a pause control, offscreen pause, or reduced-motion static state.
+- Parallax on body text; hover effects that move layout; cards that tilt or overlap.
 - Autoplaying video with sound.
-- Animations that replay every time the user scrolls up.
+- Animations that replay every time the user scrolls up (`once: true` for reveals/counters).
 - Motion that makes the reference composition unrecognisable.
 - A 3D scene used to show off instead of serving the narrative.
 
@@ -535,14 +461,15 @@ Reject:
 
 Before marking motion complete:
 
-- [ ] Hero sequence ≤ 1.6s and content readable immediately after.
-- [ ] Each scene has a distinct motion grammar.
-- [ ] No animation blocks interaction.
-- [ ] 60fps during scroll on a standard device.
-- [ ] Reduced motion shows a complete page.
-- [ ] Resize does not duplicate triggers or break pins.
-- [ ] No horizontal overflow caused by transforms.
-- [ ] All cleanup runs without errors.
-- [ ] 3D pauses offscreen and disposes.
-- [ ] No console warnings.
-- [ ] The site is still beautiful with animation disabled.
+- [x] Headings split into chars, start soft/low/transparent and settle sharp/in place/opaque; `aria-label` matches text; end state has no leftover inline styles.
+- [x] Only headings animate as reveals; copy, buttons, cards, stats and plates have no entrance tweens.
+- [x] Each scene has a distinct motion grammar (hero pointer + marquee, about parallax + counter, skills sticky index + spotlight, projects spotlight, contact film strip).
+- [x] No animation blocks interaction; copy is readable immediately.
+- [x] Marquees pause via control and offscreen; badges/marquees static and complete under reduced motion.
+- [x] Reduced motion shows a complete page with zero split chars, static stats, no overflow.
+- [x] Resize does not duplicate splits or triggers; scroll-spy updates correctly including bottom of page on 2560×1440.
+- [x] No horizontal overflow at 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560.
+- [x] All cleanup runs without console errors.
+- [x] No WebGL canvas / Three.js chunk loaded; `pin-spacer` count is zero.
+- [ ] 60fps profiling on a standard device and Lighthouse run with CLS/INP checks (Phase 12 pending).
+- [x] The site is still beautiful with animation disabled.

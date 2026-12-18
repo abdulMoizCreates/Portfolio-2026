@@ -1,6 +1,6 @@
 .work {
   position: relative;
-  padding-top: calc(var(--header-h) + clamp(2rem, 5vh, 3.5rem));
+  padding-top: calc(var(--header-h) + var(--section-clearance));
   padding-bottom: var(--section-y);
   overflow: clip;
 }
@@ -13,43 +13,29 @@
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-  align-items: end;
-  gap: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
   padding-bottom: clamp(2rem, 4.5vw, 3.25rem);
 }
 
 .display {
-  font-size: clamp(3.4rem, 7.6vw, 8rem);
-  line-height: 0.86;
-}
-
-.mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-  margin-bottom: -0.08em;
-}
-
-.maskFocus {
-  margin-top: clamp(0.1rem, 0.4vw, 0.3rem);
-  margin-left: clamp(0.7rem, 3vw, 3rem);
-  padding-right: 0.1em;
-  margin-right: -0.1em;
+  font-size: var(--display-section);
+  line-height: 0.94;
 }
 
 .lineLead {
-  line-height: 0.98;
+  line-height: 1;
 }
 
 .lineFocus {
-  line-height: 0.9;
+  line-height: 0.94;
 }
 
 .body {
-  max-width: 30ch;
+  max-width: 38ch;
+  margin-top: clamp(1.25rem, 2.4vw, 1.75rem);
   color: var(--ink-600);
-  font-size: clamp(1rem, 1.05vw, 1.1rem);
+  font-size: clamp(1rem, 1.08vw, 1.125rem);
   line-height: 1.65;
   text-wrap: pretty;
 }
@@ -71,7 +57,29 @@
   position: relative;
   aspect-ratio: 16 / 10;
   overflow: hidden;
+  border-radius: var(--radius-media);
   background: var(--cream-300);
+  box-shadow: 0 20px 52px rgba(23, 20, 18, 0.09);
+}
+
+.cardMedia::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: radial-gradient(
+    20rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(248, 243, 236, 0.3),
+    transparent 60%
+  );
+  content: "";
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.cardMedia:hover::after {
+  opacity: 1;
 }
 
 .cardImage {
@@ -82,20 +90,42 @@
     filter 500ms ease;
 }
 
-.card:hover .cardImage {
-  transform: scale(1.04);
-  filter: saturate(0.9) sepia(0.03) contrast(1.02) brightness(0.99);
+.cardMedia:hover .cardImage {
+  transform: scale(1.05);
+  filter: saturate(0.95) sepia(0.03) contrast(1.02) brightness(0.99);
 }
 
 .cardBody {
   padding-top: 1rem;
 }
 
+.cardHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
 .cardTitle {
-  font-size: clamp(1.4rem, 1.9vw, 1.95rem);
+  font-size: clamp(1.35rem, 1.6vw, 1.75rem);
   font-weight: 700;
   letter-spacing: -0.035em;
-  line-height: 1.05;
+  line-height: 1.08;
+}
+
+.cardIndex {
+  flex: none;
+  color: var(--ink-500);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(0.9rem, 1vw, 1.02rem);
+  font-style: italic;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 240ms ease;
+}
+
+.card:hover .cardIndex {
+  color: var(--oxblood-800);
 }
 
 .cardLink {
@@ -123,18 +153,39 @@
   line-height: 1.45;
 }
 
+.cardSummary {
+  max-width: 38ch;
+  margin-top: 0.55rem;
+  color: var(--ink-500);
+  font-size: clamp(0.9375rem, 0.95vw, 0.9875rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
 .cardMeta {
-  margin-top: 0.75rem;
+  margin-top: 0.9rem;
   color: var(--ink-500);
   font-size: 0.875rem;
   line-height: 1.4;
 }
 
 .note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
   color: var(--ink-500);
   font-size: 0.9375rem;
   line-height: 1.5;
+}
+
+.note::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--oxblood-800);
+  content: "";
 }
 
 .empty {
@@ -146,20 +197,6 @@
 /* Responsive -------------------------------------------------------------- */
 
 @media (max-width: 1023px) {
-  .intro {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 1.5rem;
-  }
-
-  .display {
-    font-size: clamp(3.4rem, 8.6vw, 6rem);
-  }
-
-  .body {
-    max-width: 34rem;
-  }
-
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -173,22 +210,17 @@
   }
 
   .cardTitle {
-    font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+    font-size: clamp(1.4rem, 2.6vw, 1.65rem);
+  }
+
+  .cardSummary {
+    max-width: 48ch;
   }
 }
 
 @media (max-width: 639px) {
   .work {
-    padding-top: calc(var(--header-h) + 1.75rem);
     padding-bottom: 4rem;
-  }
-
-  .display {
-    font-size: clamp(3rem, 14vw, 4.4rem);
-  }
-
-  .maskFocus {
-    margin-left: 0.6rem;
   }
 
   .grid {
@@ -206,6 +238,6 @@
   }
 
   .cardTitle {
-    font-size: 1.5rem;
+    font-size: 1.4rem;
   }
 }

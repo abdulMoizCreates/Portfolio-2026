@@ -10,22 +10,22 @@
 .inner {
   display: grid;
   flex: 1;
-  grid-template-areas:
-    "lead portrait"
-    "name portrait"
-    "intro portrait";
-  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-  grid-template-rows: auto auto auto;
-  align-content: center;
-  align-items: start;
-  column-gap: clamp(1.5rem, 4vw, 4.5rem);
-  padding-top: clamp(1.5rem, 4vh, 3rem);
-  padding-bottom: clamp(2rem, 5vh, 3.5rem);
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  column-gap: clamp(2rem, 5vw, 5rem);
+  padding-top: clamp(1.5rem, 3vh, 2.5rem);
+  padding-bottom: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+/* Copy -------------------------------------------------------------------- */
+
+.copy {
+  min-width: 0;
+  max-width: 46rem;
 }
 
 .lead {
-  grid-area: lead;
-  color: var(--ink-500);
+  color: var(--ink-900);
   font-family: var(--font-playfair), Georgia, serif;
   font-size: clamp(1.5rem, 2.6vw, 2.4rem);
   font-style: italic;
@@ -35,23 +35,15 @@
 
 .name {
   display: flex;
-  grid-area: name;
   flex-direction: column;
   align-items: flex-start;
   margin-top: clamp(0.35rem, 1vh, 0.65rem);
 }
 
-.mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
-}
-
 .nameLine {
   display: block;
   font-family: var(--font-inter), "Inter", system-ui, sans-serif;
-  font-size: clamp(4.2rem, 10.8vw, 11.25rem);
+  font-size: clamp(4rem, 10.2vw, 10.25rem);
   font-weight: 800;
   letter-spacing: -0.065em;
   line-height: 0.82;
@@ -61,41 +53,131 @@
   color: var(--oxblood-800);
 }
 
-.portraitStage {
-  display: flex;
-  grid-area: portrait;
-  align-self: center;
-  justify-content: flex-end;
-  min-width: 0;
-}
-
-.portraitFrame {
-  width: min(100%, clamp(19rem, 40vw, 40rem));
-  overflow: hidden;
-}
-
-.portrait {
-  width: 100%;
-  height: auto;
-  will-change: transform;
-}
-
-.introBlock {
-  grid-area: intro;
-  min-width: 0;
-  margin-top: clamp(1.25rem, 3vh, 2rem);
-}
-
 .intro {
-  max-width: 34ch;
+  max-width: 36ch;
+  margin-top: clamp(1.35rem, 2.8vh, 2rem);
   color: var(--ink-600);
-  font-size: clamp(1rem, 1.15vw, 1.18rem);
+  font-size: clamp(1rem, 1.15vw, 1.16rem);
   line-height: 1.6;
   text-wrap: pretty;
 }
 
 .actions {
-  margin-top: clamp(1.25rem, 3vh, 1.85rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+  margin-top: clamp(1.5rem, 3vh, 2rem);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink-900) 32%, transparent);
+  padding-bottom: 0.15rem;
+  color: var(--ink-900);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition:
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+.textLink svg {
+  transition: transform 220ms ease;
+}
+
+.textLink:hover,
+.textLink:focus-visible {
+  border-color: var(--oxblood-800);
+  color: var(--oxblood-800);
+}
+
+.textLink:hover svg,
+.textLink:focus-visible svg {
+  transform: translateX(3px);
+}
+
+/* Portrait ---------------------------------------------------------------- */
+
+.portraitStage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.portraitCard {
+  position: relative;
+  width: min(100%, clamp(17.5rem, 31vw, 30rem));
+  aspect-ratio: 4 / 5;
+  margin: 0;
+  overflow: hidden;
+  border-radius: clamp(1.25rem, 2.4vw, 2rem);
+  background: var(--oxblood-800);
+  box-shadow: 0 32px 84px rgba(23, 20, 18, 0.2);
+}
+
+.portrait {
+  object-fit: contain;
+  object-position: center bottom;
+  will-change: transform;
+}
+
+.badgeWrap {
+  position: absolute;
+  z-index: 2;
+  top: clamp(0.9rem, 1.7vw, 1.4rem);
+  left: clamp(0.9rem, 1.7vw, 1.4rem);
+}
+
+/* Marquee ----------------------------------------------------------------- */
+
+.marquee {
+  margin-top: auto;
+}
+
+.marqueeItem {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding-right: clamp(1.1rem, 2vw, 1.75rem);
+}
+
+.marqueeSans,
+.marqueeSerif {
+  display: inline-block;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.marqueeSans {
+  color: var(--cream-100);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(1.15rem, 2.1vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.marqueeSerif {
+  color: var(--cream-200);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(1.2rem, 2.2vw, 2.05rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.star {
+  flex: none;
+  width: clamp(0.8rem, 1.2vw, 1.05rem);
+  height: clamp(0.8rem, 1.2vw, 1.05rem);
+  margin-left: clamp(1.1rem, 2vw, 1.75rem);
+  color: var(--sand-400);
+  opacity: 0.85;
 }
 
 /* Responsive -------------------------------------------------------------- */
@@ -106,16 +188,14 @@
   }
 
   .inner {
-    grid-template-areas:
-      "lead"
-      "name"
-      "portrait"
-      "intro";
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    align-content: start;
-    row-gap: clamp(1.35rem, 4.5vw, 2rem);
-    padding-bottom: clamp(3.5rem, 10vw, 5rem);
+    row-gap: clamp(1.75rem, 6vw, 2.5rem);
+    padding-top: clamp(1.75rem, 6vw, 2.5rem);
+    padding-bottom: clamp(2.5rem, 8vw, 3.5rem);
+  }
+
+  .copy {
+    max-width: none;
   }
 
   .nameLine {
@@ -126,12 +206,13 @@
     justify-content: flex-start;
   }
 
-  .portraitFrame {
-    width: min(82%, 28rem);
+  .portraitCard {
+    width: min(88%, 25rem);
   }
 
-  .introBlock {
-    margin-top: 0;
+  .badgeWrap {
+    top: 1rem;
+    left: 1rem;
   }
 }
 
@@ -144,7 +225,25 @@
     font-size: clamp(3.2rem, 17vw, 4.6rem);
   }
 
-  .portraitFrame {
-    width: min(88%, 21rem);
+  .portraitCard {
+    width: min(90%, 22rem);
+  }
+
+  .marqueeSans {
+    font-size: clamp(1rem, 4.8vw, 1.3rem);
+  }
+
+  .marqueeSerif {
+    font-size: clamp(1.05rem, 5vw, 1.35rem);
+  }
+
+  .marqueeItem {
+    padding-right: 1rem;
+  }
+
+  .star {
+    width: 0.8rem;
+    height: 0.8rem;
+    margin-left: 1rem;
   }
 }

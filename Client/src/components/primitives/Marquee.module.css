@@ -1,0 +1,154 @@
+.marquee {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  overflow: hidden;
+}
+
+.viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll var(--marquee-duration, 34s) linear infinite;
+  will-change: transform;
+}
+
+.marquee[data-reverse="true"] .track {
+  animation-direction: reverse;
+}
+
+.marquee[data-paused="true"] .track,
+.marquee[data-offscreen="true"] .track {
+  animation-play-state: paused;
+}
+
+.group {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+@keyframes marqueeScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Pause / play control ----------------------------------------------------- */
+
+.toggle {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.78;
+  transition:
+    opacity 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.toggle:hover {
+  opacity: 1;
+}
+
+.toggle:focus-visible {
+  opacity: 1;
+}
+
+/* Variants ----------------------------------------------------------------- */
+
+.band {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--ink-900);
+  color: var(--cream-100);
+}
+
+.band .toggle {
+  margin-inline: clamp(0.85rem, 2.4vw, 2rem) clamp(1.25rem, 4vw, 4.5rem);
+  border-color: rgba(243, 236, 228, 0.32);
+}
+
+.band .toggle:hover {
+  border-color: var(--cream-100);
+  background: var(--cream-100);
+  color: var(--ink-900);
+}
+
+.band .toggle:focus-visible {
+  outline-color: var(--focus-inverse);
+}
+
+.film {
+  background: transparent;
+  color: var(--cream-100);
+}
+
+.film .toggle {
+  margin-inline: clamp(0.75rem, 2vw, 1.5rem) clamp(1.25rem, 4vw, 4.5rem);
+  border-color: rgba(243, 236, 228, 0.28);
+}
+
+.film .toggle:hover {
+  border-color: var(--cream-100);
+  background: var(--cream-100);
+  color: var(--ink-900);
+}
+
+.film .toggle:focus-visible {
+  outline-color: var(--focus-inverse);
+}
+
+@media (max-width: 639px) {
+  .band .toggle {
+    margin-inline: 0.55rem 0.85rem;
+  }
+
+  .film .toggle {
+    margin-inline: 0.4rem 0.85rem;
+  }
+}
+
+/* Reduced motion: show a complete, static set instead of a moving loop ------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow: visible;
+  }
+
+  .track {
+    width: auto;
+    flex-wrap: wrap;
+    animation: none;
+  }
+
+  .group {
+    flex: 1 1 100%;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .group + .group {
+    display: none;
+  }
+
+  .toggle {
+    display: none;
+  }
+}

@@ -4,7 +4,7 @@
 **Role:** Creative Technologist  
 **Project:** Personal portfolio website  
 **Primary surface:** Single-page cinematic editorial portfolio  
-**Status:** Preparation complete; implementation awaiting approval
+**Status:** Implemented (editorial portfolio + creative/motion pass); current state tracked in `Docs/project/DESIGN-SYSTEM.md` and `Docs/project/DEVELOPMENT-ROADMAP.md`
 
 ---
 
@@ -40,26 +40,25 @@ The website itself is the proof. Its typography, pacing, imagery, interactions, 
 
 The site is structured like a short editorial film. Each section is a **scene** with a distinct composition, but all scenes share one typographic system, one palette, and one grid. The visitor scrolls through chapters rather than down a stack of cards.
 
-Working chapter order:
+Working chapter order (current implementation):
 
-1. **Hero — The introduction.** Name, portrait, positioning, orbit of tools, current status.
-2. **About — The mind.** Editorial statement, personal story, architectural glass and code, interests, verified facts.
-3. **Skills — The craft.** Four acts: Development, Visual Design, Video Editing, AI Filmmaking. Each has its own interactive artifact and composition.
-4. **Projects — The proof.** A straight, horizontal editorial rail of real work with filters and progress.
-5. **Experience — The path.** Only if confirmed content supports it; otherwise fold verified education/training into About.
-6. **Contact — The invitation.** A cinematic closing statement with real contact actions.
-7. **Footer — The colophon.** Navigation, social links, copyright, and a final mark.
+1. **Hero — The introduction.** Oversized mixed name, full-colour portrait in an oxblood rounded card, rotating badge, positioning, and a full-bleed disciplines marquee.
+2. **About — The mind.** Editorial statement, personal story, layered architectural plates with parallax, verified stats.
+3. **Skills — The craft.** Four chapters: Web Development, Visual Design, Video Editing, AI Filmmaking, each with its own composition and straight photographic plate under a sticky chapter index.
+4. **Projects — The proof.** Straight landscape cards in a flat grid of real work; project links pending owner-supplied URLs.
+5. **Experience — The path.** Omitted unless confirmed content supports it; verified education/training would fold into About.
+6. **Contact / Footer — The invitation.** A dark ink closing statement with real contact actions, film-still marquee and a calm bottom bar.
 
 ### Narrative tension
 
-The visual story moves from **paper to screen to film**:
+The visual story moves from **cream paper to warm photography to dark ink**:
 
-- Hero and About: warm paper, ink, architectural glass, code.
-- Skills: progressively more cinematic — design artifacts, edit bays, film strips, cameras, AI generation.
-- Projects: the work itself, presented like a curated exhibition.
-- Contact/Footer: oxblood, film, and a monumental serif close.
+- Hero: cream paper, oversized ink type, oxblood portrait card, full-colour cutout.
+- About and Skills: essayistic type paired with graded colour photography that warms on interaction.
+- Projects: the work itself in a calm, straight editorial grid.
+- Contact: full dark ink panel, cream type, oxblood/cream badge and a moving film strip.
 
-This progression prevents the page from feeling like four unrelated templates stitched together.
+This progression prevents the page from feeling like unrelated templates stitched together.
 
 ---
 
@@ -99,10 +98,10 @@ Most developer portfolios use the same recipe: dark hero, gradient blob, project
 
 - **Printed-matter palette** — cream, ink, oxblood, sand, no digital gradients.
 - **Typographic scale contrast** — massive grotesque words against intimate italic serif phrases.
-- **Physical artifacts** — glass monoliths, chrome, film strips, cameras, tool tiles, code windows. The website feels like a curated desk/studio, not a dashboard.
-- **Section-specific staging** — each scene has a different spatial logic, while type and colour stay constant.
-- **Motion as editing** — masked titles, parallax layers, scrub-linked film strips, no generic fade-up soup.
-- **One 3D moment** — an interactive chrome ring in Visual Design; everything else is built with DOM/CSS/SVG for performance and accessibility.
+- **Colour photography and restrained ornament** — full-colour portrait on oxblood, graded scene plates, rotating typographic badges, disciplined marquees. No glass panels, orbiting lines or chrome artifacts.
+- **Section-specific staging** — each scene has a different spatial logic, while type, colour and motion language stay coherent.
+- **Motion as editing** — heading-only blur-focus reveals, parallax plates, a sticky chapter index, pausable marquees and pointer spotlight craft; no generic fade-up soup.
+- **No WebGL in the current direction** — everything is built with DOM/CSS/SVG through one GSAP + Lenis stack for performance and accessibility.
 
 The result should feel like a portfolio that could belong to a small, taste-driven studio — except it belongs to one person.
 
@@ -112,7 +111,7 @@ The result should feel like a portfolio that could belong to a small, taste-driv
 
 ### Principles
 
-- Use only verified facts from `Docs/data/about.json` and owner-provided material.
+- Use only verified facts from the owner-supplied personal data (now mirrored in `src/data/profile.ts`; original `about.json` removed) and owner-provided material.
 - Prefer specificity over adjectives. “Built a restaurant management system used by X” is stronger than “passionate about technology.”
 - Keep body copy short. The visuals carry the emotion; the words carry the proof.
 - Mark every unverified item. Never fill a gap with plausible fiction.

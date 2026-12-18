@@ -15,7 +15,7 @@ import styles from "./SiteHeader.module.css";
 type SectionId = (typeof navigation)[number]["id"];
 
 export function SiteHeader() {
-  const [active, setActive] = useState<SectionId>("work");
+  const [active, setActive] = useState<SectionId | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -25,18 +25,44 @@ export function SiteHeader() {
     const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-section]"));
     if (!sections.length) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) setActive(visible.target.id as SectionId);
-      },
-      { rootMargin: "-25% 0px -55% 0px", threshold: [0.05, 0.2, 0.45] },
-    );
+    let frame = 0;
 
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const update = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const atBottom = window.innerHeight + window.scrollY >= doc.scrollHeight - 2;
+
+      if (atBottom) {
+        setActive(sections[sections.length - 1].id as SectionId);
+        return;
+      }
+
+      const line = window.innerHeight * 0.42;
+      let current: SectionId | null = null;
+
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= line) {
+          current = section.id as SectionId;
+        }
+      }
+
+      setActive(current);
+    };
+
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -115,10 +141,17 @@ export function SiteHeader() {
             ))}
           </nav>
 
-          <span className={styles.status}>
-            <span className={styles.statusDot} aria-hidden="true" />
-            {profile.availability}
-          </span>
+          <a
+            className={cn("btn", styles.contactBtn)}
+            href="#contact"
+            onClick={(event) => {
+              event.preventDefault();
+              setActive("contact");
+              navigate("#contact");
+            }}
+          >
+            Contact
+          </a>
 
           <button
             ref={menuButtonRef}
