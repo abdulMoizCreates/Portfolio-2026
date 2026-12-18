@@ -80,7 +80,7 @@ Rules:
 
 | Scene | Entrance | Scroll behavior | Interaction |
 | --- | --- | --- | --- |
-| Hero | Masked name reveal, portrait settle, tiles stagger, orbit draw | Minimal; optional ±3% portrait parallax | Tile hover lift; pointer parallax capped at 8px |
+| Hero | Heading-only blur-focus name reveal | None (portrait intentionally static; no pointer parallax) | Magnetic CTA pill; pausable disciplines marquee; rotating badge |
 | About | Headline line reveal, terminal types on view, monoliths rise | Monolith parallax at different depths; line draw | Terminal line cycling; interest hover |
 | Development | Copy reveal, code window rises, stack bar slides | Code window slight parallax | Stack badges focus/hover; code typing only once |
 | Visual Design | Poster and panels stagger like prints landing | Chrome ring rotates with scroll; panel depth parallax | Drag-to-rotate chrome ring; palette hover |

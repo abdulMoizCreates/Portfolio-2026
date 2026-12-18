@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Playfair_Display } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 
 import { GrainOverlay } from "@/components/artifacts/GrainOverlay";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -15,9 +15,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-editorial",
   subsets: ["latin"],
+  weight: "400",
   display: "swap",
   style: ["normal", "italic"],
 });
@@ -35,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${inter.variable} ${instrumentSerif.variable}`}>
       <body>
         <SmoothScrollProvider>
           <SkipLink />

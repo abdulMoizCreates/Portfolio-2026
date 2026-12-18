@@ -38,7 +38,7 @@
 **Status: Complete** (synced with creative pass 18 December 2026)
 
 - [x] `DESIGN-SYSTEM.md`, `ARCHITECTURE.md`, `ANIMATION-GUIDELINES.md`, `ASSET-INVENTORY.md`, `PROJECT-RULES.md`, `DEVELOPMENT-ROADMAP.md`, root `AGENTS.md`.
-- [x] Keep `ANIMATION-GUIDELINES.md` as the canonical motion inventory (heading blur reveal, scroll progress, sticky Skills index, marquees, badges, counters, spotlight/parallax, reduced motion, cleanup).
+- [x] Keep `ANIMATION-GUIDELINES.md` as the canonical motion inventory (heading-only blur reveal, per-section sans display scales + Instrument Serif support, scroll progress, sticky Skills index, marquees, badges, counters, spotlight/parallax, reduced motion, cleanup).
 
 ---
 
@@ -48,7 +48,7 @@
 
 - [x] Install `gsap`, `@gsap/react`, `lenis`, `lucide-react`; Playwright local; `three`, `@react-three/fiber`, `@react-three/drei` installed but unused.
 - [x] No duplicate animation/icon libraries.
-- [x] Inter + Playfair Display loaded in `layout.tsx` via `next/font` (latin, `display: swap`).
+- [x] Inter + Instrument Serif loaded in `layout.tsx` via `next/font` (latin, `display: swap`); Instrument Serif italic for expressive support.
 - [x] Metadata and viewport theme colour set.
 - [x] Tokens and base classes in `globals.css` (`container`, `.btn`, `displaySans`, `displaySerif`, grain overlay, skip link, focus rings, split helpers).
 - [x] `lib/gsap.ts` single plugin registration; `SmoothScrollProvider` (one Lenis instance, reduced-motion native fallback, scroll-margin-aware `scrollTo`).
@@ -62,12 +62,13 @@
 
 **Status: Complete**
 
-- [x] Two-column editorial split: serif “I am” + oversized two-line name + intro + CTA/text link left; full-colour cutout portrait right inside an oxblood rounded card.
-- [x] Rotating badge overlapping portrait card top-left; pointer parallax on portrait + badge (fine pointers only).
+- [x] Two-column editorial split: serif “I am” + oversized two-line name + intro + CTA/text link left; enlarged full-colour cutout portrait directly on cream at right, with a broad ink ribbon sweeping from the top-right of the hero down-left, bending behind the portrait and joining the marquee at the bottom edge (no card container, no parallax).
+- [x] Rotating circular badge kept at portrait top-left; portrait bottom fades into the paper over the ribbon, while the ribbon stays full ink, stays wide on its right side so the portrait's lower-right fade blends into ink, and merges with the marquee.
+- [x] Typography scale: Instrument Serif italic support; bold Inter sans emphasis enlarged and distinct per section (Hero fixed, About → Skills → Projects → Contact increasing).
 - [x] Magnetic “View my work” pill; text link to Contact.
 - [x] Heading-only blur-focus reveal on load; no fade/clip entrances on copy, buttons or portrait.
 - [x] Full-bleed ink disciplines marquee with pausable/offscreen-paused loop and alternating sans/serif items.
-- [x] Reduced-motion final state: static heading, no parallax/magnetic, static marquee, badge static.
+- [x] Reduced-motion final state: static heading, no magnetic/spotlight, static marquee, badge static.
 - [x] Visual review at 1440, 1672, 390, 768.
 
 **Acceptance criteria**
@@ -188,7 +189,8 @@
 
 - [x] Replace repetitive per-element entrances with heading-only SplitText blur-focus reveal (`blurRevealHeading`).
 - [x] Remove copy/button/card/stat/plate entrance tweens and clip-path wipes; keep content readable immediately.
-- [x] Add global scroll progress bar, Hero marquee/pointer parallax/magnetic CTA, About parallax/counters, Skills sticky index/spotlight, Projects spotlight, Contact film marquee/badges.
+- [x] Add global scroll progress bar, Hero marquee/magnetic CTA, About parallax/counters, Skills sticky index/spotlight, Projects spotlight, Contact film marquee/badges; remove awkward Hero pointer parallax.
+- [x] Typography refinement: replace Playfair with Instrument Serif italic; enlarge Inter emphasis words per section so sans > serif; larger card titles/stat values.
 - [x] `prefers-reduced-motion` final states everywhere; marquee toggle + offscreen pause; badge static.
 - [x] Cleanup verified: splits reverted, triggers scoped, listeners/observers disposed, no leftover inline filter/transform/opacity on heading chars.
 - [x] No console errors/warnings on load; no horizontal overflow caused by transforms; resize stable (no duplicate splits).

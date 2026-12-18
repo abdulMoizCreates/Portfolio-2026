@@ -20,14 +20,15 @@ The site is an editorial, cinematic, highly crafted single-page portfolio. Visua
 | `Docs/project/ASSET-INVENTORY.md` | Available/missing assets, paths, optimisation, licensing |
 | `Docs/project/DEVELOPMENT-ROADMAP.md` | Phase order, status, acceptance criteria |
 | `Docs/project/PROJECT-RULES.md` | Binding coding, design, content, QA rules |
+| `Docs/context/` | Session handoff archive — read the latest file before resuming; add/update one per session |
 
 Also read `Client/AGENTS.md` for Next.js 16-specific agent rules. The bundled docs under `Client/node_modules/next/dist/docs/` are the source of truth for framework APIs.
 
 ## Current status
 
 - Phases 0–2 (audit, skills, documentation) and the implemented editorial portfolio — Hero, About, Skills, Projects, Contact — are complete in `Client/`, including the creative/motion pass.
-- Current direction: **muted modernist editorial** — warm cream paper, oversized mixed type (bold Inter emphasis words, Playfair italic support), full-colour portrait inside an oxblood rounded card, colour photography, dark ink Contact panel with a film-still marquee. See `Docs/project/DESIGN-SYSTEM.md`.
-- Motion: heading-only blur-focus reveals (`src/lib/blurReveal.ts`); no generic fade-up entrances on copy/buttons/cards/stats. Section-specific craft: scroll progress bar, Hero pointer parallax + magnetic CTA + disciplines marquee, About parallax plates + stat counters, Skills sticky chapter index + spotlight plates, Projects spotlight covers, Contact film marquee + rotating badges. Reduced motion shows the complete static page. No WebGL canvas.
+- Current direction: **muted modernist editorial** — warm cream paper, oversized mixed type (large bold Inter emphasis words per section, elegant Instrument Serif italic support), full-colour cutout portrait with a broad ink ribbon sweeping from the top-right of the hero down-left behind the portrait into the marquee, wide on its right side so the portrait's lower-right fade settles on ink (no card), colour photography, dark ink Contact panel with a film-still marquee. See `Docs/project/DESIGN-SYSTEM.md`.
+- Motion: heading-only blur-focus reveals (`src/lib/blurReveal.ts`); no generic fade-up entrances on copy/buttons/cards/stats. Section-specific craft: scroll progress bar, Hero magnetic CTA + disciplines marquee, About parallax plates + stat counters, Skills sticky chapter index + spotlight plates, Projects spotlight covers, Contact film marquee + rotating badges. Reduced motion shows the complete static page. No WebGL canvas.
 - Verified (18 Dec 2026): `npm run lint`, `npm run build`, Playwright QA across 360/390/768/1024/1280/1440/1672/1920/2560 (zero horizontal overflow, images load, header active state, heading reveal cleanup, skip link, mobile focus trap/Escape/focus return, reduced-motion static state, zero console errors).
 - Remaining blockers are owner-supplied content (project links, email, social URLs, location/timezone, confirmed timeline/stats and project names). Keep those pending rather than inventing them. Automated Lighthouse/axe, 200% zoom and 320px reflow checks remain for launch hardening.
 
@@ -39,13 +40,22 @@ Also read `Client/AGENTS.md` for Next.js 16-specific agent rules. The bundled do
 4. Verify with `npm run build`, `npm run lint`, Playwright screenshots, keyboard, reduced motion, and overflow checks.
 5. Update documentation and asset inventory as decisions change.
 6. Fix errors before moving to the next phase.
+7. Persist the session context in `Docs/context/` (see below) before finishing or when context is nearly full.
+
+## Conversation context (mandatory)
+
+- Every conversation that touches the project must leave a dated handoff file in `Docs/context/YYYY-MM-DD-<short-topic>.md`, listed in `Docs/context/README.md`.
+- Read the most recent context file at the start of a session; continue from it rather than re-deriving decisions.
+- Write it **before** the session ends or the context limit approaches, and keep it updated when decisions, files, or verification results change.
+- Required contents: objective, request chronology, decisions and rationale, exact files changed, final implementation details (paths, selectors, tokens, breakpoints, geometry values), verification commands/results, blockers, environment/workflow notes, next steps.
+- Update the latest file if the same day/topic continues; create a new dated file for a new topic or session. Never store secrets or private tokens.
 
 ## Hard design rules
 
 - Canvas **cream `#EDE6DE`**; text **ink `#171412`**; accent **oxblood `#4F1010`**.
-- Primary typeface **Inter**; secondary **Playfair Display italic** for expressive support only. No third display family.
-- Emphasis rule: important words bold/large Inter sans; supporting phrases Playfair italic; body plain readable Inter. No micro-labels or decorative clutter.
-- Editorial does not mean monochrome: hero portrait stays full colour and unfiltered; photographs keep colour with only a light unifying grade.
+- Primary typeface **Inter**; secondary **Instrument Serif** (italic expressive support only). No third display family.
+- Emphasis rule: important words bold/large Inter sans, sized above the serif support with a distinct display scale per section (Hero fixed, then About → Skills → Projects → Contact); supporting phrases Instrument Serif italic; body plain readable Inter. No micro-labels or decorative clutter.
+- Hero portrait stays full colour and unfiltered, with the broad ink ribbon sweeping from the top-right of the hero down-left behind the portrait into the marquee (wide on its right side so the portrait's lower-right fade sits on ink), the rotating badge kept, and no container card or pointer parallax; photographs keep colour with only a light unifying grade.
 - Every section has its own composition. Do not repeat the same card grid or floating-object arrangement.
 - Project cards are **straight landscape cards**. Never tilt, rotate, or overlap them confusingly.
 - Motion reveals **headings only** (blurred/low → sharp in place); never put generic fade-up/slide-up entrances on body copy, buttons, cards, stats or plates. Section identity comes from distinct composition + one motion idea per section.

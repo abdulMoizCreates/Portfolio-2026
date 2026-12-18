@@ -32,7 +32,7 @@ Three qualities must coexist:
 ### Typography
 
 - Primary: **Inter** for navigation, labels, body copy, and the large grotesque display words.
-- Secondary: **Playfair Display Italic** for expressive headline fragments only.
+- Secondary: **Instrument Serif (italic)** for expressive headline fragments only.
 - Never introduce a third display family. Functional monospace inside code windows is allowed.
 - Display sans is tight and heavy: approximately `letter-spacing: -0.06em`, `line-height: 0.8`.
 - Serif italic is large, low-contrast in usage, and never used for body copy.

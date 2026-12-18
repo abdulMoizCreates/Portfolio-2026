@@ -8,6 +8,8 @@
 }
 
 .inner {
+  position: relative;
+  z-index: 1;
   display: grid;
   flex: 1;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -15,6 +17,21 @@
   column-gap: clamp(2rem, 5vw, 5rem);
   padding-top: clamp(1.5rem, 3vh, 2.5rem);
   padding-bottom: clamp(2.25rem, 5vh, 3.5rem);
+}
+
+/* Diagonal strip graphic ------------------------------------------------- */
+
+.heroStrip {
+  position: absolute;
+  z-index: 0;
+  top: var(--header-h);
+  left: 50%;
+  width: 100%;
+  max-width: var(--max-width);
+  height: calc(100% - var(--header-h));
+  color: var(--ink-950);
+  pointer-events: none;
+  transform: translateX(-50%);
 }
 
 /* Copy -------------------------------------------------------------------- */
@@ -26,10 +43,10 @@
 
 .lead {
   color: var(--ink-900);
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.85rem, 3.2vw, 3rem);
   font-style: italic;
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1;
 }
 
@@ -110,33 +127,47 @@
   min-width: 0;
 }
 
-.portraitCard {
+.portraitFigure {
   position: relative;
-  width: min(100%, clamp(17.5rem, 31vw, 30rem));
-  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 40rem;
+  aspect-ratio: 1 / 1;
   margin: 0;
-  overflow: hidden;
-  border-radius: clamp(1.25rem, 2.4vw, 2rem);
-  background: var(--oxblood-800);
-  box-shadow: 0 32px 84px rgba(23, 20, 18, 0.2);
+}
+
+.portraitStrip {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ink-950);
+  pointer-events: none;
 }
 
 .portrait {
+  position: relative;
+  z-index: 1;
   object-fit: contain;
   object-position: center bottom;
-  will-change: transform;
+  -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 90%, transparent 100%);
 }
 
 .badgeWrap {
   position: absolute;
   z-index: 2;
-  top: clamp(0.9rem, 1.7vw, 1.4rem);
-  left: clamp(0.9rem, 1.7vw, 1.4rem);
+  top: clamp(0.25rem, 1vw, 0.85rem);
+  left: clamp(0.25rem, 1vw, 0.85rem);
 }
 
 /* Marquee ----------------------------------------------------------------- */
 
 .marquee {
+  position: relative;
+  z-index: 1;
   margin-top: auto;
 }
 
@@ -164,11 +195,11 @@
 
 .marqueeSerif {
   color: var(--cream-200);
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(1.2rem, 2.2vw, 2.05rem);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.35rem, 2.4vw, 2.3rem);
   font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+  font-weight: 400;
+  letter-spacing: -0.005em;
 }
 
 .star {
@@ -206,27 +237,37 @@
     justify-content: flex-start;
   }
 
-  .portraitCard {
-    width: min(88%, 25rem);
+  .portraitFigure {
+    max-width: 30rem;
   }
 
   .badgeWrap {
-    top: 1rem;
-    left: 1rem;
+    top: 0.6rem;
+    left: 0.6rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .heroStrip {
+    display: none;
+  }
+
+  .portraitStrip {
+    display: block;
   }
 }
 
 @media (max-width: 480px) {
   .lead {
-    font-size: 1.4rem;
+    font-size: 1.6rem;
   }
 
   .nameLine {
     font-size: clamp(3.2rem, 17vw, 4.6rem);
   }
 
-  .portraitCard {
-    width: min(90%, 22rem);
+  .portraitFigure {
+    max-width: 26rem;
   }
 
   .marqueeSans {
@@ -234,7 +275,7 @@
   }
 
   .marqueeSerif {
-    font-size: clamp(1.05rem, 5vw, 1.35rem);
+    font-size: clamp(1.15rem, 5.4vw, 1.5rem);
   }
 
   .marqueeItem {

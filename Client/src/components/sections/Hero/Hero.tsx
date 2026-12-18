@@ -18,6 +18,16 @@ import styles from "./Hero.module.css";
 
 const marqueeItems = [...skillChapters.map((chapter) => chapter.label), profile.role];
 
+// Broad ink ribbon: enters at the top-right, sweeps down-left behind the
+// portrait and joins the ink marquee. Its left edge follows the reference
+// curve while its right side stays wide, so the portrait's lower-right fade
+// settles into ink rather than paper. Desktop uses a 1440x830 space stretched
+// to the strip layer; mobile uses the square portrait figure as its space.
+const desktopRibbon =
+  "M 1128.16 -182.6 C 1279.84 182.6 905.85 547.8 272.49 913 L 1033.52 913 C 1587.66 547.8 1910.99 182.6 1836.99 -182.6 Z";
+const mobileRibbon =
+  "M 288.66 0 C 284.63 139.99 182.34 279.97 26.26 419.96 L 257.28 419.96 C 393.81 279.97 482.7 139.99 496.13 0 Z";
+
 function StarMark() {
   return (
     <svg className={styles.star} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -52,46 +62,6 @@ export function Hero() {
             }),
           );
         }
-
-        const stage = scope.current?.querySelector<HTMLElement>("[data-hero-stage]");
-        const image = scope.current?.querySelector<HTMLElement>("[data-hero-image]");
-        const badge = scope.current?.querySelector<HTMLElement>("[data-hero-badge]");
-        if (!stage || !image || !window.matchMedia("(pointer: fine)").matches) return;
-
-        const xTo = gsap.quickTo(image, "x", { duration: 0.8, ease: "power3.out" });
-        const yTo = gsap.quickTo(image, "y", { duration: 0.8, ease: "power3.out" });
-        const badgeXTo = badge
-          ? gsap.quickTo(badge, "x", { duration: 0.9, ease: "power3.out" })
-          : null;
-        const badgeYTo = badge
-          ? gsap.quickTo(badge, "y", { duration: 0.9, ease: "power3.out" })
-          : null;
-
-        const onPointerMove = (event: PointerEvent) => {
-          const bounds = stage.getBoundingClientRect();
-          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-
-          xTo(gsap.utils.clamp(-8, 8, x * 18));
-          yTo(gsap.utils.clamp(-7, 7, y * 14));
-          badgeXTo?.(gsap.utils.clamp(-5, 5, -x * 12));
-          badgeYTo?.(gsap.utils.clamp(-4, 4, -y * 10));
-        };
-
-        const onPointerLeave = () => {
-          xTo(0);
-          yTo(0);
-          badgeXTo?.(0);
-          badgeYTo?.(0);
-        };
-
-        stage.addEventListener("pointermove", onPointerMove);
-        stage.addEventListener("pointerleave", onPointerLeave);
-
-        return () => {
-          stage.removeEventListener("pointermove", onPointerMove);
-          stage.removeEventListener("pointerleave", onPointerLeave);
-        };
       });
 
       return () => {
@@ -104,6 +74,16 @@ export function Hero() {
 
   return (
     <section ref={scope} id="hero" className={styles.hero} aria-labelledby="hero-title">
+      <svg
+        className={styles.heroStrip}
+        viewBox="0 0 1440 830"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d={desktopRibbon} fill="currentColor" />
+      </svg>
+
       <div className={cn("container", styles.inner)}>
         <div className={styles.copy}>
           <p className={styles.lead}>I am</p>
@@ -148,18 +128,27 @@ export function Hero() {
           </div>
         </div>
 
-        <div className={styles.portraitStage} data-hero-stage>
-          <figure className={styles.portraitCard}>
+        <div className={styles.portraitStage}>
+          <figure className={styles.portraitFigure}>
+            <svg
+              className={styles.portraitStrip}
+              viewBox="0 0 350 350"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d={mobileRibbon} fill="currentColor" />
+            </svg>
+
             <Image
               src="/assets/portrait/abdul-moiz-portrait.webp"
               alt="Portrait of Abdul Moiz"
               fill
               priority
-              sizes="(max-width: 899px) 88vw, 34vw"
+              sizes="(max-width: 899px) 92vw, 44vw"
               className={styles.portrait}
-              data-hero-image
             />
-            <div className={styles.badgeWrap} data-hero-badge>
+
+            <div className={styles.badgeWrap}>
               <RotatingBadge text={`${profile.role} · Portfolio 2026 · `} />
             </div>
           </figure>

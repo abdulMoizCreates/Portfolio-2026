@@ -10,7 +10,7 @@
 | --- | --- |
 | Heading reveals | `src/lib/blurReveal.ts` — SplitText words → chars start blurred, slightly low and transparent, then sharpen/settle in place. Headings only (Hero `h1`, section `h2`s, project card `h3`s, Contact subheadings). |
 | Scroll & document progress | Fixed 3px oxblood `ScrollProgress` bar (`--progress` scaled with `transform: scaleX`). |
-| Hero | Load-triggered heading blur reveal; pointer parallax on portrait and rotating badge (fine pointers only); magnetic “View my work” pill; full-bleed pausable disciplines marquee. |
+| Hero | Load-triggered heading blur reveal; magnetic “View my work” pill (fine pointers only); static enlarged cutout portrait over a broad ink ribbon sweeping from the top-right of the hero down-left behind the portrait into the marquee, wide on its right side so the portrait's lower-right fade sits on ink (no card, no parallax); full-bleed pausable disciplines marquee. |
 | About | Heading blur reveal; main + detail architecture plates scrub parallax; stat count-up (`01+`, `100%`, `∞`) with final-value `aria-label`. |
 | Skills | Sticky four-chapter index on desktop with scroll-spy + active underline, anchor scrolling via Lenis; heading blur reveal per chapter; plate scrub parallax and pointer spotlight hover. |
 | Projects | Heading + card-title blur reveals; straight cards with pointer spotlight hover and image zoom. |
@@ -145,7 +145,7 @@ Rules:
 - Default: `power2.out` / `power3.out`
 - Heading reveals: `power3.out`
 - Counters: `power2.out`
-- Pointer quickTo: `power3.out` (0.45–0.9s settle)
+- Magnetic CTA quickTo: `power3.out` (0.45s settle)
 - Marquee: `linear` infinite
 - Scroll scrub: `linear` (`scrub: true`)
 - CSS hovers: `cubic-bezier(0.22, 1, 0.36, 1)` or `ease`
@@ -174,11 +174,10 @@ All GSAP setup lives in each section's `useGSAP` scoped to its ref, gated behind
 ### Hero — entrance
 
 1. Name `h1` blur-reveals: letters start `opacity: 0`, `y: 26`, `filter: blur(12px)` and settle sharp at their final position (`delay 0.16`, `0.92s`, `stagger 0.026`, `clearProps`). This is the only load animation.
-2. Lead “I am”, intro paragraph, buttons, portrait card and marquee are visible immediately (no fade-up/clip-path entrance).
-3. Portrait stage (fine pointer + no-preference only): pointer move parallaxes the portrait `±8px x / ±7px y` and the rotating badge `±5px / ±4px` with `gsap.quickTo` (0.8–0.9s settle); resets to 0 on pointer leave. Listeners removed on cleanup.
-4. “View my work” pill uses `useMagnetic` (strength `0.3`, max `12px`, `quickTo` 0.45s, fine pointer + no-preference only); resets on pointer leave/blur; kills tweens on unmount. Does not move layout.
-5. Hero portrait sits in an oxblood rounded card (`--radius-media`, 12px) with the full-colour cutout; a rotating circular badge overlaps its top-left corner. Portrait remains unfiltered and full colour.
-6. Full-bleed disciplines marquee (`band` variant, 36s) sits at the bottom edge: Web Development, Visual Design, Video Editing, AI Filmmaking, Creative Technologist separated by four-point star marks, alternating sans bold and Playfair italic. Pausable circular control on the right; pauses offscreen.
+2. Lead “I am”, intro paragraph, buttons, portrait composition and marquee are visible immediately (no fade-up/clip-path entrance).
+3. “View my work” pill uses `useMagnetic` (strength `0.3`, max `12px`, `quickTo` 0.45s, fine pointer + no-preference only); resets on pointer leave/blur; kills tweens on unmount. Does not move layout.
+4. Hero portrait composition: enlarged full-colour cutout portrait standing directly on the cream canvas; a broad solid ink-950 ribbon (filled SVG shape) enters at the top-right of the hero, bends behind the portrait and joins the ink marquee at the bottom edge. Its left edge follows the reference curve while its right side stays wide, so the portrait's entire lower-right fade blends into ink rather than paper (below 640px the ribbon enters at the top-right of the square portrait figure and runs down behind the portrait to the same marquee). The portrait alone fades into the paper across its bottom 10%; the ribbon stays full ink. The rotating circular badge sits at the portrait's top-left. No container card, no pointer parallax.
+5. Full-bleed disciplines marquee (`band` variant, 36s) sits at the bottom edge: Web Development, Visual Design, Video Editing, AI Filmmaking, Creative Technologist separated by four-point star marks, alternating bold sans and Instrument Serif italic. Pausable circular control on the right; pauses offscreen.
 
 ### About
 
@@ -224,7 +223,7 @@ All GSAP setup lives in each section's `useGSAP` scoped to its ref, gated behind
 
 - Transparent at top; scroll listener (`requestAnimationFrame`-throttled, passive) sets `data-scrolled` once `scrollY > 24` to show the cream background and hairline. No hide-on-scroll behaviour.
 - Active section underline follows a scroll-spy over `[data-section]` (About, Skills, Projects, Contact): line at 42% of viewport height picks the last section whose top has passed; at page bottom the last section (Contact) is forced active so tall viewports (e.g. 2560×1440) still highlight Contact. No nav link is active over the Hero. Sets `data-active` and `aria-current="location"`.
-- Mobile menu (`≤ 900px`): cream full-screen overlay with a `320ms` fade/slide-in, oversized links, Contact in Playfair italic, bottom line + pill action. Locks body scroll, stops Lenis, focuses first link, traps Tab/Shift+Tab, closes on Escape, restores focus to trigger and restarts Lenis. Closes automatically on crossing to desktop breakpoint.
+- Mobile menu (`≤ 900px`): cream full-screen overlay with a `320ms` fade/slide-in, oversized links, Contact in Instrument Serif italic, bottom line + pill action. Locks body scroll, stops Lenis, focuses first link, traps Tab/Shift+Tab, closes on Escape, restores focus to trigger and restarts Lenis. Closes automatically on crossing to desktop breakpoint.
 
 ### Global primitives
 
@@ -349,7 +348,7 @@ When `prefers-reduced-motion: reduce`:
 - No Lenis (native scroll; anchor jumps are instant and honour `scroll-margin-top`).
 - No heading splitting; zero `.split-char` nodes; headings are plain visible text.
 - No ScrollTrigger tweens: no parallax, no counters (final stat values render immediately), no reveal animation.
-- No pointer parallax or magnetic movement (`matchMedia` skips setup); no spotlight dependency for understanding content.
+- No magnetic movement (`matchMedia` skips setup); no spotlight dependency for understanding content.
 - No marquee animation: single wrapped group, static, toggle hidden.
 - No rotating badge spin: static ring.
 - No pinning, idle float, auto-rotation, or WebGL canvas.
@@ -395,8 +394,8 @@ const context = await browser.newContext({ reducedMotion: "reduce" });
 Every client-side effect must clean up:
 
 - `useGSAP` scope/context handles GSAP tweens and ScrollTriggers created inside it; also call `mm.revert()` and every `blurRevealHeading` cleanup (`tween.kill()` + `split.revert()`).
-- Pointer listeners (Hero parallax, spotlight, magnetic) removed on unmount.
-- Kills tweens on magnetic element; pointer parallax quickTo tweens target scoped nodes and are discarded with the component.
+- Pointer listeners (spotlight, magnetic) removed on unmount.
+- Kills tweens on the magnetic element on unmount.
 - Remove scroll/resize listeners and cancel pending frames (Skills chapter spy, SiteHeader active/scrolled, ScrollProgress).
 - Disconnect `IntersectionObserver`s (Marquee offscreen pause, menu components).
 - Destroy Lenis and remove the ticker callback (provider).
@@ -463,7 +462,7 @@ Before marking motion complete:
 
 - [x] Headings split into chars, start soft/low/transparent and settle sharp/in place/opaque; `aria-label` matches text; end state has no leftover inline styles.
 - [x] Only headings animate as reveals; copy, buttons, cards, stats and plates have no entrance tweens.
-- [x] Each scene has a distinct motion grammar (hero pointer + marquee, about parallax + counter, skills sticky index + spotlight, projects spotlight, contact film strip).
+- [x] Each scene has a distinct motion grammar (hero magnetic CTA + marquee, about parallax + counter, skills sticky index + spotlight, projects spotlight, contact film strip).
 - [x] No animation blocks interaction; copy is readable immediately.
 - [x] Marquees pause via control and offscreen; badges/marquees static and complete under reduced motion.
 - [x] Reduced motion shows a complete page with zero split chars, static stats, no overflow.

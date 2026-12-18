@@ -26,6 +26,7 @@
 | Motion | `Docs/project/ANIMATION-GUIDELINES.md` |
 | Assets | `Docs/project/ASSET-INVENTORY.md` |
 | Roadmap/status | `Docs/project/DEVELOPMENT-ROADMAP.md` |
+| Session context | `Docs/context/` + latest dated handoff file |
 
 If code and documentation disagree, stop and resolve it. Do not silently drift.
 
@@ -48,10 +49,10 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 ### Typography
 
-- Primary: **Inter**. Secondary: **Playfair Display italic** for expressive support only.
+- Primary: **Inter**. Secondary: **Instrument Serif italic** for expressive support only.
 - No third display family.
 - Monospace only inside code/terminal artifacts.
-- **Emphasis rule:** important words are bold, large Inter sans (weight 800); supporting phrases are italic Playfair serif; body paragraphs are plain, readable Inter sans. One serif-italic supporting phrase per headline.
+- **Emphasis rule:** important words are bold, large Inter sans (weight 800), distinctly larger than the serif support and given a distinct scale per section (Hero fixed; About → Skills → Projects → Contact grows); supporting phrases are italic Instrument Serif; body paragraphs are plain, readable Inter sans. One serif-italic supporting phrase per headline.
 - Display type must be real text, never an image.
 - Body copy at least 16px on mobile.
 - Keep body line length ≤68ch.
@@ -214,7 +215,7 @@ Required breakpoints:
 
 - No horizontal overflow at 360px. Projects use a flat grid (3 → 2 → 1 columns), not a horizontal rail.
 - Recompose, do not shrink.
-- Hero: desktop uses the text split on the left and the oxblood rounded portrait card on the right; below 900px it stacks name/copy → portrait, with the disciplines marquee below. The desktop nav hides below 901px in favour of the circular menu trigger.
+- Hero: desktop uses the text split on the left and the enlarged full-colour cutout portrait on the right with a broad ink ribbon sweeping from the top-right of the hero down-left behind the portrait into the marquee, wide on its right side so the portrait's lower-right fade sits on ink (no card container, no pointer parallax); below 900px it stacks name/copy → portrait, with the disciplines marquee below. Below 640px the ribbon uses the portrait figure as its canvas (enters top-right of the figure, runs behind the portrait to the marquee). The desktop nav hides below 901px in favour of the circular menu trigger.
 - Skills chapter index is sticky below the header at ≥ 900px and becomes a static in-flow row on smaller screens; chapter anchors use `scroll-margin-top`.
 - Move side content below copy on tablet/mobile.
 - Simplify plates or spacing when content crowds.
@@ -326,3 +327,13 @@ A section is done only when:
 - Build and lint pass.
 - Documentation and asset inventory are updated.
 - The owner has reviewed a screenshot or live preview.
+
+---
+
+## 16. Conversation context
+
+- Every session that changes or investigates the project must create or update a handoff file at `Docs/context/YYYY-MM-DD-<short-topic>.md` and add it to `Docs/context/README.md`.
+- Read the latest context file when resuming work; it is the continuity record across models and sessions.
+- Write or refresh it **before** the context window is nearly full or the session ends. Do not rely on chat history alone.
+- Record: objective, request chronology, decisions and rationale, files touched, exact implementation details (selectors, tokens, breakpoints, geometry/path values), verification results, open blockers, environment notes, and next steps.
+- Keep it accurate: if code and context disagree, update the context file; never store secrets, credentials, or unnecessary personal data.

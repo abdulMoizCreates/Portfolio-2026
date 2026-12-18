@@ -195,11 +195,13 @@ export function Contact() {
         >
           {filmStills.map((src) => (
             <figure className={styles.filmStill} key={src}>
+              {/* The marquee renders two copies; both must be decoded before the loop slides in. */}
               <Image
                 src={src}
                 alt=""
                 fill
                 sizes="(max-width: 639px) 58vw, 24vw"
+                loading="eager"
                 className={styles.filmImage}
               />
             </figure>

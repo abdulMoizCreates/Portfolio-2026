@@ -210,7 +210,7 @@ Preserve the existing import and Turbopack pipeline:
   --color-ink: var(--ink-900);
   --color-oxblood: var(--oxblood-800);
   --font-sans: var(--font-inter);
-  --font-serif: var(--font-playfair);
+  --font-serif: var(--font-editorial);
 }
 ```
 
@@ -244,7 +244,7 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 - Rendered only while open (`role="dialog"`, `aria-modal`).
 - Locks body scroll, stops Lenis, focuses the first link, traps Tab/Shift+Tab, closes on Escape.
 - Cleanup restores overflow and restarts Lenis; `SiteHeader.closeMenu` returns focus to the trigger.
-- Navigation links use bold sans; Contact is Playfair italic.
+- Navigation links use bold sans; Contact is Instrument Serif italic.
 
 ### Section components (`Hero`, `About`, `Skills`, `Projects`, `Contact`)
 

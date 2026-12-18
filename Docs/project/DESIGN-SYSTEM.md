@@ -52,7 +52,11 @@
 | `--section-y` | `clamp(4.5rem, 7vw, 8rem)` | Section rhythm |
 | `--header-h` | `clamp(4rem, 4.8vw, 5.25rem)` | Fixed header height |
 | `--max-width` | `1600px` | Max content width |
-| `--display-section` | `clamp(2.25rem, 4.6vw, 4.6rem)` (`clamp(2.15rem, 7vw, 4.25rem)` ≤ 899px) | Shared section display scale |
+| `--display-serif` | `clamp(2rem, 4.4vw, 4.75rem)` | Shared serif support phrase scale (Instrument Serif italic) |
+| `--display-about` | `clamp(2.6rem, 6.2vw, 6.25rem)` | Inter emphasis scale — About |
+| `--display-skills` | `clamp(2.5rem, 5.7vw, 5.9rem)` | Inter emphasis scale — Skills chapters |
+| `--display-projects` | `clamp(3rem, 8.4vw, 8.75rem)` | Inter emphasis scale — Projects |
+| `--display-contact` | `clamp(2.35rem, 11.5vw, 9.5rem)` | Inter emphasis scale — Contact (largest) |
 | `--section-clearance` | `clamp(1.25rem, 2.4vw, 2.5rem)` | Space below fixed header at section top |
 | `--radius-media` | `12px` | Media plates and covers |
 | `--radius-pill` | `999px` | Buttons, skip link |
@@ -77,19 +81,19 @@
 
 ### Families
 
-- **Inter** — everything structural: display emphasis words, navigation, body, buttons, metadata. Weights 400–800. CSS variable `--font-inter`.
-- **Playfair Display** — italic expressive emphasis only: lead-in phrases, supporting headline lines, one menu link. Weights 500. CSS variable `--font-playfair`.
+- **Inter** — everything structural: oversized display emphasis words, section headings, navigation, body, buttons, metadata. Weights 400–800. CSS variable `--font-inter`.
+- **Instrument Serif** — italic expressive support only: lead-in phrases, supporting headline lines, monogram, chapter numerals, project indexes, one menu link. Weight 400. CSS variable `--font-editorial` (mapped to Tailwind's `--font-serif`).
 - No third display family. System monospace only inside code-style artifacts (none currently shipped).
 
 ### Emphasis rule (core to the direction)
 
-1. **Important words** are **bold, large, Inter sans** (`font-weight: 800`, tight tracking).
-2. **Supporting phrases** are **italic Playfair serif** at a similar or slightly smaller size.
+1. **Important words** are **bold, monumental, Inter sans** (`font-weight: 800`, tight tracking). Each non-hero section has its own larger Inter emphasis scale (`--display-about`, `--display-skills`, `--display-projects`, `--display-contact`) so the page builds in typographic drama toward Contact instead of repeating one size.
+2. **Supporting phrases** are **elegant italic Instrument Serif** at the shared, clearly smaller `--display-serif` scale — a refined counterpoint above/below the bold sans.
 3. **Body paragraphs** are plain, highly readable Inter sans.
 
 Examples in the live page:
 
-| Section | Serif italic (support) | Bold sans (emphasis) |
+| Section | Instrument Serif italic (support) | Bold Inter sans (emphasis) |
 | --- | --- | --- |
 | Hero | “I am” | “Abdul Moiz.” |
 | About | “on a creative journey.” | “A curious mind,” |
@@ -101,26 +105,30 @@ Examples in the live page:
 
 | Role | Family | Size | Weight | Line height | Tracking |
 | --- | --- | --- | --- | --- | --- |
-| Hero name | Inter | `clamp(4.2rem, 10.8vw, 11.25rem)` | 800 | 0.82 | -0.065em |
-| Hero lead (“I am”) | Playfair italic | `clamp(1.5rem, 2.6vw, 2.4rem)` | 500 | 1.0 | — |
-| Section display sans | Inter | `--display-section` (shared by every section) | 800 | 0.94 | -0.055em |
-| Section display serif | Playfair italic | 1.04× sans | 500 | 0.92–1.0 | -0.025em |
-| Lead phrase (“I am”, “About me”) | Playfair italic | Hero `clamp(1.5rem, 2.6vw, 2.4rem)`; About `clamp(1.3rem, 1.8vw, 1.7rem)` | 500 | 1.0 | — |
-| Stat value | Inter | `clamp(2rem, 3.2vw, 3.2rem)` | 800 | 1.0 | -0.05em |
-| Card title | Inter | `clamp(1.35rem, 1.6vw, 1.75rem)` | 700 | 1.08 | -0.035em |
+| Hero name | Inter | `clamp(4rem, 10.2vw, 10.25rem)` | 800 | 0.82 | -0.065em |
+| Hero lead (“I am”) | Instrument Serif italic | `clamp(1.85rem, 3.2vw, 3rem)` | 400 | 1.0 | -0.01em |
+| Supporting display serif | Instrument Serif italic | `var(--display-serif)` `clamp(2rem, 4.4vw, 4.75rem)` | 400 | 0.95–1.0 | -0.01em |
+| About display sans | Inter | `var(--display-about)` `clamp(2.6rem, 6.2vw, 6.25rem)` | 800 | 0.9 | -0.058em |
+| Skills display sans | Inter | `var(--display-skills)` `clamp(2.5rem, 5.7vw, 5.9rem)` | 800 | 0.88 | -0.058em |
+| Projects display sans | Inter | `var(--display-projects)` `clamp(3rem, 8.4vw, 8.75rem)` | 800 | 0.86 | -0.058em |
+| Contact display sans | Inter | `var(--display-contact)` `clamp(2.35rem, 11.5vw, 9.5rem)` | 800 | 0.86 | -0.058em |
+| Section lead phrase (“About me”) | Instrument Serif italic | `clamp(1.45rem, 2.1vw, 2rem)` | 400 | 1.0 | -0.01em |
+| Stat value | Inter | `clamp(2.2rem, 3.6vw, 3.6rem)` | 800 | 1.0 | -0.05em |
+| Card title | Inter | `clamp(1.5rem, 1.85vw, 2.05rem)` | 700 | 1.06 | -0.04em |
 | Body | Inter | `clamp(1rem, 1.08vw, 1.125rem)` | 400 | 1.65 | 0 |
+| Capability title | Inter | `1rem` | 600 | 1.4 | -0.01em |
 | Capability detail / meta | Inter | `0.875–0.9375rem` | 400 | 1.4–1.5 | 0 |
 | Navigation | Inter | `0.875–0.99rem` | 400 | 1 | 0 |
 | Button | Inter | `1rem` | 500 | 1.2 | 0, sentence case, pill |
 
 ### Type rules
 
-- One serif-italic supporting phrase per headline; emphasis words are always sans-bold. All section headlines share `--display-section` so type scale stays consistent from About through Contact.
-- Body copy is Inter, max ~46ch (hero ~34ch), `text-wrap: pretty`. Serif lead phrases and display lines are full-ink/full-cream at 100% opacity.
-- No micro-labels, overlines, counters, chapter numbers or uppercase captions; buttons and navigation are sentence case.
-- Do not set Playfair for body copy longer than one line.
-- Display line-height stays ≤ 0.98; keep descender clearance (`padding-bottom`/negative margin) on headings so italic tails are not clipped.
-- Mobile: reduce display scale with `clamp()`; never let the hero name wrap across three lines.
+- One serif-italic supporting phrase per headline; emphasis words are always sans-bold. Hero keeps its own fixed scale; each non-hero section gets a distinct Inter emphasis scale (About → Skills → Projects → Contact grows larger), always well above its serif support line.
+- Body copy is Inter, max ~46ch (hero ~36ch), `text-wrap: pretty`. Serif lead phrases and display lines are full-ink/full-cream at 100% opacity.
+- No micro-labels, overlines, counters, chapter numbers or uppercase captions; buttons and navigation are sentence case. (The Skills index numerals and project card indexes are functional navigation/metadata in Instrument Serif italic.)
+- Do not set Instrument Serif for body copy longer than one line.
+- Display line-height stays ≤ 0.98; keep descender clearance (`padding-bottom`/negative margin) on serif display lines so italic tails are not clipped.
+- Mobile: scales use `clamp()`; never let the hero name or Contact emphasis word overflow at 360px.
 
 ---
 
@@ -134,7 +142,7 @@ Examples in the live page:
 
 | Section | Composition |
 | --- | --- |
-| **Hero** | Full-height two-column split: serif “I am” + oversized two-line name + intro + pill CTA/text link on the left; full-colour cutout portrait anchored on the right inside an oxblood rounded card with a rotating badge overlapping its top-left corner. A full-bleed ink disciplines marquee (Web Development · Visual Design · Video Editing · AI Filmmaking · Creative Technologist) closes the viewport. Stacks on mobile as name → copy → portrait, with the marquee below. |
+| **Hero** | Full-height two-column split: serif “I am” + oversized two-line name + intro + pill CTA/text link on the left; enlarged full-colour cutout portrait on the right standing directly on the cream canvas, with a broad ink ribbon sweeping from the top-right of the hero down-left, bending behind the portrait and joining the ink disciplines marquee at the bottom edge; the ribbon stays wide on its right side so the portrait's lower-right fade blends into ink (rotating badge kept at its top-left). No container card and no pointer parallax. A full-bleed ink disciplines marquee (Web Development · Visual Design · Video Editing · AI Filmmaking · Creative Technologist) closes the viewport. Stacks on mobile as name → copy → portrait, with the marquee below. |
 | **About** | Split spread: serif lead, two-line mixed headline, body and 3-stat row on the left; tall 4:5 architecture plate on the right with a smaller square architectural detail plate overlapping its lower-left corner. |
 | **Skills** | A four-column chapter index (01–04; sticky below the header on desktop, static on mobile) heads four alternating chapters (copy left / plate right, then reversed). Each has serif lead + bold focus word, body, and a three-row capability list (bold Inter title + muted detail). One straight landscape plate per chapter with pointer spotlight and hover colour warmth. |
 | **Projects** | Intro stack: serif “My” + bold “Projects”, supporting sentence below, then three straight 16:10 landscape cards in a flat grid with index numeral, title, subtitle, summary and one meta line. A single “Project links are coming soon.” note closes the section while destinations are pending. |
@@ -169,9 +177,9 @@ Examples in the live page:
 ### Navigation
 
 - Fixed header; transparent over the hero, cream with a bottom hairline once scrolled.
-- Left: Playfair “AM” monogram. Centre: Work / About / Skills / Contact with an animated underline on hover/active. No nav link is active on the hero; the underline follows the section in view. Right: ink pill **Contact** button (same `.btn` style at compact height) linking to `#contact`.
+- Left: Instrument Serif “AM” monogram. Centre: Work / About / Skills / Contact with an animated underline on hover/active. No nav link is active on the hero; the underline follows the section in view. Right: ink pill **Contact** button (same `.btn` style at compact height) linking to `#contact`.
 - ≤ 900px: monogram + circular outlined menu button on the right (Menu icon → X when open); the desktop nav and Contact pill hide.
-- Mobile menu: full-screen cream overlay, oversized bold sans links (Contact in Playfair italic), closing line and primary button. Traps focus, closes on Escape, returns focus to the trigger.
+- Mobile menu: full-screen cream overlay, oversized bold sans links (Contact in Instrument Serif italic), closing line and primary button. Traps focus, closes on Escape, returns focus to the trigger.
 
 ### Media plates
 
@@ -183,8 +191,8 @@ Examples in the live page:
 
 - **Scroll progress bar (`ScrollProgress`)** — fixed 3px oxblood hairline along the top edge (`z-index: 86`, `pointer-events: none`, `aria-hidden`), tracking document scroll via `transform: scaleX`.
 - **Marquee (`Marquee`)** — pausable horizontal band in two variants: `band` (ink surface, cream text, border hairlines — used for Hero disciplines) and `film` (transparent on the dark Contact panel — used for city stills). Circular 44px pause/play control (`aria-label`, `aria-pressed`), automatic offscreen pause, sr-only description, reduced-motion static wrapped row.
-- **Rotating badge (`RotatingBadge`)** — circular typographic seal (`textPath` + four-point star center, `aria-hidden`), light on cream / dark on ink, 26s rotation, static under reduced motion. Max two per viewport (Hero portrait card corner, Contact panel).
-- **Hero portrait card** — oxblood rounded media plate (`--radius-media`) holding the full-colour, unfiltered cutout portrait; circular badge overlaps the top-left; pointer parallax on fine pointers only.
+- **Rotating badge (`RotatingBadge`)** — circular typographic seal (`textPath` + four-point star center, `aria-hidden`), light on cream / dark on ink, 26s rotation, static under reduced motion. Max two per viewport (Hero portrait top-left, Contact panel).
+- **Hero portrait composition** — enlarged full-colour, unfiltered cutout portrait standing directly on the cream canvas, with a broad `ink-950` ribbon (filled SVG shape: left edge follows the reference curve from the top-right down-left, right edge stays wide, roughly 290px wide at the top at 1440px and never narrowing below ~380px horizontally at the marquee) that enters at the top-right of the hero, bends behind the portrait and joins the ink marquee at the bottom edge. The portrait alone fades into the paper across its bottom 10%; because the ribbon stays wide on its right side, the entire lower-right fade of the portrait blends into ink rather than paper. The circular badge overlaps the portrait's top-left; no container, background card, shadow or pointer parallax. Below 640px the ribbon enters at the top-right of the portrait figure and runs down behind the portrait to the same marquee.
 
 ### Project cards
 
@@ -204,7 +212,7 @@ Examples in the live page:
 
 - GSAP + ScrollTrigger + SplitText + `@gsap/react`; one Lenis instance; `useGSAP` per section with `gsap.matchMedia()`; pausable CSS marquees and badges. Full specification in `Docs/project/ANIMATION-GUIDELINES.md`.
 - **Headings only:** Hero, section, card-title and Contact-subheading headings split to words/chars and focus in from blurred, slightly low, transparent (`filter: blur()`, `y`, `opacity`) to sharp in place. No entrance animation on copy, buttons, stats, cards, notes or image plates.
-- **Hero:** blur-in name on load; pointer parallax on portrait + badge (fine pointers only); magnetic CTA pill; 36s disciplines marquee.
+- **Hero:** blur-in name on load; magnetic CTA pill; 36s disciplines marquee. Portrait is static (no parallax).
 - **About / Skills / Projects:** plate image scrub parallax; About stat counters; Skills sticky chapter index with scroll-spy; pointer spotlight hovers on Skills plates and Project covers; 26s rotating badges.
 - **Contact:** 46s film-still marquee; rotating dark badge.
 - **Global:** 3px oxblood scroll progress bar; header scroll state and active-link underline follow scroll listeners.
@@ -230,8 +238,9 @@ Examples in the live page:
 ## 8. Design QA checklist
 
 - [ ] Canvas is cream `#EDE6DE`; ink `#171412`; oxblood accent only.
-- [ ] Only Inter + Playfair italic.
-- [ ] Hero portrait is full colour and unfiltered inside the oxblood rounded card on desktop.
+- [ ] Only Inter + Instrument Serif.
+- [ ] Hero portrait is full colour and unfiltered, with the broad ink ribbon sweeping from the top-right of the hero down-left behind the portrait into the marquee (wide enough on its right side that the portrait's lower-right fade sits on ink), and no container card or parallax.
+- [ ] Emphasis words are bold sans, distinctly larger than the serif support and scaled per section (Hero fixed; About → Skills → Projects → Contact larger).
 - [ ] Emphasis words bold sans; supporting phrases serif italic; body plain Inter.
 - [ ] No stray micro-labels, overlines, counters or decorative rules.
 - [ ] Every section composition is distinct; cards are straight; no square bordered containers.

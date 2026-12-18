@@ -24,18 +24,19 @@
 }
 
 .headline {
-  font-size: var(--display-section);
   line-height: 0.94;
 }
 
 .lineLead {
+  font-size: var(--display-serif);
   color: var(--cream-50);
   line-height: 1;
 }
 
 .lineFocus {
+  font-size: var(--display-contact);
   color: var(--cream-50);
-  line-height: 0.94;
+  line-height: 0.86;
 }
 
 /* Lower row --------------------------------------------------------------- */
