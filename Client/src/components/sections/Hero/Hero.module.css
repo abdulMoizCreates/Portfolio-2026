@@ -22,6 +22,8 @@
 /* Copy -------------------------------------------------------------------- */
 
 .copy {
+  position: relative;
+  z-index: 2;
   min-width: 0;
   max-width: 46rem;
 }
@@ -132,18 +134,6 @@
 
 .graphicField {
   fill: var(--ink-950);
-}
-
-.graphicOrb {
-  fill: var(--oxblood-800);
-}
-
-.graphicArc {
-  fill: none;
-  stroke: var(--cream-200);
-  stroke-width: 1.25;
-  opacity: 0.42;
-  vector-effect: non-scaling-stroke;
 }
 
 .portrait {

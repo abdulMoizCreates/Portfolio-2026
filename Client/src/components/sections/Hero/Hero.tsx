@@ -110,23 +110,18 @@ export function Hero() {
 
         <div className={styles.portraitStage}>
           <figure className={styles.portraitFigure}>
-            {/* Ink horizon: a curved field rising out of the marquee that
-                spans the portrait's whole bottom fade and sweeps up behind
-                its right side, traced by a fine interior arc. */}
+            {/* Ink horizon: one smooth curved mass entering from the
+                lower-left, rising to the right and carrying the portrait's
+                bottom fade into the marquee. */}
             <svg
               className={styles.portraitGraphic}
               viewBox="0 0 600 600"
               aria-hidden="true"
               focusable="false"
             >
-              <circle className={styles.graphicOrb} cx="540" cy="238" r="58" />
               <path
                 className={styles.graphicField}
-                d="M-48 1600 V560 A40 40 0 0 1 -8 520 H40 C220 520 270 250 620 235 C960 220 1250 255 1600 320 C1800 353 2050 385 2600 430 V1600 Z"
-              />
-              <path
-                className={styles.graphicArc}
-                d="M80 540 C200 540 235 278 600 262 C930 248 1240 282 1600 348 C1850 382 2150 414 2600 458"
+                d="M-1200 1342.4 Q300 8.8 1800 265.2 L1800 2800 L-1200 2800 Z"
               />
             </svg>
 
