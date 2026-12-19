@@ -42,7 +42,7 @@ The site is structured like a short editorial film. Each section is a **scene** 
 
 Working chapter order (current implementation):
 
-1. **Hero — The introduction.** Oversized mixed name, full-colour cutout portrait with a broad ink ribbon sweeping from the top-right of the hero down-left behind the portrait into the marquee, wide on its right side so the portrait's lower-right fade sits on ink (no container card), rotating badge, positioning, and a full-bleed disciplines marquee.
+1. **Hero — The introduction.** Oversized mixed name, full-colour cutout portrait with a curved ink horizon, oxblood sun disc and fine inner cream arc behind its lower-right covering the entire bottom fade and flowing into the marquee (no container card), rotating badge, positioning, and a full-bleed disciplines marquee.
 2. **About — The mind.** Editorial statement, personal story, layered architectural plates with parallax, verified stats.
 3. **Skills — The craft.** Four chapters: Web Development, Visual Design, Video Editing, AI Filmmaking, each with its own composition and straight photographic plate under a sticky chapter index.
 4. **Projects — The proof.** Straight landscape cards in a flat grid of real work; project links pending owner-supplied URLs.
@@ -53,7 +53,7 @@ Working chapter order (current implementation):
 
 The visual story moves from **cream paper to warm photography to dark ink**:
 
-- Hero: cream paper, oversized ink type, broad black ribbon sweeping from the top-right of the hero down-left behind the full-colour cutout portrait into the marquee, staying wide on its right side behind the portrait's lower-right fade.
+- Hero: cream paper, oversized ink type, curved ink horizon with an oxblood sun disc and fine cream inner arc behind the full-colour cutout portrait's lower-right, covering its whole bottom fade on ink and flowing into the marquee.
 - About and Skills: essayistic type paired with graded colour photography that warms on interaction.
 - Projects: the work itself in a calm, straight editorial grid.
 - Contact: full dark ink panel, cream type, oxblood/cream badge and a moving film strip.

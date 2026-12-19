@@ -1,31 +1,49 @@
----
-name: Motion Engineering
-description: Build and review GSAP, ScrollTrigger, Lenis, and selective React Three Fiber motion for the portfolio. Use when adding scroll effects, reveals, pinned scenes, interactive 3D, reduced-motion behavior, or animation cleanup and performance.
+----
+Title: Motion Engineering 
+description: Build and review GSAP, ScrollTrigger, SplitText, Lenis, and CSS motion for the portfolio's editorial, heading-only motion system. Use when adding reveals, scroll effects, marquee or badge loops, magnetic interactions, reduced-motion behavior, or animation cleanup and performance.
 ---
 
 # Motion Engineering
 
 ## Read first
 
-- `Docs/project/ANIMATION-GUIDELINES.md`
+- `Docs/project/ANIMATION-GUIDELINES.md` (canonical motion spec)
 - `Docs/project/ARCHITECTURE.md`
-- `.agents/skills/gsap-core`, `gsap-scrolltrigger`, `gsap-react`, `gsap-timeline`, `gsap-performance`
+- `Docs/project/DESIGN-SYSTEM.md`
+- `.agents/skills/gsap-core/SKILL.md`, `gsap-scrolltrigger`, `gsap-react`, `gsap-timeline`, `gsap-performance`
+
+`threejs-*` skills are installed but **unused**: no WebGL canvas is active in the current direction. Do not add R3F/Three.js without explicit owner approval.
 
 ## Motion thesis
 
-Motion is **cinematic editing**, not decoration. It should feel like camera movement, focus pulls, title cards, and physical objects settling — never like a component library's default fade-up.
+Motion is **editing**, not decoration. Headlines pull focus into place like a camera, photography drifts under scroll, and typographic bands travel calmly. Nothing moves without a reason, and the visitor never waits for an animation before reading or clicking.
 
-One orchestrated moment is better than ten scattered hover effects. Each scene gets a motion grammar tied to its composition.
+Three rules:
+
+1. **One authored motion idea per section** — heading focus, parallax depth, marquee rhythm, sticky chapter index, spotlight hover. Not one entrance repeated everywhere.
+2. **Motion follows hierarchy** — headings animate; body copy, buttons, cards, stats and plates are visible immediately.
+3. **The static page must already be beautiful** — animation enhances, never rescues weak composition or hides content.
+
+## Current motion system
+
+- **Heading reveals only:** `src/lib/blurReveal.ts` uses SplitText `type: "words,chars"`; chars start blurred, slightly low and transparent, then sharpen into place. Used on Hero `h1`, section `h2`s, project card `h3`s and Contact subheadings. Never on body copy, nav, buttons, capability rows, notes or labels.
+- **No generic fade-ups:** copy, buttons, cards, stats, plates and list rows have no entrance tweens.
+- **CSS keyframes:** pausable marquees (`Marquee`) and rotating badges (`RotatingBadge`); mobile menu fade/slide.
+- **Scroll-driven GSAP:** plate image parallax (`yPercent -4 → 4`, `scale 1.1`/`1.14`, `scrub: true`) and About stat counters.
+- **Pointer motion:** Hero magnetic CTA pill; Skills plate and Projects cover pointer spotlight (CSS custom properties, no GSAP).
+- **No WebGL / R3F:** Three.js packages remain installed but unimported. Do not mount a canvas without approval.
+- **No pinning, no `ScrollTrigger.batch`.**
 
 ## Stack and registration
 
 - GSAP `3.15.1`
-- ScrollTrigger, SplitText (available in the installed GSAP package)
+- ScrollTrigger, SplitText (both in the installed GSAP package)
 - `@gsap/react` `useGSAP`
 - Lenis `1.3.30`
-- React Three Fiber only for the single interactive chrome ring in Visual Design
+- CSS modules for marquee/badge/menu keyframes
+- No second animation library
 
-Register once in a client-side module:
+Register once in `Client/src/lib/gsap.ts`:
 
 ```ts
 "use client";
@@ -36,22 +54,96 @@ import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
+
+export { gsap, ScrollTrigger, SplitText, useGSAP };
 ```
 
-Do not register plugins inside components or on every render.
+- Import from `@/lib/gsap` everywhere.
+- Do not register plugins inside components or on every render.
+- Do not import GSAP in server components; `useGSAP` must run in a client component.
+
+## Heading reveal helper
+
+Use only through `blurRevealHeading(element, options)`:
+
+```ts
+const cleanup = blurRevealHeading(heading, {
+  scrollTrigger: { trigger: heading, start: "top 84%", once: true }, // omit for Hero load reveal
+  delay: 0,
+  stagger: 0.014,
+  duration: 0.8,
+  y: 20,
+  blur: 9,
+});
+// cleanup() kills the tween and calls split.revert()
+```
+
+Implementation contract (`src/lib/blurReveal.ts`):
+
+```ts
+const split = SplitText.create(element, {
+  type: "words,chars",
+  wordsClass: "split-word",
+  charsClass: "split-char",
+  tag: "span",
+  aria: "auto",
+  autoSplit: false,
+});
+
+gsap.fromTo(
+  split.chars,
+  { opacity: 0, y, filter: `blur(${blur}px)` },
+  {
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    duration,
+    ease: "power3.out",
+    stagger,
+    delay,
+    clearProps: "filter,transform,opacity",
+    scrollTrigger: /* optional, once: true default */,
+  },
+);
+```
+
+Per-heading values:
+
+| Heading | Trigger | Duration | Stagger | y | blur |
+| --- | --- | --- | --- | --- | --- |
+| Hero name | on mount, delay `0.16s` | `0.92s` | `0.026s` | `26` | `12px` |
+| About `h2` | `top 84%`, once | `0.82s` | `0.016s` | `22` | `10px` |
+| Skills chapter `h2` | `top 85%`, once | `0.78s` | `0.014s` | `20` | `9px` |
+| Projects `h2` | `top 84%`, once | `0.86s` | `0.018s` | `24` | `10px` |
+| Project card `h3` | `top 94%`, once | `0.6s` | `0.012s` | `14` | `6px` |
+| Contact `h2` | `top 82%`, once | `0.9s` | `0.02s` | `24` | `10px` |
+| Contact subheadings | each `top 94%`, once | `0.5s` | `0.02s` | `10` | `5px` |
+
+Rules:
+
+- Split into `words,chars` so lines wrap at word boundaries while chars animate. Words/chars are `inline-block` via `.split-word` / `.split-char` in `globals.css`.
+- `aria: "auto"` labels the heading and hides decorative split spans; verify `aria-label` equals the readable text (JSX headings use explicit `{" "}` between line spans).
+- `tag: "span"` keeps inline flow inside headings.
+- Revert on cleanup and before re-splitting; keep values in JSX with explicit spacing.
+- Never split body copy, navigation, buttons, labels, capability rows or notes.
+- Never hide content in CSS awaiting JS; `fromTo` runs after mount inside a scoped effect, and reduced motion skips it entirely.
 
 ## Smooth scroll + ScrollTrigger
 
-Use a single `SmoothScrollProvider` at the app root:
+One `SmoothScrollProvider` at the app root owns Lenis, syncs ScrollTrigger, and exposes `scrollTo`, `stop`, `start` via `useSmoothScroll()`:
 
 ```tsx
-"use client";
-
 useEffect(() => {
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) return;
+  if (reduce) return; // native scrolling, instant anchors
 
-  const lenis = new Lenis({ duration: 1.1, smoothWheel: true });
+  const lenis = new Lenis({
+    duration: 1.1,
+    smoothWheel: true,
+    wheelMultiplier: 0.9,
+    touchMultiplier: 1.2,});
+  lenisRef.current = lenis;
+
   const onScroll = () => ScrollTrigger.update();
   lenis.on("scroll", onScroll);
 
@@ -59,9 +151,13 @@ useEffect(() => {
   gsap.ticker.add(raf);
   gsap.ticker.lagSmoothing(0);
 
+  const refresh = () => ScrollTrigger.refresh();
+  document.fonts.ready.then(refresh);
+
   return () => {
     lenis.off("scroll", onScroll);
     lenis.destroy();
+    lenisRef.current = null;
     gsap.ticker.remove(raf);
   };
 }, []);
@@ -69,127 +165,139 @@ useEffect(() => {
 
 Rules:
 
-- One Lenis instance only.
-- Never create Lenis inside a section.
-- Do not use `scroll-behavior: smooth` together with Lenis.
-- Anchor links call `lenis.scrollTo(target, { offset: -headerHeight })`.
-- Refresh ScrollTrigger after fonts and critical images load.
-- Reduced motion: do not initialise Lenis at all; native scrolling and final visual states.
+- One Lenis instance only; never instantiate Lenis inside a section.
+- Do not combine Lenis with CSS `scroll-behavior: smooth`.
+- Anchor links call `scrollTo(href)` from `useSmoothScroll()`; Lenis and the reduced-motion fallback both honour CSS `scroll-margin-top` (Skills chapter margins clear the fixed header and desktop sticky index).
+- `stop()` locks Lenis while the mobile menu is open; `start()` resumes on close.
+- Refresh ScrollTrigger once after `document.fonts.ready`; never in a scroll handler or animation loop, and not per image load.
+- Reduced motion: do not create Lenis; native scrolling and final visual states.
+- `window.scrollY` / `window.scrollTo` drive the scroll-spies and progress bar; Lenis updates native scroll position.
 
 ## Section motion grammar
 
-| Scene | Entrance | Scroll behavior | Interaction |
-| --- | --- | --- | --- |
-| Hero | Heading-only blur-focus name reveal | None (portrait intentionally static; no pointer parallax) | Magnetic CTA pill; pausable disciplines marquee; rotating badge |
-| About | Headline line reveal, terminal types on view, monoliths rise | Monolith parallax at different depths; line draw | Terminal line cycling; interest hover |
-| Development | Copy reveal, code window rises, stack bar slides | Code window slight parallax | Stack badges focus/hover; code typing only once |
-| Visual Design | Poster and panels stagger like prints landing | Chrome ring rotates with scroll; panel depth parallax | Drag-to-rotate chrome ring; palette hover |
-| Video Editing | Film strip enters from edge, camera settles | Film strip translates slowly; timeline scrub | Timeline playhead follows pointer; play/pause decorative only |
-| AI Filmmaking | Prompt types, stills develop, chips arrive | Stills crossfade on scroll | Prompt chips append frames; grade panel hover |
-| Projects | Title block reveal; cards enter from right | Horizontal rail; progress bar tied to scroll position | Arrows, drag, keyboard; auto-marquee optional and pausable |
-| Contact | Headline words reveal with mask; arc draws | Film strip slow parallax; grain intensifies slightly | Email copy feedback; link hovers |
-| Footer | Rule draw, columns stagger subtly | None | Social hover |
+| Scene | Motion and interaction |
+| --- | --- |
+| Hero | Load-triggered heading blur reveal (only load animation); magnetic “View my work” pill (`useMagnetic`, strength `0.3`, max `12px`, `quickTo` `0.45s`, fine pointer + no-preference only); static portrait in front of a static curved ink horizon + oxblood orb + inner cream arc covering its bottom fade (no card, no parallax, no animation); pausable disciplines marquee (`band`, 36s); rotating badge spin. |
+| About | Heading blur reveal; tall main plate and overlapping detail plate scrub-parallax (`yPercent -4 → 4` at `scale 1.1` / `yPercent 4 → -4` at `scale 1.14`, `scrub: true`); stat counters count up once at `top 88%` (`1.25s`, `power2.out`), numeric values only, `∞` static, `aria-label` keeps final value and raw text restores on complete. |
+| Skills | Sticky four-chapter index on desktop (`≥ 900px`) with rAF-throttled scroll-spy (line `innerHeight * 0.42`), active underline + `aria-current="location"`, click anchors via Lenis; heading blur reveal per chapter; plate scrub-parallax; pointer spotlight via `--spot-x` / `--spot-y` and CSS opacity/mix-blend transition (non-touch pointers). |
+| Projects | Heading and card-title blur reveals only; straight landscape cards in flat grid (no entrance, tilt, rotation, overlap or rail); non-touch pointer spotlight on cover (`--spot-x` / `--spot-y`) and gentle `scale 1.04` zoom. |
+| Contact | Heading and subheading blur reveals; rotating dark badge (hidden `< 900px`); pausable film-still marquee (`film`, 46s, three stills duplicated, `loading="eager"`); no other entrances. |
+| Header & menu | rAF-throttled scroll listener sets `data-scrolled` past 24px; rAF scroll-spy on `[data-section]` (line 42% viewport, page bottom forces Contact, none active over Hero); mobile menu `320ms` fade/slide-in `cubic-bezier(0.22, 1, 0.36, 1)`, focus trap, Escape, focus return, body scroll lock, Lenis stop/start. |
+| Global primitives | `ScrollProgress`: fixed 3px oxblood bar, `--progress` scaled with `transform: scaleX`, rAF on scroll/resize. `Marquee`: duplicated groups translate `0 → -50%` `linear infinite` over `--marquee-duration`, pause toggle with `aria-pressed` + label swap, `IntersectionObserver` (`rootMargin: 160px 0px`) pauses offscreen. `RotatingBadge`: SVG text ring spins `26s linear infinite`. |
 
-Do not repeat the same entrance in every scene. The grammar above is the minimum differentiation.
+One motion idea per section; do not add a second competing effect.
 
 ## Timing and easing tokens
 
-- Micro interaction: `0.18–0.26s`
-- Standard reveal: `0.5–0.7s`
-- Scene entrance: `0.8–1.1s`
-- Cinematic headline: `1.0–1.4s` total, never blocking content
-- Stagger: `0.05–0.08s`
-- Easing: `power2.out`, `power3.out`, `power3.inOut`, `expo.out`
-- Scroll scrub: `scrub: 1` for atmosphere, `scrub: true` only for precise timelines
-- No bounce, elastic, back, or elastic-like overshoot
-- Maximum entrance delay: `0.4s` after entering the viewport
+| Token | Value | Use |
+| --- | --- | --- |
+| `micro` | `0.18–0.26s` | Hover, arrow shift, underline, focus |
+| `reveal` | `0.5–0.86s` | Heading blur reveals, subheadings, card titles |
+| `scene` | `0.8–0.95s` | Hero name and section display headings |
+| `counter` | `1.25s` | About stat count-up |
+| `ambient` | `26s` | Rotating badge ring spin |
+| `marquee` | `36–46s` | Hero disciplines band (36s), Contact film strip (46s) |
+| `magnetic` | `0.45s` settle | Hero CTA `quickTo` |
+
+- Default easing: `power2.out` / `power3.out`; heading reveals `power3.out`; counters `power2.out`; marquees `linear`; scroll scrub `linear` (`scrub: true`); CSS hovers `cubic-bezier(0.22, 1, 0.36, 1)` or `ease`; mobile menu `320ms cubic-bezier(0.22, 1, 0.36, 1)`.
+- No bounce or overshoot: never `back`, `elastic`, `bounce` or spring eases.
+- Max entrance delay `0.4s` (Hero delay `0.16s`); content is never hidden behind a long sequence.
 
 ## ScrollTrigger rules
 
-- Prefer entrance triggers over pinning. Pin only when the narrative needs a held stage (e.g. the skills visual if approved).
-- If pinned, pin a dedicated stage, not the whole page; define `start`, `end`, `pinSpacing`, and `anticipatePin`.
-- Use `gsap.matchMedia()` for desktop-only pinning and reduced-motion overrides.
-- Add `invalidateOnRefresh: true` where measurements matter.
-- Use `ScrollTrigger.batch()` for repeated cards/rows instead of one trigger per item.
-- Call `ScrollTrigger.refresh()` after `document.fonts.ready` and after hero image decode.
-- Scope every `useGSAP` to a ref and use the returned cleanup:
+- Setup lives in each section's `useGSAP` scoped to its ref and gated behind `gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", ...)`.
+- Always return cleanup: `mm.revert()` plus `cleanups.forEach((cleanup) => cleanup())` for every `blurRevealHeading`.
+- Reveals and counters use `once: true`; never replay on scroll up.
+- Parallax pattern:
 
 ```tsx
-const scope = useRef<HTMLElement>(null);
-useGSAP(() => {
-  // animations
-}, { scope });
+gsap.fromTo(
+  image,
+  { yPercent: -4, scale: 1.1 },
+  {
+    yPercent: 4,
+    scale: 1.1,
+    ease: "none",
+    scrollTrigger: { trigger: chapter, start: "top bottom", end: "bottom top", scrub: true },
+  },
+);
 ```
 
-- Never leave DOM animation running after unmount. `useGSAP` handles context; still revert SplitText instances.
-- Avoid animating `top`, `left`, `width`, `height`, `margin`, `box-shadow`, or `filter: blur()` on large surfaces.
-
-## SplitText rules
-
-- Use SplitText only for display headlines and short statements.
-- Split into lines and words, never characters, for editorial calm.
-- Keep an accessible text node: set `aria-label` on the container and `aria-hidden` on the split clone, or avoid splitting when the text is read as a whole.
-- Revert SplitText on cleanup and before re-splitting on resize.
-- Ensure the final state is visible if JS fails. Set initial CSS visibility only after the component has mounted, or use `gsap.from()` with `immediateRender` carefully.
-- Do not split body copy, buttons, navigation, or form labels.
+- Parallax images live inside `overflow: hidden` rounded figures, scaled up to avoid exposed edges.
+- No pinned sections and no `ScrollTrigger.batch` in the current direction. If a future approved scene genuinely needs pinning, pin a dedicated desktop-only stage via `matchMedia`, kill it in cleanup, and never pin the whole page.
+- Do not animate `top`, `left`, `width`, `height`, `margin`, `box-shadow`, or `filter: blur()` on large surfaces.
+- `ScrollTrigger.refresh()` runs once after fonts are ready; matchMedia handles breakpoint re-inits.
 
 ## Reduced motion
 
-Create one helper and use it everywhere:
+The reduced-motion experience is a designed static state, not a broken page. When `prefers-reduced-motion: reduce`:
 
-```ts
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+- No Lenis; native scrolling and instant anchors honouring `scroll-margin-top`.
+- No heading splitting (zero `.split-char` nodes); headings are plain visible text.
+- No ScrollTrigger tweens: no parallax, no counters (final stat values render immediately), no reveal animation.
+- No magnetic pill; no pointer spotlight dependence.
+- No marquee animation: single wrapped static group, second copy `display: none`, toggle `display: none`, viewport `overflow: visible`.
+- No rotating badge spin: rings are static.
+- No pinning or WebGL canvas.
+- Short CSS state feedback still works (header, nav underline, menu open/close, hovers; skip link focus). `globals.css` forces `animation-duration: 0.01ms`, `animation-iteration-count: 1`, `transition-duration: 0.01ms`, `scroll-behavior: auto`.
+- Page remains visually complete at every breakpoint.
+
+Test with Playwright:
+
+```js
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
 ```
 
-When reduced motion is on:
-
-- No Lenis, no pinning, no scrub, no auto-marquee.
-- All content is immediately in its final state.
-- Keep only opacity transitions under 150ms if needed, or none.
-- 3D ring renders a static poster or a single frame; no auto-rotation.
-- Marquee becomes a native horizontally scrollable rail.
-
-Test with Playwright's `reducedMotion: "reduce"` context and by toggling the OS setting.
-
-## Three.js / R3F boundary
-
-- One WebGL canvas maximum, only the Visual Design chrome ring.
-- Lazy-load with `dynamic(() => import("./ChromeRing"), { ssr: false })`.
-- Mount only when the scene is near the viewport; unmount or pause when far away.
-- Cap DPR at `[1, 1.5]`.
-- No postprocessing, no remote HDRs. Build the environment with Drei `Environment` + `Lightformer` shapes.
-- Provide a CSS/SVG chrome fallback for reduced motion, no-WebGL, and low-power devices.
-- Do not use Three.js for layouts, text, icons, or simple decoration.
-
-## Performance guardrails
-
-- Animate transforms and opacity only. Use `will-change` sparingly and remove it after entrance.
-- Avoid `backdrop-filter` on large areas; it is expensive during scroll.
-- Pause marquees, video, and WebGL when offscreen or when the tab is hidden.
-- Test with 4× CPU throttling in Chrome DevTools and on a mid-range mobile profile.
-- Keep total JS for motion under approximately 150KB gzipped, excluding the lazy 3D chunk.
-- Do not add a second animation library.
-- No infinite motion except the project marquee and a subtle availability dot; both must pause.
+Assert static `animationName === "none"` on marquee track and badge ring, zero `.split-char` nodes, final heading visible, hidden marquee toggle, visible static layout, no horizontal overflow and zero console errors.
 
 ## Cleanup checklist
 
-- [ ] GSAP context scoped and reverted.
-- [ ] ScrollTrigger instances killed.
-- [ ] Lenis destroyed and ticker callback removed.
-- [ ] SplitText reverted.
-- [ ] requestAnimationFrame loops cancelled.
-- [ ] IntersectionObservers disconnected.
-- [ ] WebGL renderer disposed; textures/materials/geometries freed.
-- [ ] Event listeners removed.
-- [ ] No console errors or warnings after route changes/resizes.
+- [ ] `useGSAP` scoped to a ref; `mm.revert()` and heading helper cleanups run on unmount.
+- [ ] ScrollTrigger instances created inside `useGSAP`/matchMedia context are killed.
+- [ ] Lenis destroyed and ticker callback removed; `lenisRef` cleared.
+- [ ] SplitText reverted; no leftover inline `filter`/`transform`/`opacity` on split chars.
+- [ ] rAF loops/listeners for header scroll, header spy, Skills chapter spy and ScrollProgress removed and pending frames cancelled.
+- [ ] Marquee `IntersectionObserver` disconnected.
+- [ ] Mobile menu restores body overflow, restarts Lenis and returns focus to trigger; Escape and Tab trap intact.
+- [ ] Magnetic listeners (`pointermove`, `pointerleave`, `blur`) removed and tweens killed.
+- [ ] No WebGL resources exist in the current direction; if ever approved, dispose renderer/geometries/materials/textures.
+- [ ] No console errors or warnings after route changes or resizes.
+
+## Performance guardrails
+
+- Animate `transform`, `opacity`, and short-lived char `filter: blur()` only; blur runs on small heading chars and clears via `clearProps` after completion.
+- `will-change: transform` only on marquee tracks and the scroll progress bar; avoid persistent `will-change` on sections/plates.
+- Marquees pause offscreen via `IntersectionObserver` and with their explicit control; badges and marquees have no JS ticker beyond GSAP/Lenis single ticker.
+- Pointer handlers are passive `quickTo` calls or simple CSS custom property writes; no layout reads in loops.
+- Keep motion JS under ~150KB gzipped (GSAP + Lenis + React glue). No Three.js/Drei chunk is loaded.
+- Test with 4× CPU throttling in Chrome DevTools and a mid-range mobile profile; target 60fps on a standard laptop.
+- No infinite motion except the two marquees and two rotating badges; all stop under reduced motion and marquees pause offscreen/by control.
+
+## Anti-patterns
+
+Reject:
+
+- Generic fade-up/slide-up entrances on every section; any entrance on body copy, buttons, stat rows, notes, cards or plates (headings only).
+- Clip-path wipes, scale-settle or rotation entrances on media plates/cards.
+- Letter-by-letter animation on body copy, navigation, labels or buttons; heading chars animate only via the blur-sharpen focus reveal.
+- Scroll-hijacking the whole page; pinned sections; `ScrollTrigger.batch`.
+- `back`/`elastic`/`bounce` eases or spring overshoot.
+- Infinite floating objects, decorative loops, orbit lines or unapproved marquee content.
+- Marquees without a pause control, offscreen pause or reduced-motion static state.
+- Parallax on body text; hover effects that move layout; tilted or overlapping project cards.
+- Animations that replay on scroll up; hidden content awaiting JS.
+- Adding a second animation library, or adding Three.js/R3F/WebGL without owner approval.
 
 ## Review checklist
 
-- [ ] Motion supports reading order and hierarchy.
-- [ ] One focal moment per scene, not a carnival.
-- [ ] Entrance does not delay access to content.
-- [ ] Scroll effects do not cause horizontal overflow.
-- [ ] Reduced motion produces a complete, composed page.
-- [ ] No layout shift from split text or late assets.
-- [ ] 60fps on a standard laptop; no jank on mobile.
+- [ ] Motion supports reading order and hierarchy; one focal moment per scene.
+- [ ] Headings only split/animate; copy, buttons, cards, stats and plates are present immediately.
+- [ ] Split headings start soft/low/transparent and settle sharp/in place/opaque; `aria-label` matches text; no leftover inline styles.
+- [ ] Reveals/counters use `once: true`; no duplicate triggers after resize or strict-mode double effects.
+- [ ] Marquees pause via control and offscreen; badges/marquees static under reduced motion.
+- [ ] Reduced motion renders complete page with zero split chars, static counters/stats, no overflow and no console errors.
+- [ ] Focus, Escape, focus trap/return and scroll lock unaffected by motion.
+- [ ] No horizontal overflow at 320, 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560 (plus 844×390 and tall desktops).
+- [ ] No WebGL canvas / Three.js chunk loaded; `pin-spacer` count is zero.
 - [ ] The site still feels premium with animations disabled.
+- [ ] `npm run lint` and `npm run build` pass after motion changes.

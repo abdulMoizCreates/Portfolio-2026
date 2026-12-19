@@ -62,8 +62,8 @@
 
 **Status: Complete**
 
-- [x] Two-column editorial split: serif “I am” + oversized two-line name + intro + CTA/text link left; enlarged full-colour cutout portrait directly on cream at right, with a broad ink ribbon sweeping from the top-right of the hero down-left, bending behind the portrait and joining the marquee at the bottom edge (no card container, no parallax).
-- [x] Rotating circular badge kept at portrait top-left; portrait bottom fades into the paper over the ribbon, while the ribbon stays full ink, stays wide on its right side so the portrait's lower-right fade blends into ink, and merges with the marquee.
+- [x] Two-column editorial split: serif “I am” + oversized two-line name + intro + CTA/text link left; enlarged full-colour cutout portrait directly on cream at right, with a curved ink horizon, oxblood sun disc and fine inner cream arc behind its lower-right whose ink field covers the portrait's entire bottom fade and joins the marquee (no card container, no parallax).
+- [x] Rotating circular badge kept at portrait top-left; portrait bottom fades into the paper over the disc, while the disc stays full ink, covers the portrait's bottom-right background and flows into the marquee.
 - [x] Typography scale: Instrument Serif italic support; bold Inter sans emphasis enlarged and distinct per section (Hero fixed, About → Skills → Projects → Contact increasing).
 - [x] Magnetic “View my work” pill; text link to Contact.
 - [x] Heading-only blur-focus reveal on load; no fade/clip entrances on copy, buttons or portrait.

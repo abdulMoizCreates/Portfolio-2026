@@ -22,7 +22,7 @@
 | File | Format | Dimensions | Status | Use |
 | --- | --- | --- | --- | --- |
 | `portrait/abdul-moiz-portrait-source.png` | PNG RGBA | 756×756 | Source | Preserved original (white background, opaque) |
-| `portrait/abdul-moiz-portrait.webp` | WebP RGBA | 756×756, ~30KB | **In use** | Hero cutout portrait over a broad ink ribbon sweeping from the top-right of the hero down-left to the marquee, wide on its right side behind the portrait's lower-right (portrait bottom mask fade) — **full colour, no filter** |
+| `portrait/abdul-moiz-portrait.webp` | WebP RGBA | 756×756, ~30KB | **In use** | Hero cutout portrait in front of a curved ink horizon with oxblood sun disc and fine inner cream arc behind its lower-right (portrait bottom mask fade) — **full colour, no filter** |
 | `portrait/abdul-moiz-portrait-cutout.png` | PNG RGBA | 756×756, ~600KB | Available | Earlier high-quality cutout; kept for reference |
 
 Rules:

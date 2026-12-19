@@ -14,4 +14,8 @@ This folder stores a handoff record for every working session on Portfolio 2026 
 
 | Date | Topic | File |
 | --- | --- | --- |
-| 18 Dec 2026 | Typography rollout, Hero redesign, ink ribbon iterations, context-storage rule | [`2026-12-18-typography-hero-ribbon.md`](./2026-12-18-typography-hero-ribbon.md) |
+| 18 Dec 2026 | Typography rollout, Hero redesign, ink ribbon iterations, context-storage rule (ribbon superseded 19 Dec) | [`2026-12-18-typography-hero-ribbon.md`](./2026-12-18-typography-hero-ribbon.md) |
+| 19 Dec 2026 | Hero strip reset; ink camera-lens aperture disc behind portrait lower-right (superseded same day) | [`2026-12-19-hero-lens-aperture.md`](./2026-12-19-hero-lens-aperture.md) |
+| 19 Dec 2026 | Motion Engineering skill corrected to current heading-only motion system | [`2026-12-19-motion-skill-fix.md`](./2026-12-19-motion-skill-fix.md) |
+| 19 Dec 2026 | Hero camera-lens disc rejected; replaced by ink plinth + `AM` monogram for full bottom-fade coverage (superseded same day) | [`2026-12-19-hero-plinth-monogram.md`](./2026-12-19-hero-plinth-monogram.md) |
+| 19 Dec 2026 | Hero plinth/monogram rejected; replaced by curved ink horizon, oxblood sun disc and fine inner cream arc covering the full bottom fade | [`2026-12-19-hero-ink-horizon.md`](./2026-12-19-hero-ink-horizon.md) |

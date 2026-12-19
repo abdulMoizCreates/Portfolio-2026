@@ -18,16 +18,6 @@ import styles from "./Hero.module.css";
 
 const marqueeItems = [...skillChapters.map((chapter) => chapter.label), profile.role];
 
-// Broad ink ribbon: enters at the top-right, sweeps down-left behind the
-// portrait and joins the ink marquee. Its left edge follows the reference
-// curve while its right side stays wide, so the portrait's lower-right fade
-// settles into ink rather than paper. Desktop uses a 1440x830 space stretched
-// to the strip layer; mobile uses the square portrait figure as its space.
-const desktopRibbon =
-  "M 1128.16 -182.6 C 1279.84 182.6 905.85 547.8 272.49 913 L 1033.52 913 C 1587.66 547.8 1910.99 182.6 1836.99 -182.6 Z";
-const mobileRibbon =
-  "M 288.66 0 C 284.63 139.99 182.34 279.97 26.26 419.96 L 257.28 419.96 C 393.81 279.97 482.7 139.99 496.13 0 Z";
-
 function StarMark() {
   return (
     <svg className={styles.star} viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -74,16 +64,6 @@ export function Hero() {
 
   return (
     <section ref={scope} id="hero" className={styles.hero} aria-labelledby="hero-title">
-      <svg
-        className={styles.heroStrip}
-        viewBox="0 0 1440 830"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        <path d={desktopRibbon} fill="currentColor" />
-      </svg>
-
       <div className={cn("container", styles.inner)}>
         <div className={styles.copy}>
           <p className={styles.lead}>I am</p>
@@ -130,13 +110,24 @@ export function Hero() {
 
         <div className={styles.portraitStage}>
           <figure className={styles.portraitFigure}>
+            {/* Ink horizon: a curved field rising out of the marquee that
+                spans the portrait's whole bottom fade and sweeps up behind
+                its right side, traced by a fine interior arc. */}
             <svg
-              className={styles.portraitStrip}
-              viewBox="0 0 350 350"
+              className={styles.portraitGraphic}
+              viewBox="0 0 600 600"
               aria-hidden="true"
               focusable="false"
             >
-              <path d={mobileRibbon} fill="currentColor" />
+              <circle className={styles.graphicOrb} cx="540" cy="238" r="58" />
+              <path
+                className={styles.graphicField}
+                d="M-48 1600 V560 A40 40 0 0 1 -8 520 H40 C220 520 270 250 620 235 C960 220 1250 255 1600 320 C1800 353 2050 385 2600 430 V1600 Z"
+              />
+              <path
+                className={styles.graphicArc}
+                d="M80 540 C200 540 235 278 600 262 C930 248 1240 282 1600 348 C1850 382 2150 414 2600 458"
+              />
             </svg>
 
             <Image

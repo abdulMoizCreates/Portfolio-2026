@@ -1,5 +1,7 @@
 # Conversation Context — Typography, Hero Redesign & Ink Ribbon (18 Dec 2026)
 
+> **Superseded for the Hero graphic (19 Dec 2026):** the ink ribbon/strip documented below was removed at the owner's request. It was briefly replaced by an ink camera-lens aperture disc, then an ink plinth with an `AM` monogram, both also rejected; the current Hero graphic is a curved ink horizon with an oxblood sun disc and fine inner cream arc. See [`2026-12-19-hero-ink-horizon.md`](./2026-12-19-hero-ink-horizon.md) for the current implementation. Everything below is retained as the historical record of the 18 Dec session (typography, motion, docs, context-storage rules still apply).
+>
 > Handoff record for this working session. Read this first when resuming the task in a new session or with a different model. It captures what was asked, what was decided, what shipped, how it was verified, and what remains open.
 
 ## 1. Session objective
