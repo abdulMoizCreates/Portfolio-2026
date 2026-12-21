@@ -98,7 +98,7 @@ Client/
 
 ### Client components (`"use client"`)
 
-- `SiteHeader` (scroll-spy active section, scrolled state, menu state)
+- `SiteHeader` (scroll-spy active section, scrolled state, auto-hide/reveal state, menu state)
 - `MobileMenu` (focus trap, Escape, scroll lock)
 - `SmoothScrollProvider` (Lenis + ScrollTrigger sync + scroll-margin-aware anchor scrolling)
 - `ScrollProgress` (rAF-throttled progress bar)
@@ -235,15 +235,16 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 ### `SiteHeader`
 
 - Fixed header; `data-scrolled` toggles the cream backdrop once `scrollY > 24`.
+- Auto-hides above the viewport (`data-hidden="true"` → `translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`, `inert`, `pointer-events: none`) once `#hero` has left the header line and scrolling down (`>= 4px` delta). Reveals on upward scroll (`>= 4px` delta), non-touch pointer within top `32px` (held while over the visible header), keyboard focus inside, or menu open; deep links start visible.
 - Tracks the active section with a rAF-throttled scroll-spy over `[data-section]` (line at 42% viewport; bottom forces last section) and sets `aria-current="location"`.
-- Anchors call `preventDefault()` and use `scrollTo()` from `SmoothScrollProvider` (Lenis when motion is allowed, scroll-margin-aware instant fallback under reduced motion).
+- Anchors call `preventDefault()` and use `scrollTo()` from `SmoothScrollProvider` (Lenis when motion is allowed, scroll-margin-aware instant fallback under reduced motion). Pointer activations blur the clicked header control so the header can hide.
 - Menu button swaps `Menu`/`X` icons, sets `aria-expanded`/`aria-controls`, and closes on desktop breakpoint change.
 
 ### `MobileMenu`
 
 - Rendered only while open (`role="dialog"`, `aria-modal`).
 - Locks body scroll, stops Lenis, focuses the first link, traps Tab/Shift+Tab, closes on Escape.
-- Cleanup restores overflow and restarts Lenis; `SiteHeader.closeMenu` returns focus to the trigger.
+- Cleanup restores overflow and restarts Lenis; `SiteHeader.closeMenu({ restoreFocus })` returns focus to the trigger for Escape/keyboard closes and skips it for pointer closes/navigations so the header can auto-hide.
 - Navigation links use bold sans; Contact is Instrument Serif italic.
 
 ### Section components (`Hero`, `About`, `Skills`, `Projects`, `Contact`)
@@ -312,7 +313,7 @@ Full conventions: `Docs/project/ANIMATION-GUIDELINES.md`.
 Use local React state only:
 
 - Mobile menu open/closed (`SiteHeader`).
-- Header scrolled flag and active section id.
+- Header scrolled flag, auto-hide/reveal flags (`scrollHidden`, `pointerActive`, `focusWithin`) and active section id.
 - Scroll lock / focus management inside `MobileMenu`.
 
 No Redux, Zustand, Jotai, or React Query. There is no server data to cache.

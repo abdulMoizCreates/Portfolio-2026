@@ -81,7 +81,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 - GSAP is the only animation engine. No Framer Motion, AOS, Locomotive Scroll, or CSS animation libraries.
 - One Lenis instance. No WebGL canvas is active in the current direction; do not add one without approval. No scroll hijacking of the whole page.
-- Respect `prefers-reduced-motion`.
+- Respect `prefers-reduced-motion` and `prefers-reduced-transparency` (static atmosphere layers have no animation; reduced transparency removes edge blur and softens the vignette).
 - If the page is not beautiful with animation off, fix the static design.
 
 ---
@@ -111,7 +111,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 ### Components
 
-- Keep components focused. Extract reusable presentational pieces (grain overlay, monogram, glyphs) into `components/artifacts` or `components/primitives`; keep section-only markup inside the section.
+- Keep components focused. Extract reusable presentational pieces (grain overlay, viewport atmosphere, monogram, glyphs) into `components/artifacts` or `components/primitives`; keep section-only markup inside the section.
 - Props are explicit and typed. Avoid sprawling `...props` unless wrapping a primitive.
 - Use `forwardRef` where a primitive needs a DOM ref.
 - Use semantic HTML first; ARIA only when necessary.
@@ -221,6 +221,7 @@ Required breakpoints:
 - Simplify plates or spacing when content crowds.
 - Touch targets ≥44×44px (marquee toggles, social buttons, back-to-top and menu trigger are 44px circles).
 - Sticky header must not cover anchors.
+- Auto-hide header after leaving Hero: hides above the viewport on downward scroll, returns on upward scroll or a pointer within 32px of the top edge, stays visible while focus is inside or the mobile menu is open; hidden state is inert and click-through.
 - Test with browser zoom at 200%.
 
 ---
@@ -237,10 +238,11 @@ Required breakpoints:
 - Icon-only controls have `aria-label`.
 - Keyboard focus is always visible.
 - Mobile menu traps focus, closes on Escape, returns focus.
+- Hidden header is inert/click-through and not in the accessibility tree; reveal paths (scroll up, top-edge pointer, focus within, menu open) restore it.
 - Filters/tabs use correct roles and keyboard behavior.
 - Meaningful images have alt text; decorative art is `alt=""`/`aria-hidden`.
 - Contrast meets WCAG AA.
-- `prefers-reduced-motion` is fully supported.
+- `prefers-reduced-motion` is fully supported; header hide/reveal snaps (no slide) while all triggers still work. `prefers-reduced-transparency: reduce` removes the viewport edge blur and softens the vignette.
 - No information is conveyed by colour alone.
 - Test with keyboard only and a screen reader for primary flows.
 
@@ -255,7 +257,7 @@ Required breakpoints:
 - Two font families, latin subset, `display: swap`.
 - No huge PNGs, no unoptimized video, no remote runtime assets.
 - Grain via SVG filter or small tile.
-- Limit `backdrop-filter` to small glass surfaces.
+- `backdrop-filter` is allowed only for the fixed, transparent, mask-faded viewport edge-blur strips (no fill, border, card or glass panel; hidden under `prefers-reduced-transparency: reduce`). The vignette is a plain radial gradient.
 - Budget: initial JS ≤ ~250KB gzipped, images within inventory ceilings.
 - Targets: Lighthouse mobile ≥90, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms.
 - Test with 4× CPU throttling and Fast 3G.

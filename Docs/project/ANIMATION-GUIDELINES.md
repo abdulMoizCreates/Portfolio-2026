@@ -1,6 +1,6 @@
 # Animation Guidelines — Portfolio 2026
 
-**Status:** Canonical motion specification (updated to current implementation, 18 December 2026).  
+**Status:** Canonical motion specification (updated to current implementation, 21 December 2026).  
 **Libraries:** GSAP 3.15.1, ScrollTrigger, SplitText, `@gsap/react`, Lenis 1.3.30. No WebGL canvas is active; Three.js packages remain installed but unused.  
 **Related:** `.agents/skills/motion-engineering/SKILL.md`, `.agents/skills/gsap-*`, `.agents/skills/threejs-*`, `Docs/project/DESIGN-SYSTEM.md`.
 
@@ -15,8 +15,9 @@
 | Skills | Sticky four-chapter index on desktop with scroll-spy + active underline, anchor scrolling via Lenis; heading blur reveal per chapter; plate scrub parallax and pointer spotlight hover. |
 | Projects | Heading + card-title blur reveals; straight cards with pointer spotlight hover and image zoom. |
 | Contact | Heading + subheading blur reveals; rotating dark badge; slow pausable film-still marquee (3 stills, duplicated for loop); overview badges. |
-| Header & menu | Transparent → cream hairline on scroll; active nav underline via scroll-spy; mobile overlay fade/slide with focus trap, Escape and focus return. |
+| Header & menu | Transparent → cream hairline on scroll (`data-scrolled` > 24px); auto-hides above the viewport after leaving Hero on downward scroll (`data-hidden`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`), returns on upward scroll or pointer within `32px` of the top edge; hidden header is `inert`/click-through; active nav underline via scroll-spy; mobile overlay fade/slide with focus trap, Escape and focus return. |
 | Pausable / static art | Marquees pause via their toggle and automatically offscreen (`IntersectionObserver`, 160px margin); reduced motion shows a static wrapped set with no toggle. Rotating badges spin continuously and stop under reduced motion. |
+| Viewport atmosphere | Static CSS frame (no GSAP, no animation): 8 mask-faded `backdrop-filter` edge spans (`z-index: 70`, under header/menu) + warm radial ink vignette (`z-index: 82`, above header/menu, below progress/grain). Under reduced transparency the edge blur hides and the vignette drops to `opacity: 0.6`. |
 
 **Removed from the earlier direction:** generic fade-up entrances on copy, buttons, stats, cards and list rows; clip-path wipes and scale-settle entrances on image plates; orbit lines, floating tool tiles, glass slabs, code windows, WebGL/chrome artifacts; pins; endless background loops.
 
@@ -176,7 +177,7 @@ All GSAP setup lives in each section's `useGSAP` scoped to its ref, gated behind
 1. Name `h1` blur-reveals: letters start `opacity: 0`, `y: 26`, `filter: blur(12px)` and settle sharp at their final position (`delay 0.16`, `0.92s`, `stagger 0.026`, `clearProps`). This is the only load animation.
 2. Lead “I am”, intro paragraph, buttons, portrait composition and marquee are visible immediately (no fade-up/clip-path entrance).
 3. “View my work” pill uses `useMagnetic` (strength `0.3`, max `12px`, `quickTo` 0.45s, fine pointer + no-preference only); resets on pointer leave/blur; kills tweens on unmount. Does not move layout.
-4. Hero portrait composition: enlarged full-colour cutout portrait standing directly on the cream canvas; a single static inline SVG (`viewBox="0 0 600 600"`, `z-index: 0`) inside the square portrait figure draws one path only: `.graphicField` (solid `ink-950`, `d="M-1200 1342.4 Q300 8.8 1800 265.2 L1800 2800 L-1200 2800 Z"`). The single smooth quadratic horizon enters from the lower-left, rises to the right (rim `y=529.92` at `x=0`, `y=326.81` at `x=553`, `y=314.48` at `x=600`; crest `y≈223.85` at `x≈1316.23`), extends past the right viewport edge on desktop and 4K (`x=1800`) and runs down into the ink marquee (`y=2800`). It covers the entire portrait bottom fade (fade spans `y=540–600`). The portrait alone fades into the ink across its bottom 10%; the graphic is decorative (`aria-hidden`, `focusable="false"`), has no pointer events, no text, no extra shapes and no animation. The rotating circular badge sits at the portrait's top-left (`z-index: 2`) above the portrait (`z-index: 1`); copy carries `z-index: 2` as an overlap safeguard. No container card and no pointer parallax.
+4. Hero portrait composition: enlarged full-colour cutout portrait standing directly on the cream canvas; a single static inline SVG (`viewBox="0 0 600 600"`, `z-index: 0`) inside the square portrait figure draws one path only: `.graphicField` (solid `ink-950`, `d="M-1200 1342.4 Q300 -86.1 1800 550 L1800 2800 L-1200 2800 Z"`). The single smooth quadratic horizon enters from the lower-left and rises to a low, trimmed crest on the right (rim `y=529.94` at `x=0`, `y=377.91` at `x=553`, `y=371.46` at `x=600`; crest `y≈354.02` at `x≈875.70`; end `y=550` at `x=1800`), extends past the right viewport edge on desktop and 4K (`x=1800`) and runs down into the ink marquee (`y=2800`). It covers the entire portrait bottom fade (fade spans `y=540–600`). The portrait alone fades into the ink across its bottom 10%; the graphic is decorative (`aria-hidden`, `focusable="false"`), has no pointer events, no text, no extra shapes and no animation. The rotating circular badge is anchored to the portrait's bottom-left (`z-index: 2`) above the portrait (`z-index: 1`), overlapping the shoulder/ink sweep; copy carries `z-index: 2` as an overlap safeguard. No container card and no pointer parallax.
 5. Full-bleed disciplines marquee (`band` variant, 36s) sits at the bottom edge: Web Development, Visual Design, Video Editing, AI Filmmaking, Creative Technologist separated by four-point star marks, alternating bold sans and Instrument Serif italic. Pausable circular control on the right; pauses offscreen.
 
 ### About
@@ -221,7 +222,11 @@ All GSAP setup lives in each section's `useGSAP` scoped to its ref, gated behind
 
 ### Header
 
-- Transparent at top; scroll listener (`requestAnimationFrame`-throttled, passive) sets `data-scrolled` once `scrollY > 24` to show the cream background and hairline. No hide-on-scroll behaviour.
+- Transparent at top; scroll listener (`requestAnimationFrame`-throttled, passive) sets `data-scrolled` once `scrollY > 24` to show the cream background and hairline.
+- Auto-hide: once the Hero has left the header line (`#hero` bottom `<= header.offsetHeight`), a downward scroll delta of `>= 4px` sets `data-hidden="true"` and slides the header above the viewport with `translateY(calc(-100% - 2px))` in `380ms cubic-bezier(0.22, 1, 0.36, 1)`. A hidden header is `inert`, `pointer-events: none` and offscreen, so nothing inside is clickable, tabbable or in the accessibility tree.
+- Reveal: an upward scroll delta of `>= 4px`, or a non-touch pointer at `clientY <= 32px` (`TOP_REVEAL_ZONE`), clears `data-hidden` for the slide-in. Once visible, a pointer within the header height + `8px` keeps it shown; moving away re-hides it when still past the Hero with the last direction down. It also stays visible while keyboard focus is inside the header or the mobile menu is open, and is always visible within the Hero / at the top. Deep links or reloads mid-page start visible until the next downward scroll.
+- Focus/pointer details: pointer clicks on nav/brand/Contact blur the clicked link (`event.detail > 0`), and a pointer-triggered menu close/navigation does not restore focus to the trigger, so the header can tuck away after navigating; Escape and keyboard link activation still return focus to the trigger (keeping the header present via focus-within). Touch pointer moves are ignored for reveal; scrolling up is the touch reveal path.
+- Reduced motion: the global reduced-motion rule collapses transitions to `0.01ms`, so hide/reveal snaps instantly with no slide; all reveal/hide triggers still work.
 - Active section underline follows a scroll-spy over `[data-section]` (About, Skills, Projects, Contact): line at 42% of viewport height picks the last section whose top has passed; at page bottom the last section (Contact) is forced active so tall viewports (e.g. 2560×1440) still highlight Contact. No nav link is active over the Hero. Sets `data-active` and `aria-current="location"`.
 - Mobile menu (`≤ 900px`): cream full-screen overlay with a `320ms` fade/slide-in, oversized links, Contact in Instrument Serif italic, bottom line + pill action. Locks body scroll, stops Lenis, focuses first link, traps Tab/Shift+Tab, closes on Escape, restores focus to trigger and restarts Lenis. Closes automatically on crossing to desktop breakpoint.
 
@@ -235,6 +240,7 @@ All GSAP setup lives in each section's `useGSAP` scoped to its ref, gated behind
   - Reduced motion: single group only (`+ .group { display: none }`), groups wrap naturally, animation removed, toggle hidden — a complete static row.
   - No hover-pause hijack; the explicit control toggles playback.
 - **RotatingBadge**: circular SVG badge with text on a circular `<textPath>` and a four-point star center; `aria-hidden`. Ring rotates `26s linear infinite`; static under reduced motion. Used on Hero portrait (light) and Contact (dark).
+- **ViewportAtmosphere** (`components/artifacts/ViewportAtmosphere.tsx`, rendered in `layout.tsx` after page children and before `GrainOverlay`): static server component, **no GSAP, listeners, observers, animation or transitions**. `.edgeBlur` (`position: fixed; z-index: 70; pointer-events: none; aria-hidden`) holds 8 spans — `top/bottom/left/right × wide/core` — each transparent with a mask gradient fading toward the centre and `backdrop-filter` (`wide: 2.5px`; `core: 6.5px` top, `5.5px` bottom, `6px` sides). Expanded responsive bands: top wide `clamp(2.25rem, 6vh, 4.5rem)` / core `clamp(0.875rem, 2vh, 1.5rem)`; bottom wide `clamp(1.75rem, 5vh, 3.75rem)` / core `clamp(0.65rem, 1.5vh, 1.15rem)`; sides wide `clamp(1.5rem, 3.8vw, 4.5rem)` / core `clamp(0.5rem, 1.2vw, 1.25rem)`; wide masks fall from `0.7` opacity at 32% through `0.22` at 68% to transparent, core masks from `0.78`/`0.76` at 40–42% to transparent. It sits above page content, below header (`80`) and mobile menu (`75`), keeping fixed chrome crisp. `.vignette` (`position: fixed; z-index: 82; pointer-events: none; aria-hidden`) paints `radial-gradient(ellipse farthest-corner at 50% 46%, transparent 36%, rgb(23 20 18 / 0.045) 58%, rgb(23 20 18 / 0.105) 79%, rgb(18 16 16 / 0.2) 100%)` above header/menu but below `ScrollProgress` (`86`), grain (`90`) and skip link (`200`). Both layers are static under reduced motion; `@media (prefers-reduced-transparency: reduce)` hides `.edgeBlur` and sets vignette `opacity: 0.6`.
 
 ---
 
@@ -352,6 +358,7 @@ When `prefers-reduced-motion: reduce`:
 - No marquee animation: single wrapped group, static, toggle hidden.
 - No rotating badge spin: static ring.
 - No pinning, idle float, auto-rotation, or WebGL canvas.
+- Static viewport atmosphere (edge blur + vignette) stays visible and unchanged with no animation; under `prefers-reduced-transparency: reduce` the edge blur hides and the vignette softens to `opacity: 0.6`.
 - Header/nav/underline/menu CSS transitions remain short user-initiated state feedback; mobile menu still opens/closes with focus management.
 - Hover states still work (user-initiated).
 - The page remains visually complete at every breakpoint.
@@ -396,7 +403,7 @@ Every client-side effect must clean up:
 - `useGSAP` scope/context handles GSAP tweens and ScrollTriggers created inside it; also call `mm.revert()` and every `blurRevealHeading` cleanup (`tween.kill()` + `split.revert()`).
 - Pointer listeners (spotlight, magnetic) removed on unmount.
 - Kills tweens on the magnetic element on unmount.
-- Remove scroll/resize listeners and cancel pending frames (Skills chapter spy, SiteHeader active/scrolled, ScrollProgress).
+- Remove scroll/resize, pointermove/pointerleave and blur listeners and cancel pending frames (Skills chapter spy, SiteHeader active/scrolled/hide/reveal, ScrollProgress).
 - Disconnect `IntersectionObserver`s (Marquee offscreen pause, menu components).
 - Destroy Lenis and remove the ticker callback (provider).
 - Restore body overflow and Lenis start on mobile-menu close/unmount.
@@ -422,6 +429,8 @@ Checklist:
 - Marquees pause automatically when offscreen (IntersectionObserver, 160px margin) and when the document is hidden (browser automatically deprioritizes CSS animations for hidden tabs).
 - Text stays readable while headings focus in; no animation blocks interaction.
 - No ticker beyond Lenis/GSAP's single ticker; pointer handlers are passive quickTo calls.
+- Header hide/reveal only toggles `transform`/`pointer-events` with a passive `pointermove` check and one rAF-throttled scroll/resize listener; it adds no animation loop.
+- Viewport atmosphere is static: 8 small fixed edge strips are the only `backdrop-filter` surfaces, with no fill or animation; they are hidden under reduced transparency. No large-area animated blur.
 
 ### WebGL
 
@@ -466,6 +475,7 @@ Before marking motion complete:
 - [x] No animation blocks interaction; copy is readable immediately.
 - [x] Marquees pause via control and offscreen; badges/marquees static and complete under reduced motion.
 - [x] Reduced motion shows a complete page with zero split chars, static stats, no overflow.
+- [x] Header auto-hides after Hero on downward scroll, reveals on upward scroll or near-top pointer, stays while focused/menu open, hidden state is inert/click-through, and snaps under reduced motion (header QA 228 passed, 0 failed).
 - [x] Resize does not duplicate splits or triggers; scroll-spy updates correctly including bottom of page on 2560×1440.
 - [x] No horizontal overflow at 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560.
 - [x] All cleanup runs without console errors.

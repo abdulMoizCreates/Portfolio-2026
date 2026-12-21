@@ -54,6 +54,7 @@ Working chapter order (current implementation):
 The visual story moves from **cream paper to warm photography to dark ink**:
 
 - Hero: cream paper, oversized ink type, a single curved `ink-950` horizon sweep rising from lower-left to right behind the full-colour cutout portrait's lower-right, covering its whole bottom fade on ink and flowing into the marquee.
+- Across every chapter, a static viewport atmosphere — soft peripheral edge blur under fixed chrome plus a warm ink radial vignette — acts like a lens frame, giving depth at the screen perimeter while keeping type crisp in the reading area.
 - About and Skills: essayistic type paired with graded colour photography that warms on interaction.
 - Projects: the work itself in a calm, straight editorial grid.
 - Contact: full dark ink panel, cream type, oxblood/cream badge and a moving film strip.

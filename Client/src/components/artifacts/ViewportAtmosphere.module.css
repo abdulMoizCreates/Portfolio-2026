@@ -1,0 +1,125 @@
+/* Viewport atmosphere: soft peripheral blur (below fixed chrome) + a warm
+   photographic vignette (above sections, header and menu, below grain). */
+
+.edgeBlur {
+  position: fixed;
+  z-index: 70;
+  inset: 0;
+  pointer-events: none;
+}
+
+.edgeBlur span {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--edge-blur, 6.5px));
+  backdrop-filter: blur(var(--edge-blur, 6.5px));
+}
+
+.edgeBlur [data-edge="top"],
+.edgeBlur [data-edge="bottom"] {
+  right: 0;
+  left: 0;
+}
+
+.edgeBlur [data-edge="top"] {
+  top: 0;
+}
+
+.edgeBlur [data-edge="bottom"] {
+  bottom: 0;
+}
+
+.edgeBlur [data-edge="top"][data-layer="wide"] {
+  height: clamp(2.25rem, 6vh, 4.5rem);
+  --edge-blur: 2.5px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+}
+
+.edgeBlur [data-edge="top"][data-layer="core"] {
+  height: clamp(0.875rem, 2vh, 1.5rem);
+  --edge-blur: 6.5px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.78) 40%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.78) 40%, transparent 100%);
+}
+
+.edgeBlur [data-edge="bottom"][data-layer="wide"] {
+  height: clamp(1.75rem, 5vh, 3.75rem);
+  --edge-blur: 2.5px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+}
+
+.edgeBlur [data-edge="bottom"][data-layer="core"] {
+  height: clamp(0.65rem, 1.5vh, 1.15rem);
+  --edge-blur: 5.5px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.78) 40%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.78) 40%, transparent 100%);
+}
+
+.edgeBlur [data-edge="left"],
+.edgeBlur [data-edge="right"] {
+  top: 0;
+  bottom: 0;
+}
+
+.edgeBlur [data-edge="left"] {
+  left: 0;
+}
+
+.edgeBlur [data-edge="right"] {
+  right: 0;
+}
+
+.edgeBlur [data-edge="left"][data-layer="wide"] {
+  width: clamp(1.5rem, 3.8vw, 4.5rem);
+  --edge-blur: 2.5px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+}
+
+.edgeBlur [data-edge="left"][data-layer="core"] {
+  width: clamp(0.5rem, 1.2vw, 1.25rem);
+  --edge-blur: 6px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.76) 42%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.76) 42%, transparent 100%);
+}
+
+.edgeBlur [data-edge="right"][data-layer="wide"] {
+  width: clamp(1.5rem, 3.8vw, 4.5rem);
+  --edge-blur: 2.5px;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+}
+
+.edgeBlur [data-edge="right"][data-layer="core"] {
+  width: clamp(0.5rem, 1.2vw, 1.25rem);
+  --edge-blur: 6px;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.76) 42%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.76) 42%, transparent 100%);
+}
+
+.vignette {
+  position: fixed;
+  z-index: 82;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse farthest-corner at 50% 46%,
+    transparent 36%,
+    rgb(23 20 18 / 0.045) 58%,
+    rgb(23 20 18 / 0.105) 79%,
+    rgb(18 16 16 / 0.2) 100%
+  );
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .edgeBlur {
+    display: none;
+  }
+
+  .vignette {
+    opacity: 0.6;
+  }
+}

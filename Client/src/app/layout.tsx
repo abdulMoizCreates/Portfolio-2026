@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Inter } from "next/font/google";
 
 import { GrainOverlay } from "@/components/artifacts/GrainOverlay";
+import { ViewportAtmosphere } from "@/components/artifacts/ViewportAtmosphere";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { ScrollProgress } from "@/components/primitives/ScrollProgress";
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ScrollProgress />
           <SiteHeader />
           {children}
+          <ViewportAtmosphere />
           <GrainOverlay />
         </SmoothScrollProvider>
       </body>

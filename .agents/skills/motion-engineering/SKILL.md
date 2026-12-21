@@ -182,8 +182,8 @@ Rules:
 | Skills | Sticky four-chapter index on desktop (`≥ 900px`) with rAF-throttled scroll-spy (line `innerHeight * 0.42`), active underline + `aria-current="location"`, click anchors via Lenis; heading blur reveal per chapter; plate scrub-parallax; pointer spotlight via `--spot-x` / `--spot-y` and CSS opacity/mix-blend transition (non-touch pointers). |
 | Projects | Heading and card-title blur reveals only; straight landscape cards in flat grid (no entrance, tilt, rotation, overlap or rail); non-touch pointer spotlight on cover (`--spot-x` / `--spot-y`) and gentle `scale 1.04` zoom. |
 | Contact | Heading and subheading blur reveals; rotating dark badge (hidden `< 900px`); pausable film-still marquee (`film`, 46s, three stills duplicated, `loading="eager"`); no other entrances. |
-| Header & menu | rAF-throttled scroll listener sets `data-scrolled` past 24px; rAF scroll-spy on `[data-section]` (line 42% viewport, page bottom forces Contact, none active over Hero); mobile menu `320ms` fade/slide-in `cubic-bezier(0.22, 1, 0.36, 1)`, focus trap, Escape, focus return, body scroll lock, Lenis stop/start. |
-| Global primitives | `ScrollProgress`: fixed 3px oxblood bar, `--progress` scaled with `transform: scaleX`, rAF on scroll/resize. `Marquee`: duplicated groups translate `0 → -50%` `linear infinite` over `--marquee-duration`, pause toggle with `aria-pressed` + label swap, `IntersectionObserver` (`rootMargin: 160px 0px`) pauses offscreen. `RotatingBadge`: SVG text ring spins `26s linear infinite`. |
+| Header & menu | rAF-throttled scroll listener sets `data-scrolled` past 24px and auto-hides the header (`data-hidden` → `translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`, `inert`, `pointer-events: none`) once `#hero` leaves the header line on downward scroll (`>= 4px` delta); reveals on upward scroll (`>= 4px` delta) or non-touch pointer within top `32px` (held over visible header, stays while focus inside/menu open); rAF scroll-spy on `[data-section]` (line 42% viewport, page bottom forces Contact, none active over Hero); mobile menu `320ms` fade/slide-in `cubic-bezier(0.22, 1, 0.36, 1)`, focus trap, Escape, focus return, body scroll lock, Lenis stop/start. |
+| Global primitives | `ScrollProgress`: fixed 3px oxblood bar, `--progress` scaled with `transform: scaleX`, rAF on scroll/resize. `Marquee`: duplicated groups translate `0 → -50%` `linear infinite` over `--marquee-duration`, pause toggle with `aria-pressed` + label swap, `IntersectionObserver` (`rootMargin: 160px 0px`) pauses offscreen. `RotatingBadge`: SVG text ring spins `26s linear infinite`. `ViewportAtmosphere`: static CSS-only edge-blur spans + radial ink vignette (no GSAP, no animation). |
 
 One motion idea per section; do not add a second competing effect.
 
@@ -239,7 +239,8 @@ The reduced-motion experience is a designed static state, not a broken page. Whe
 - No marquee animation: single wrapped static group, second copy `display: none`, toggle `display: none`, viewport `overflow: visible`.
 - No rotating badge spin: rings are static.
 - No pinning or WebGL canvas.
-- Short CSS state feedback still works (header, nav underline, menu open/close, hovers; skip link focus). `globals.css` forces `animation-duration: 0.01ms`, `animation-iteration-count: 1`, `transition-duration: 0.01ms`, `scroll-behavior: auto`.
+- Static viewport atmosphere (edge blur + vignette) remains visible with no animation; under `prefers-reduced-transparency: reduce` the edge blur hides and the vignette softens to `opacity: 0.6`. Never give atmosphere layers motion/transitions.
+- Short CSS state feedback still works (header, nav underline, menu open/close, hovers; skip link focus). Header hide/reveal snaps instantly (no slide) while all scroll/pointer/focus triggers still work. `globals.css` forces `animation-duration: 0.01ms`, `animation-iteration-count: 1`, `transition-duration: 0.01ms`, `scroll-behavior: auto`.
 - Page remains visually complete at every breakpoint.
 
 Test with Playwright:
@@ -256,7 +257,7 @@ Assert static `animationName === "none"` on marquee track and badge ring, zero `
 - [ ] ScrollTrigger instances created inside `useGSAP`/matchMedia context are killed.
 - [ ] Lenis destroyed and ticker callback removed; `lenisRef` cleared.
 - [ ] SplitText reverted; no leftover inline `filter`/`transform`/`opacity` on split chars.
-- [ ] rAF loops/listeners for header scroll, header spy, Skills chapter spy and ScrollProgress removed and pending frames cancelled.
+- [ ] rAF loops/listeners for header scroll/hide/reveal, header spy, Skills chapter spy and ScrollProgress removed and pending frames cancelled; header `pointermove`/`pointerleave`/`blur` listeners removed.
 - [ ] Marquee `IntersectionObserver` disconnected.
 - [ ] Mobile menu restores body overflow, restarts Lenis and returns focus to trigger; Escape and Tab trap intact.
 - [ ] Magnetic listeners (`pointermove`, `pointerleave`, `blur`) removed and tweens killed.
@@ -297,6 +298,7 @@ Reject:
 - [ ] Marquees pause via control and offscreen; badges/marquees static under reduced motion.
 - [ ] Reduced motion renders complete page with zero split chars, static counters/stats, no overflow and no console errors.
 - [ ] Focus, Escape, focus trap/return and scroll lock unaffected by motion.
+- [ ] Header auto-hides only after Hero on downward scroll and returns on scroll up or near-top pointer; hidden state is inert/click-through; stays visible while focused/menu open; snaps under reduced motion.
 - [ ] No horizontal overflow at 320, 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560 (plus 844×390 and tall desktops).
 - [ ] No WebGL canvas / Three.js chunk loaded; `pin-spacer` count is zero.
 - [ ] The site still feels premium with animations disabled.

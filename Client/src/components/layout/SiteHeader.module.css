@@ -10,12 +10,17 @@
   transition:
     background-color 260ms ease,
     border-color 260ms ease,
-    transform 300ms ease;
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .header[data-scrolled="true"] {
   border-bottom-color: var(--line);
   background: var(--cream-200);
+}
+
+.header[data-hidden="true"] {
+  pointer-events: none;
+  transform: translateY(calc(-100% - 2px));
 }
 
 .header[data-menu-open="true"] {

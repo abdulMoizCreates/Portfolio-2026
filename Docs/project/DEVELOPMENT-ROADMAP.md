@@ -52,9 +52,9 @@
 - [x] Metadata and viewport theme colour set.
 - [x] Tokens and base classes in `globals.css` (`container`, `.btn`, `displaySans`, `displaySerif`, grain overlay, skip link, focus rings, split helpers).
 - [x] `lib/gsap.ts` single plugin registration; `SmoothScrollProvider` (one Lenis instance, reduced-motion native fallback, scroll-margin-aware `scrollTo`).
-- [x] `SiteHeader`, `MobileMenu`, `SkipLink`, `GrainOverlay`, `AmMonogram`.
+- [x] `SiteHeader`, `MobileMenu`, `SkipLink`, `GrainOverlay`, `ViewportAtmosphere` (static edge blur + vignette), `AmMonogram`.
 - [x] Shared primitives: `Marquee`, `RotatingBadge`, `ScrollProgress`; `useMagnetic`; `blurRevealHeading`.
-- [x] Page shell: cream canvas, grain, header offset, scroll progress bar.
+- [x] Page shell: cream canvas, grain, static viewport atmosphere (edge blur + vignette), header offset, scroll progress bar.
 
 ---
 
@@ -63,7 +63,7 @@
 **Status: Complete**
 
 - [x] Two-column editorial split: serif “I am” + oversized two-line name + intro + CTA/text link left; enlarged full-colour cutout portrait directly on cream at right, with a single `ink-950` curved horizon path (quadratic sweep entering from the lower-left and rising to the right) behind its lower-right whose ink covers the portrait's entire bottom fade and joins the marquee (no card container, no parallax, no orb/keyline/arch).
-- [x] Rotating circular badge kept at portrait top-left; portrait bottom fades into the ink horizon, while the ink field stays full ink, covers the portrait's entire bottom fade and flows into the marquee.
+- [x] Rotating circular badge anchored to portrait bottom-left, overlapping the shoulder/ink sweep; portrait bottom fades into the ink horizon, while the ink field stays full ink, covers the portrait's entire bottom fade and flows into the marquee.
 - [x] Typography scale: Instrument Serif italic support; bold Inter sans emphasis enlarged and distinct per section (Hero fixed, About → Skills → Projects → Contact increasing).
 - [x] Magnetic “View my work” pill; text link to Contact.
 - [x] Heading-only blur-focus reveal on load; no fade/clip entrances on copy, buttons or portrait.
@@ -214,6 +214,7 @@ Verified 18 December 2026:
 - [x] Skip link is first in tab order, visible on focus, navigates to `#main-content`.
 - [x] Keyboard focus ring visible (2px oxblood/cream, 3px offset).
 - [x] Mobile menu: opens focusing first link, locks body scroll, traps Tab/Shift+Tab, closes on Escape and restores focus to trigger, link click closes menu and scrolls to section below header.
+- [x] Header auto-hide (21 Dec 2026): tucks above the viewport after Hero on downward scroll; reveals on upward scroll or pointer within top 32px; stays visible while focus is inside or menu is open; hidden state is `inert`/click-through; snaps under reduced motion — header QA 228 passed, 0 failed.
 - [x] Split headings: `aria-label` matches rendered text; zero split chars under reduced motion.
 - [x] Stat counters: final value in `aria-label`; final values immediate under reduced motion.
 - [x] Marquees: toggle `aria-pressed`/label update and pause animation; offscreen pause works; reduced motion static with toggle hidden.

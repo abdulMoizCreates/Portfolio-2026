@@ -121,7 +121,7 @@ export function Hero() {
             >
               <path
                 className={styles.graphicField}
-                d="M-1200 1342.4 Q300 8.8 1800 265.2 L1800 2800 L-1200 2800 Z"
+                d="M-1200 1342.4 Q300 -86.1 1800 550 L1800 2800 L-1200 2800 Z"
               />
             </svg>
 

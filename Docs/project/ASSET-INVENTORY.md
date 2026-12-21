@@ -73,6 +73,7 @@ The scene and project covers were supplied/committed earlier in the project. The
 | AM monogram | `components/primitives/AmMonogram.tsx` (serif type) |
 | Social glyphs (GitHub, YouTube, LinkedIn, X) | `components/artifacts/SocialGlyphs.tsx` (inline SVG) |
 | Grain overlay | `components/artifacts/GrainOverlay.tsx` + `.grain-overlay` in `globals.css` |
+| Viewport atmosphere | `components/artifacts/ViewportAtmosphere.tsx` + `.module.css` (static masked backdrop-filter edge spans + radial ink vignette; no assets, no animation) |
 | Icon set | `lucide-react` (`ArrowRight`, `ArrowUpRight`, `ArrowUp`, `Menu`, `X`, `Play`, `Pause`) |
 | Marquee band / film strip | `components/primitives/Marquee.tsx` + `.module.css` (CSS keyframe track, pause toggle, offscreen pause, reduced-motion static row) |
 | Rotating badge | `components/primitives/RotatingBadge.tsx` + `.module.css` (SVG `<textPath>` + four-point star; CSS 26s spin) |

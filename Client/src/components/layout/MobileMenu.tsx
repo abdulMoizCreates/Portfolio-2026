@@ -9,7 +9,7 @@ import styles from "./MobileMenu.module.css";
 
 type MobileMenuProps = {
   open: boolean;
-  onClose: () => void;
+  onClose: (options?: { restoreFocus?: boolean }) => void;
 };
 
 export function MobileMenu({ open, onClose }: MobileMenuProps) {
@@ -61,8 +61,8 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
 
   if (!open) return null;
 
-  const navigate = (href: string) => {
-    onClose();
+  const navigate = (href: string, restoreFocus: boolean) => {
+    onClose({ restoreFocus });
     window.setTimeout(() => scrollTo(href), 60);
   };
 
@@ -83,7 +83,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             className={styles.link}
             onClick={(event) => {
               event.preventDefault();
-              navigate(item.href);
+              navigate(item.href, event.detail === 0);
             }}
           >
             {item.id === "contact" ? (
@@ -104,7 +104,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           href="#contact"
           onClick={(event) => {
             event.preventDefault();
-            navigate("#contact");
+            navigate("#contact", event.detail === 0);
           }}
         >
           Start a conversation

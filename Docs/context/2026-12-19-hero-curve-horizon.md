@@ -1,5 +1,7 @@
 # Conversation Context — Hero Curved Ink Horizon Reset (19 Dec 2026)
 
+> **Superseded for Hero curve geometry (21 Dec 2026):** the owner found the single curve below too dominant and asked to trim its upper part while keeping full bottom-fade coverage. The current path is `M-1200 1342.4 Q300 -86.1 1800 550 L1800 2800 L-1200 2800 Z`, documented in [`2026-12-21-hero-curve-trim.md`](./2026-12-21-hero-curve-trim.md). The single-path reset, removed shapes and all other decisions below still apply.
+
 > Handoff record for this session. Read this first when resuming. Supersedes the Hero graphic in [`2026-12-19-hero-ink-horizon.md`](./2026-12-19-hero-ink-horizon.md) (ink horizon disc + oxblood sun + contour hairline, rejected), [`2026-12-19-hero-plinth-monogram.md`](./2026-12-19-hero-plinth-monogram.md) (ink plinth + `AM` monogram, rejected), [`2026-12-19-hero-lens-aperture.md`](./2026-12-19-hero-lens-aperture.md) (camera-lens disc, rejected), and [`2026-12-18-typography-hero-ribbon.md`](./2026-12-18-typography-hero-ribbon.md) (ink ribbon/strip, rejected). Motion, typography, context rules, blockers and launch-hardening notes in those files still apply.
 
 ## 1. Session objective
