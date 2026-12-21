@@ -1,6 +1,8 @@
 # Conversation Context — Animation Phase Audit (21 Dec 2026)
 
 > Handoff record for this investigation. Follows [`2026-12-21-atmosphere-expand-badge.md`](./2026-12-21-atmosphere-expand-badge.md) (current design/header/atmosphere state). Owner says the design phase is complete and the animation phase now starts, with major About/Skills/Projects changes: real Projects content and relevant Skills graphics replacing placeholder scene images, with those graphics driving scroll-driven animation. This session only audited the docs and reported; no production code changed.
+>
+> **Update later same day:** owner supplied a concrete first redesign idea for About — replace placeholder architecture plates with a textured monochrome brain orbited by a revolving ring of tool tokens (Development / Editing / Designing / Others) — and asked for it to be saved for future sessions. See [`2026-12-21-about-brain-orbit-idea.md`](./2026-12-21-about-brain-orbit-idea.md). The animation-phase audit findings still stand for Skills/Projects and the forward plan.
 
 ## 1. Objective
 

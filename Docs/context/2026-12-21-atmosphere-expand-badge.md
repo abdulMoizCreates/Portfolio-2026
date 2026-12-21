@@ -1,6 +1,8 @@
 # Conversation Context — Expanded Atmosphere + Badge Placement (21 Dec 2026)
 
 > Handoff record for this session. Read this first when resuming. Follows [`2026-12-21-header-autohide.md`](./2026-12-21-header-autohide.md) and [`2026-12-21-viewport-atmosphere.md`](./2026-12-21-viewport-atmosphere.md); both remain current except for the tuned atmosphere values and badge placement below.
+>
+> **Later same day:** atmosphere values were tuned further in [`2026-12-21-atmosphere-second-pass.md`](./2026-12-21-atmosphere-second-pass.md) (deeper vignette, stronger/wider edge blur and masks). Badge placement and all other decisions in this file remain current.
 
 ## 1. Session objective
 

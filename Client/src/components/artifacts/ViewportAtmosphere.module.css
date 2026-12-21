@@ -12,8 +12,8 @@
   position: absolute;
   display: block;
   pointer-events: none;
-  -webkit-backdrop-filter: blur(var(--edge-blur, 6.5px));
-  backdrop-filter: blur(var(--edge-blur, 6.5px));
+  -webkit-backdrop-filter: blur(var(--edge-blur, 7.5px));
+  backdrop-filter: blur(var(--edge-blur, 7.5px));
 }
 
 .edgeBlur [data-edge="top"],
@@ -31,31 +31,31 @@
 }
 
 .edgeBlur [data-edge="top"][data-layer="wide"] {
-  height: clamp(2.25rem, 6vh, 4.5rem);
-  --edge-blur: 2.5px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+  height: clamp(2.5rem, 6.5vh, 5rem);
+  --edge-blur: 3px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.76) 34%, rgb(0 0 0 / 0.28) 70%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.76) 34%, rgb(0 0 0 / 0.28) 70%, transparent 100%);
 }
 
 .edgeBlur [data-edge="top"][data-layer="core"] {
-  height: clamp(0.875rem, 2vh, 1.5rem);
-  --edge-blur: 6.5px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.78) 40%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.78) 40%, transparent 100%);
+  height: clamp(1rem, 2.25vh, 1.7rem);
+  --edge-blur: 7.5px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.84) 42%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, rgb(0 0 0 / 0.84) 42%, transparent 100%);
 }
 
 .edgeBlur [data-edge="bottom"][data-layer="wide"] {
-  height: clamp(1.75rem, 5vh, 3.75rem);
-  --edge-blur: 2.5px;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+  height: clamp(1.9rem, 5.25vh, 4rem);
+  --edge-blur: 3px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.76) 34%, rgb(0 0 0 / 0.28) 70%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.76) 34%, rgb(0 0 0 / 0.28) 70%, transparent 100%);
 }
 
 .edgeBlur [data-edge="bottom"][data-layer="core"] {
-  height: clamp(0.65rem, 1.5vh, 1.15rem);
-  --edge-blur: 5.5px;
-  -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.78) 40%, transparent 100%);
-  mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.78) 40%, transparent 100%);
+  height: clamp(0.75rem, 1.65vh, 1.3rem);
+  --edge-blur: 6.25px;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.84) 42%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, rgb(0 0 0 / 0.84) 42%, transparent 100%);
 }
 
 .edgeBlur [data-edge="left"],
@@ -73,31 +73,31 @@
 }
 
 .edgeBlur [data-edge="left"][data-layer="wide"] {
-  width: clamp(1.5rem, 3.8vw, 4.5rem);
-  --edge-blur: 2.5px;
-  -webkit-mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+  width: clamp(1.65rem, 4vw, 5rem);
+  --edge-blur: 3px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.76) 34%, rgb(0 0 0 / 0.28) 70%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.76) 34%, rgb(0 0 0 / 0.28) 70%, transparent 100%);
 }
 
 .edgeBlur [data-edge="left"][data-layer="core"] {
-  width: clamp(0.5rem, 1.2vw, 1.25rem);
-  --edge-blur: 6px;
-  -webkit-mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.76) 42%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.76) 42%, transparent 100%);
+  width: clamp(0.6rem, 1.4vw, 1.45rem);
+  --edge-blur: 7px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.82) 44%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 0%, rgb(0 0 0 / 0.82) 44%, transparent 100%);
 }
 
 .edgeBlur [data-edge="right"][data-layer="wide"] {
-  width: clamp(1.5rem, 3.8vw, 4.5rem);
-  --edge-blur: 2.5px;
-  -webkit-mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.7) 32%, rgb(0 0 0 / 0.22) 68%, transparent 100%);
+  width: clamp(1.65rem, 4vw, 5rem);
+  --edge-blur: 3px;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.76) 34%, rgb(0 0 0 / 0.28) 70%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.76) 34%, rgb(0 0 0 / 0.28) 70%, transparent 100%);
 }
 
 .edgeBlur [data-edge="right"][data-layer="core"] {
-  width: clamp(0.5rem, 1.2vw, 1.25rem);
-  --edge-blur: 6px;
-  -webkit-mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.76) 42%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.76) 42%, transparent 100%);
+  width: clamp(0.6rem, 1.4vw, 1.45rem);
+  --edge-blur: 7px;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.82) 44%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 0%, rgb(0 0 0 / 0.82) 44%, transparent 100%);
 }
 
 .vignette {
@@ -107,10 +107,10 @@
   pointer-events: none;
   background: radial-gradient(
     ellipse farthest-corner at 50% 46%,
-    transparent 36%,
-    rgb(23 20 18 / 0.045) 58%,
-    rgb(23 20 18 / 0.105) 79%,
-    rgb(18 16 16 / 0.2) 100%
+    transparent 33%,
+    rgb(23 20 18 / 0.05) 56%,
+    rgb(23 20 18 / 0.12) 78%,
+    rgb(18 16 16 / 0.235) 100%
   );
 }
 

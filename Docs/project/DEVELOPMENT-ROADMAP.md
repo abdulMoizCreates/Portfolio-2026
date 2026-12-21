@@ -99,6 +99,12 @@
 
 - Owner confirmation of About story, stat accuracy (`01+ Years Experience`, `100% Passion`, `∞ Ideas`) and timeline entries.
 
+**Pending redesign (owner direction, 21 Dec 2026 — planned, not yet implemented)**
+
+- [ ] Remove both placeholder architecture plates (`about-monolith-02.webp` main, `about-monolith-01.webp` detail) from About; keep copy, headline and stats row unchanged.
+- [ ] Replace with a textured monochrome brain (warm ink, paper/retro-dot halftone texture) orbited by a revolving ring of tool tokens grouped as Development (JS, React, Node, Next, Docker, MongoDB), Editing (Premiere Pro, After Effects, Blender), Designing (Lightroom, Photoshop, Illustrator) and Others (Claude, GPT + TBD productivity tools). Typographic tokens recommended over brand logos; slow continuous orbit with pause vs scroll-scrub TBD.
+- [ ] Awaiting owner-supplied brain image (or CC0/public-domain source approval — no AI-generated imagery per project rules), exact tool names/spellings, text-vs-logo decision and orbit motion choice. Full brief, proposed execution and current implementation details: `Docs/context/2026-12-21-about-brain-orbit-idea.md`.
+
 ---
 
 ## Phase 6 — Skills (four chapters)
