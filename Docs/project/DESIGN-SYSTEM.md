@@ -11,7 +11,7 @@
 - **Muted modernist editorial** — generous whitespace, oversized mixed typography, straight landscape media, no decorative clutter.
 - **Editorial is not monochrome** — warm cream paper and ink typography carry the frame, but colour photography, the full-colour portrait and the oxblood accent supply the life. Never make the whole page black and white.
 - **Restraint** — one accent, two typefaces, one grain overlay, very few labels. Remove anything that does not help the visitor read or navigate.
-- **Soft geometry** — no square-shaped containers with sharp borders. Buttons are pills, media plates and project covers have rounded corners, icon controls are circular; avoid bordered rectangular boxes entirely.
+- **Soft geometry** — no square-shaped containers with sharp borders. Buttons are softly rounded outlined controls (10px radius), media plates and project covers have rounded corners, icon controls are circular; avoid square or sharp-cornered boxes.
 
 ---
 
@@ -59,7 +59,8 @@
 | `--display-contact` | `clamp(2.35rem, 11.5vw, 9.5rem)` | Inter emphasis scale — Contact (largest) |
 | `--section-clearance` | `clamp(1.25rem, 2.4vw, 2.5rem)` | Space below fixed header at section top |
 | `--radius-media` | `12px` | Media plates and covers |
-| `--radius-pill` | `999px` | Buttons, skip link |
+| `--radius-button` | `10px` | Buttons (`.btn`) |
+| `--radius-pill` | `999px` | Skip link |
 
 ### Usage rules
 
@@ -84,7 +85,7 @@
   - Masks are linear gradients from `#000` at the edge to transparent, mirrored per edge: wide skirt `0.76 @ 34% → 0.28 @ 70%`; core `0.84 @ 42%` (top/bottom) and `0.82 @ 44%` (sides). The wide skirt's outer tail fades quickly so body copy in the gutter stays crisp, while full-bleed art, the hero marquee edge and content crossing the viewport edge pick up a soft cinematic falloff; the wide skirt + core stack creates a progressive depth-of-field gradient.
 - **Vignette (`.vignette`, fixed, `z-index: 82`):** warm ink radial falloff above sections, header and menu, below `ScrollProgress` (`86`), grain (`90`) and skip link (`200`): `radial-gradient(ellipse farthest-corner at 50% 46%, transparent 33%, rgb(23 20 18 / 0.05) 56%, rgb(23 20 18 / 0.12) 78%, rgb(18 16 16 / 0.235) 100%)`. Deepened again toward the centre and corners; photographic ink-only falloff — no extra hues.
 - **Preferences:** static (no animation or transitions). Under `prefers-reduced-transparency: reduce`, `.edgeBlur` is `display: none` and the vignette softens to `opacity: 0.6`; under `prefers-reduced-motion: reduce`, both remain visible and static.
-- **Glass rule:** This is the only `backdrop-filter` use, and it has no surface fill, border or card. Do not reuse backdrop blur to build glass panels or tiles.
+- **Glass rule:** `backdrop-filter` is used by the transparent viewport edge blur and the owner-approved scrolled header bar (`rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`, hairline border). Do not reuse backdrop blur to build any other glass panels or tiles. Under `prefers-reduced-transparency: reduce`, the edge blur hides, the vignette softens, and the scrolled header falls back to opaque `cream-200` with no blur.
 
 ---
 
@@ -130,7 +131,7 @@ Examples in the live page:
 | Capability title | Inter | `1rem` | 600 | 1.4 | -0.01em |
 | Capability detail / meta | Inter | `0.875–0.9375rem` | 400 | 1.4–1.5 | 0 |
 | Navigation | Inter | `0.875–0.99rem` | 400 | 1 | 0 |
-| Button | Inter | `1rem` | 500 | 1.2 | 0, sentence case, pill |
+| Button | Inter | `1rem` | 500 | 1.2 | 0, sentence case, outlined, 10px radius |
 
 ### Type rules
 
@@ -153,8 +154,8 @@ Examples in the live page:
 
 | Section | Composition |
 | --- | --- |
-| **Hero** | Full-height two-column split: serif “I am” + oversized two-line name + intro + pill CTA/text link on the left; enlarged full-colour cutout portrait on the right standing directly on the cream canvas, backed by a single `ink-950` curved horizon sweep (one quadratic path entering from the lower-left and rising to the right) behind its lower-right; the ink covers the portrait's entire bottom fade and flows into the ink disciplines marquee at the bottom edge (rotating badge anchored at its bottom-left). No container card and no pointer parallax. A full-bleed ink disciplines marquee (Web Development · Visual Design · Video Editing · AI Filmmaking · Creative Technologist) closes the viewport. Stacks on mobile as name → copy → portrait, with the marquee below. |
-| **About** | Split spread: serif lead, two-line mixed headline, body and 3-stat row on the left; right holds the Tool Orbit — an owner-supplied warm-ink monochrome halftone brain with a tone-aware halftone print screen baked into the image inside a single hairline circle (`38%` radius), orbited by 14 upright monochrome logo medallions (single-colour ink marks in circular cream halos) that counter-rotate against an 88s clockwise track. Circular pause control bottom-right; no glass, cards or gradients. On phones ≤ 639px the orbit stage runs full-bleed between padded copy and stats. |
+| **Hero** | Full-height two-column split: serif “I am” + oversized two-line name + intro + outlined CTA/text link on the left; enlarged full-colour cutout portrait on the right standing directly on the cream canvas, backed by a single `ink-950` curved horizon sweep (one quadratic path entering from the lower-left and rising to the right) behind its lower-right; the ink covers the portrait's entire bottom fade and flows into the ink disciplines marquee at the bottom edge (rotating badge anchored at its bottom-left). No container card and no pointer parallax. A full-bleed ink disciplines marquee (Web Development · Visual Design · Video Editing · AI Filmmaking · Creative Technologist) closes the viewport. Stacks on mobile as name → copy → portrait, with the marquee below. |
+| **About** | Split spread: serif lead, two-line mixed headline, body and 3-stat row on the left; right holds the Tool Orbit — an owner-supplied warm-ink monochrome halftone brain with a tone-aware halftone print screen baked into the image inside a single hairline circle (`38%` radius), orbited by 14 upright monochrome logo medallions (single-colour ink marks in circular cream halos) that counter-rotate against an 88s clockwise track. No manual pause control; no glass, cards or gradients. On phones ≤ 639px the orbit stage runs full-bleed between padded copy and stats. |
 | **Skills** | A four-column chapter index (01–04; sticky below the header on desktop, static on mobile) heads four alternating chapters (copy left / plate right, then reversed). Each has serif lead + bold focus word, body, and a three-row capability list (bold Inter title + muted detail). One straight landscape plate per chapter with pointer spotlight and hover colour warmth. |
 | **Projects** | Intro stack: serif “My” + bold “Projects”, supporting sentence below, then three straight 16:10 landscape cards in a flat grid with index numeral, title, subtitle, summary and one meta line. A single “Project links are coming soon.” note closes the section while destinations are pending. |
 | **Contact** | Full-bleed dark ink closing panel: rotating dark badge at top-right, two-line display headline (serif “Let's Create Something” + bold sans “Extraordinary.”), supporting sentence, Explore and Connect columns, a full-width slow film-still marquee (three graded city stills) and a hairline bottom bar with circular back-to-top control. On very narrow phones the serif line may wrap naturally. |
@@ -172,10 +173,10 @@ Examples in the live page:
 
 ### Buttons (`.btn`)
 
-- Pill shape (`border-radius: 999px`; never a sharp-cornered rectangle), ink fill, cream Inter 500 `1rem`, sentence case, no letter-spacing, min-height `3rem`, padding `0.85rem 1.4rem`.
-- Arrow icon 16px; on hover the background lifts to `ink-700` and the arrow translates 3px up-right.
+- Outlined rounded shape (`border-radius: var(--radius-button)` = `10px`; never a sharp-cornered rectangle), transparent fill, `1px solid color-mix(in srgb, var(--ink-900) 36%, transparent)` border, ink Inter 500 `1rem`, sentence case, no letter-spacing, min-height `3rem`, padding `0.85rem 1.4rem`.
+- Arrow icon 16px; on hover the border and text shift to `oxblood-800` with a 7% oxblood background tint, and the arrow translates 3px up-right.
 - Active scales to 0.985. Focus uses the global 2px oxblood ring with 3px offset.
-- Header Contact button uses the same pill style at compact height (`2.75rem`).
+- Header Contact button uses the same outlined style at compact height (`2.75rem`).
 
 ### About tool orbit medallions
 
@@ -189,14 +190,15 @@ Examples in the live page:
 - **No square-shaped containers with sharp borders.**
 - Media plates and project covers: `border-radius: var(--radius-media)` (12px) with `overflow: hidden`.
 - Icon controls (social buttons, menu trigger): circular (`border-radius: 50%`).
-- Skip link and interactive pills: `border-radius: 999px`.
+- Buttons (`.btn`): `border-radius: var(--radius-button)` (10px), transparent fill, 1px ink-mix border; hover shifts border/text to oxblood with a 7% oxblood tint.
+- Skip link: `border-radius: 999px`.
 - Any container that does not need a border should not have one.
 
 ### Navigation
 
-- Fixed header; transparent over the hero, cream with a bottom hairline once scrolled. After leaving the Hero on downward scroll it tucks above the viewport (`translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`) and returns on upward scroll or when a pointer enters the top `32px` zone; it also stays visible while the pointer is over the visible header, keyboard focus is inside it, or the mobile menu is open. Hidden state is `inert` + `pointer-events: none`; deep links/reloads mid-page start visible until the next downward scroll.
-- Left: Instrument Serif “AM” monogram. Centre: Work / About / Skills / Contact with an animated underline on hover/active. No nav link is active on the hero; the underline follows the section in view. Right: ink pill **Contact** button (same `.btn` style at compact height) linking to `#contact`.
-- ≤ 900px: monogram + circular outlined menu button on the right (Menu icon → X when open); the desktop nav and Contact pill hide.
+- Fixed header; transparent over the hero. Once scrolled past `24px`, it becomes a translucent-white frosted bar (`background: rgb(255 255 255 / 0.78)`, `-webkit-backdrop-filter` / `backdrop-filter: blur(22px) saturate(1.25)`, bottom hairline) so scrolling content is blurred beneath the nav and cannot visually collide with its links. While the mobile menu is open (`data-menu-open="true"`), the header returns to transparent with no blur; under `prefers-reduced-transparency: reduce`, the scrolled header falls back to opaque `cream-200` with no blur. After leaving the Hero on downward scroll it tucks above the viewport (`translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`) and returns on upward scroll or when a pointer enters the top `32px` zone; it also stays visible while the pointer is over the visible header, keyboard focus is inside it, or the mobile menu is open. Hidden state is `inert` + `pointer-events: none`; deep links/reloads mid-page start visible until the next downward scroll.
+- Left: Instrument Serif “AM” monogram. Centre: Work / About / Skills / Contact with an animated underline on hover/active. No nav link is active on the hero; the underline follows the section in view. Right: outlined **Contact** button (same `.btn` style at compact height) linking to `#contact`.
+- ≤ 900px: monogram + circular outlined menu button on the right (Menu icon → X when open; hover shifts border/text to oxblood with a 7% oxblood tint); the desktop nav and Contact button hide.
 - Mobile menu: full-screen cream overlay, oversized bold sans links (Contact in Instrument Serif italic), closing line and primary button. Traps focus, closes on Escape, returns focus to the trigger.
 
 ### Media plates
@@ -208,7 +210,7 @@ Examples in the live page:
 ### Shared primitives
 
 - **Scroll progress bar (`ScrollProgress`)** — fixed 3px oxblood hairline along the top edge (`z-index: 86`, `pointer-events: none`, `aria-hidden`), tracking document scroll via `transform: scaleX`.
-- **Marquee (`Marquee`)** — pausable horizontal band in two variants: `band` (ink surface, cream text, border hairlines — used for Hero disciplines) and `film` (transparent on the dark Contact panel — used for city stills). Circular 44px pause/play control (`aria-label`, `aria-pressed`), automatic offscreen pause, sr-only description, reduced-motion static wrapped row.
+- **Marquee (`Marquee`)** — horizontal band in two variants: `band` (ink surface, cream text, border hairlines — used for Hero disciplines) and `film` (transparent on the dark Contact panel — used for city stills). No manual controls; automatic offscreen pause, sr-only description, reduced-motion static wrapped row.
 - **Rotating badge (`RotatingBadge`)** — circular typographic seal (`textPath` + four-point star center, `aria-hidden`), light on cream / dark on ink, 26s rotation, static under reduced motion. Max two per viewport (Hero portrait bottom-left, Contact panel).
 - **Hero portrait composition** — enlarged full-colour, unfiltered cutout portrait standing directly on the cream canvas, backed by a single static inline SVG (`viewBox="0 0 600 600"`, absolute `inset: 0`, `z-index: 0`, `overflow: visible`, `pointer-events: none`) inside the square portrait figure. One child only: `.graphicField` — a solid `ink-950` closed path `M-1200 1342.4 Q300 -86.1 1800 550 L1800 2800 L-1200 2800 Z`, a single smooth quadratic horizon with no straight walls, corners or secondary shapes. It enters from the lower-left and rises to a low, trimmed crest on the right (rim `y=529.94` at `x=0`, `y=377.91` at `x=553`, `y=371.46` at `x=600`; crest `y≈354.02` at `x≈875.70`; end `y=550` at `x=1800`), spans `x=-1200..1800` (past the right viewport edge on desktop and 4K) and extends down to `y=2800` into the ink marquee. It covers the entire portrait bottom fade (fade spans 90%–100% / `y=540–600`). The graphic is anchored to the portrait figure so it scales at every breakpoint. Portrait (`z-index: 1`) sits above the graphic; copy gets `position: relative; z-index: 2` as an overlap safeguard; the rotating badge sits anchored to the portrait's bottom-left (`z-index: 2`, over the shoulder/ink sweep); the marquee is a later z-index-1 sibling that paints over the bottom. The portrait alone fades into the ink across its bottom 10%; the single-path graphic is static with no animation. No container, background card, shadow or pointer parallax.
 
@@ -230,13 +232,13 @@ Examples in the live page:
 
 - GSAP + ScrollTrigger + SplitText + `@gsap/react`; one Lenis instance; `useGSAP` per section with `gsap.matchMedia()`; pausable CSS marquees and badges. Full specification in `Docs/project/ANIMATION-GUIDELINES.md`.
 - **Headings only:** Hero, section, card-title and Contact-subheading headings split to words/chars and focus in from blurred, slightly low, transparent (`filter: blur()`, `y`, `opacity`) to sharp in place. No entrance animation on copy, buttons, stats, cards, notes or image plates.
-- **Hero:** blur-in name on load; magnetic CTA pill; 36s disciplines marquee. Portrait is static (no parallax).
-- **About:** heading blur reveal; 88s clockwise tool orbit (upright counter-rotated monochrome logo medallions, pausable, offscreen-paused, static upright under reduced motion); stat counters. No plate parallax.
+- **Hero:** blur-in name on load; magnetic CTA button; 36s disciplines marquee. Portrait is static (no parallax).
+- **About:** heading blur reveal; 88s clockwise tool orbit (upright counter-rotated monochrome logo medallions, offscreen-paused, static upright under reduced motion); stat counters. No plate parallax.
 - **Skills / Projects:** plate image scrub parallax; Skills sticky chapter index with scroll-spy; pointer spotlight hovers on Skills plates and Project covers.
 - **Contact:** 46s film-still marquee; rotating dark badge.
-- **Global:** 3px oxblood scroll progress bar; header scroll state, auto-hide/near-top reveal and active-link underline follow scroll/pointer listeners (`380ms` slide, instant snap under reduced motion).
+- **Global:** 3px oxblood scroll progress bar; header scroll state (transparent → frosted translucent-white glass bar with hairline; opaque cream fallback under reduced transparency), auto-hide/near-top reveal and active-link underline follow scroll/pointer listeners (`380ms` slide, instant snap under reduced motion).
 - **Tokens:** micro 180–260ms; heading reveals 0.5–0.9s with `power3.out`; counters 1.25s; ambient 26s; marquees 36–46s linear; tool orbit 88s linear. No bounce, elastic or overshoot.
-- **Reduced motion:** all content renders in final state — no Lenis (native anchors), no split chars, no parallax/counters/marquee animation/badge spin/tool-orbit rotation, toggles hidden; static marquee row remains complete and the tool orbit stays upright. No WebGL scene is mounted.
+- **Reduced motion:** all content renders in final state — no Lenis (native anchors), no split chars, no parallax/counters/marquee animation/badge spin/tool-orbit rotation; static marquee row remains complete and the tool orbit stays upright. No WebGL scene is mounted.
 
 ---
 
@@ -246,13 +248,14 @@ Examples in the live page:
 - Skip link first in DOM; focus-visible ring 2px `--focus` (cream) / `--focus-inverse` (dark), 3px offset.
 - Contrast: ink on cream ≈ 13:1; cream on ink ≈ 13:1; muted copy kept ≥ 4.5:1.
 - All images have descriptive alt text; decorative film stills use `alt=""`; grain, viewport edge blur/vignette and iconography/badges are `aria-hidden` and `pointer-events: none`.
-- Viewport atmosphere never takes focus or pointer events; copy and controls stay sharp in the reading area, and `prefers-reduced-transparency: reduce` removes the backdrop blur and softens the vignette.
+- Viewport atmosphere never takes focus or pointer events; copy and controls stay sharp in the reading area, and `prefers-reduced-transparency: reduce` removes the edge and header backdrop blur (the scrolled header falls back to opaque `cream-200`) and softens the vignette.
+- The scrolled header's translucent backdrop keeps nav links ink-dark over a blurred light surface (`rgba(255, 255, 255, 0.78)` over worst-case dark content still exceeds AA for nav text); active focus rings remain visible on the glass surface.
 - Hidden header is `inert` and click-through (removed from tab order and the accessibility tree) and slides fully above the viewport; it returns on scroll up, top-edge pointer reveal, keyboard focus inside, or opening the mobile menu. Pointer-closed menus/nav clicks blur focus so the header can tuck away; reduced motion snaps without sliding.
 - Split headings keep an `aria-label` equal to the readable heading text; split char spans are hidden from assistive tech.
 - Stat counters keep the final value as `aria-label` while digits animate; reduced motion shows final values directly.
-- Marquees expose `role="group"` + label + sr-only description + labelled pause/play toggle (`aria-pressed`).
+- Marquees expose `role="group"` + label + sr-only description; no manual pause controls.
 - Mobile menu focus trap + Escape + focus return; disabled socials are skipped in tab order.
-- Anchor scrolling lands section tops below the fixed header because each non-hero section owns top padding of `calc(var(--header-h) + var(--section-clearance))`; Skills chapters also set `scroll-margin-top: calc(var(--header-h) + 5.65rem)` to clear the sticky chapter index on desktop. Lenis and the reduced-motion fallback both honour CSS `scroll-margin-top`. The header Contact pill hides on mobile so the menu trigger stays in the header row.
+- Anchor scrolling lands section tops below the fixed header because each non-hero section owns top padding of `calc(var(--header-h) + var(--section-clearance))`; Skills chapters also set `scroll-margin-top: calc(var(--header-h) + 5.65rem)` to clear the sticky chapter index on desktop. Lenis and the reduced-motion fallback both honour CSS `scroll-margin-top`. The header Contact button hides on mobile so the menu trigger stays in the header row.
 
 ---
 
@@ -267,7 +270,8 @@ Examples in the live page:
 - [ ] Every section composition is distinct; cards are straight; no square bordered containers.
 - [ ] Photography keeps colour with a light unifying grade.
 - [ ] Only headings use the blur-focus reveal; copy/buttons/cards appear immediately.
-- [ ] Marquees pause on toggle and offscreen; reduced motion is static and complete; no console errors; no horizontal overflow.
+- [ ] Marquees pause offscreen; reduced motion is static and complete; no console errors; no horizontal overflow.
+- [ ] Scrolled header shows the translucent-white backdrop-blur bar with hairline; transparent at top and with the mobile menu open; opaque `cream-200` with no blur under reduced transparency.
 - [ ] Header tucks away above the viewport after Hero on downward scroll; returns on upward scroll or near-top pointer (`32px`), stays while focused or menu open, hidden state is inert/click-through, and reduced motion snaps without sliding.
-- [ ] Viewport atmosphere is present and static: 8 transparent masked blur spans at z 70 (under header/menu) and warm radial vignette at z 82 (under progress/grain), none intercepting pointers; reduced transparency hides the blur and softens the vignette.
+- [ ] Viewport atmosphere is present and static: 8 transparent masked blur spans at z 70 (under header/menu) and warm radial vignette at z 82 (under progress/grain), none intercepting pointers; reduced transparency hides the edge blur and softens the vignette.
 - [ ] Pending content shown honestly (no invented links or details).

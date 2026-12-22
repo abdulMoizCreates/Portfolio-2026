@@ -106,8 +106,8 @@ Client/
 - `MobileMenu` (focus trap, Escape, scroll lock)
 - `SmoothScrollProvider` (Lenis + ScrollTrigger sync + scroll-margin-aware anchor scrolling)
 - `ScrollProgress` (rAF-throttled progress bar)
-- `Marquee` (pause state + offscreen observer)
-- `ToolOrbit` (rendered inside `About`; CSS orbit + pause state + offscreen observer; evenly spaced logo medallions; icons from local `ToolLogos.tsx`)
+- `Marquee` (offscreen observer; no manual control)
+- `ToolOrbit` (rendered inside `About`; CSS orbit + offscreen observer; evenly spaced logo medallions; icons from local `ToolLogos.tsx`)
 - `Hero`, `About`, `Skills`, `Projects`, `Contact` (GSAP heading reveals / parallax / counters / pointer spotlight / scroll-to)
 - `lib/gsap.ts`, `lib/blurReveal.ts`, `hooks/useMagnetic.ts` (client-only helpers)
 
@@ -237,9 +237,9 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 ### About Tool Orbit
 
 - `ToolOrbit` is a client component under `components/artifacts/` consumed by `About`; its layout/motion lives in `ToolOrbit.module.css`. `ToolLogos.tsx` holds the inline monotone Simple Icons paths keyed by tool label (plus a neutral fallback mark) — no icon-library dependency or external requests.
-- Layers are isolated (`isolation: isolate`): brain figure `z-index: 0` (processed WebP with baked tone-aware halftone screen), hairline ring `z-index: 1`, rotating track `z-index: 2`, pause toggle `z-index: 3`.
+- Layers are isolated (`isolation: isolate`): brain figure `z-index: 0` (processed WebP with baked tone-aware halftone screen), hairline ring `z-index: 1`, rotating track `z-index: 2`.
 - Dynamic values (`--angle`, `--counter-start`, `--counter-end`) are inline CSS custom properties; all other styling is in the CSS Module. Angles are evenly spaced deterministically during render (`(index + 0.5) × 360 / count`), so new owner tools slot in without hand-tuned positions; medallion size is CSS `--token-size`, logo scale `58%`.
-- No physics/animation loop; orbit motion and offscreen pause are CSS + `IntersectionObserver` with `data-paused` / `data-offscreen` attributes.
+- No physics/animation loop; orbit motion and offscreen pause are CSS + `IntersectionObserver` with the `data-offscreen` attribute.
 
 ### Class naming
 
@@ -253,7 +253,7 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 
 ### `SiteHeader`
 
-- Fixed header; `data-scrolled` toggles the cream backdrop once `scrollY > 24`.
+- Fixed header; `data-scrolled` toggles the translucent-white frosted backdrop (`background: rgb(255 255 255 / 0.78)`, `backdrop-filter: blur(22px) saturate(1.25)`, hairline border) once `scrollY > 24`; transparent at top and while the mobile menu is open (`data-menu-open="true"` sets background/border transparent and `backdrop-filter: none`). Under `prefers-reduced-transparency: reduce`, the scrolled header falls back to opaque `cream-200` with no blur.
 - Auto-hides above the viewport (`data-hidden="true"` → `translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`, `inert`, `pointer-events: none`) once `#hero` has left the header line and scrolling down (`>= 4px` delta). Reveals on upward scroll (`>= 4px` delta), non-touch pointer within top `32px` (held while over the visible header), keyboard focus inside, or menu open; deep links start visible.
 - Tracks the active section with a rAF-throttled scroll-spy over `[data-section]` (line at 42% viewport; bottom forces last section) and sets `aria-current="location"`.
 - Anchors call `preventDefault()` and use `scrollTo()` from `SmoothScrollProvider` (Lenis when motion is allowed, scroll-margin-aware instant fallback under reduced motion). Pointer activations blur the clicked header control so the header can hide.
@@ -269,7 +269,7 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 ### Section components (`Hero`, `About`, `Skills`, `Projects`, `Contact`)
 
 - Each owns its layout CSS Module and a scoped `useGSAP` block wrapped in `gsap.matchMedia()`.
-- Heading-only blur-focus reveals (`blurRevealHeading`) fire once on load/scroll; image parallax scrubs within Skills; About renders `ToolOrbit` (CSS orbit, pause toggle, offscreen pause, reduced-motion static state) and counters count once; Skills chapter index and header active nav use scroll-spy listeners.
+- Heading-only blur-focus reveals (`blurRevealHeading`) fire once on load/scroll; image parallax scrubs within Skills; About renders `ToolOrbit` (CSS orbit, offscreen pause, reduced-motion static state) and counters count once; Skills chapter index and header active nav use scroll-spy listeners.
 - Under reduced motion, `matchMedia` skips all tweens/listeners so the final layout renders immediately.
 - `Contact` is the closing `<footer id="contact">`; the other four sit inside `<main>`.
 
@@ -304,7 +304,7 @@ Import from this module everywhere. Never register plugins twice.
 - Heading reveals go through `blurRevealHeading` (SplitText `words,chars`, `tag:"span"`, `aria:"auto"`, `autoSplit:false`); cleanup kills tween + reverts split.
 - Responsive/reduced-motion behavior via `gsap.matchMedia()`.
 - Image parallax scrubs with `fromTo` + `scrub: true`; stat counters keep final value in `aria-label`.
-- Marquees and rotating badges use plain CSS keyframes (pausable/offscreen-paused, static under reduced motion), no JS ticker.
+- Marquees and rotating badges use plain CSS keyframes (offscreen-paused, static under reduced motion), no JS ticker.
 - `ScrollTrigger.refresh()` once after `document.fonts.ready`; `SmoothScrollProvider` destroys Lenis and ticker callback on unmount.
 
 ### 3D

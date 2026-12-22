@@ -77,10 +77,10 @@ The scene and project covers were supplied/committed earlier in the project. The
 | Social glyphs (GitHub, YouTube, LinkedIn, X) | `components/artifacts/SocialGlyphs.tsx` (inline SVG) |
 | Grain overlay | `components/artifacts/GrainOverlay.tsx` + `.grain-overlay` in `globals.css` |
 | Viewport atmosphere | `components/artifacts/ViewportAtmosphere.tsx` + `.module.css` (static masked backdrop-filter edge spans + radial ink vignette; no assets, no animation) |
-| Icon set | `lucide-react` (`ArrowRight`, `ArrowUpRight`, `ArrowUp`, `Menu`, `X`, `Play`, `Pause`) |
-| About tool orbit | `components/artifacts/ToolOrbit.tsx` + `.module.css` (warm-ink halftone brain with baked tone-aware screen, hairline CSS ring, counter-rotating upright monochrome logo medallions, pause toggle, offscreen pause, reduced-motion static layout) |
+| Icon set | `lucide-react` (`ArrowRight`, `ArrowUpRight`, `ArrowUp`, `Menu`, `X`) |
+| About tool orbit | `components/artifacts/ToolOrbit.tsx` + `.module.css` (warm-ink halftone brain with baked tone-aware screen, hairline CSS ring, counter-rotating upright monochrome logo medallions, offscreen pause, reduced-motion static layout) |
 | Tool logos | `components/artifacts/ToolLogos.tsx` — 14 inline 24×24 single-path SVG marks from Simple Icons (`fill: currentColor` → ink `#171412`) mapped by tool label; neutral four-point fallback for future unmapped tools; GPT uses the OpenAI knot mark |
-| Marquee band / film strip | `components/primitives/Marquee.tsx` + `.module.css` (CSS keyframe track, pause toggle, offscreen pause, reduced-motion static row) |
+| Marquee band / film strip | `components/primitives/Marquee.tsx` + `.module.css` (CSS keyframe track, offscreen pause, reduced-motion static row; no manual controls) |
 | Rotating badge | `components/primitives/RotatingBadge.tsx` + `.module.css` (SVG `<textPath>` + four-point star; CSS 26s spin) |
 | Scroll progress bar | `components/primitives/ScrollProgress.tsx` + `.module.css` (3px oxblood top bar) |
 | Heading reveal helper | `lib/blurReveal.ts` (SplitText words/chars + GSAP blur-focus reveal) |
@@ -102,7 +102,7 @@ The scene and project covers were supplied/committed earlier in the project. The
 | 8 | Higher-resolution portrait | Sharper large screens | Optional owner export |
 | 9 | Contact email/location/timezone/availability | Contact detail | Supply verified values |
 | 10 | Additional “Others” tool names | About orbit “Others” family | Supply confirmed names (currently only Claude + GPT; do not invent) |
-| 11 | Orbit motion (auto-orbit vs scroll) | About orbit confirmation | Current implementation is 88s auto-orbit with pause (owner requested monochrome logos on 22 Dec 2026, now implemented); confirm motion choice |
+| 11 | Orbit motion (auto-orbit vs scroll) | About orbit confirmation | Current implementation is an 88s auto-orbit, offscreen-paused with no manual control (owner requested monochrome logos on 22 Dec 2026, now implemented); confirm motion choice |
 
 ---
 

@@ -72,10 +72,10 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 - Every section must have its own composition. Do not repeat the same card arrangement or floating-object pattern.
 - Project cards are straight landscape cards. No tilt, rotation, or confusing overlap.
-- No decorative glass panels, orbiting lines (outside the single approved About Tool Orbit ring), floating tiles, or chrome artifacts.
+- No decorative glass panels (outside the owner-approved scrolled header glass bar and viewport edge blur), orbiting lines (outside the single approved About Tool Orbit ring), floating tiles, or chrome artifacts.
 - Use generous whitespace; do not fill empty space with decorative cards.
 - Chapter numbers, kickers and decorative rules are not used; only essential content remains (the Skills chapter index numbers are navigation).
-- **No square-shaped containers with sharp borders.** Buttons are pill/rounded; media plates and image frames have rounded corners; icon controls are circular; bordered surfaces never have sharp 90° corners.
+- **No square-shaped containers with sharp borders.** Buttons are softly rounded outlined controls (10px radius, transparent fill, ink hairline border); media plates and image frames have rounded corners; icon controls are circular; bordered surfaces never have sharp 90° corners.
 
 ### Motion
 
@@ -194,7 +194,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 - Register plugins once in `src/lib/gsap.ts`.
 - One Lenis instance in `SmoothScrollProvider`.
 - Reveals animate **headings only** through `blurRevealHeading` (SplitText words/chars, opacity + y + blur → sharp in place, `clearProps`). No entrance tweens on copy, buttons, stats, cards or plates.
-- Marquees are pausable via a labelled `aria-pressed` toggle, pause offscreen (`IntersectionObserver`), and collapse to a static wrapped row under reduced motion; rotating badges stop under reduced motion. Those and the 3px scroll progress bar are the only continuous/idle motion.
+- Marquees pause automatically offscreen (`IntersectionObserver`) and expose no manual controls, collapsing to a static wrapped row under reduced motion; rotating badges stop under reduced motion. Those and the 3px scroll progress bar are the only continuous/idle motion.
 - Animate transform/opacity (plus short-lived heading-char blur); avoid layout properties, large blur filters and animating box-shadow.
 - No bounce/elastic easing.
 - No pinned sections in the current direction; prefer focus reveals + parallax + hover craft over pinning.
@@ -219,9 +219,9 @@ Required breakpoints:
 - Skills chapter index is sticky below the header at ≥ 900px and becomes a static in-flow row on smaller screens; chapter anchors use `scroll-margin-top`.
 - Move side content below copy on tablet/mobile.
 - Simplify plates or spacing when content crowds.
-- Touch targets ≥44×44px (marquee toggles, social buttons, back-to-top and menu trigger are 44px circles).
+- Touch targets ≥44×44px (social buttons, back-to-top and menu trigger are 44px circles).
 - Sticky header must not cover anchors.
-- Auto-hide header after leaving Hero: hides above the viewport on downward scroll, returns on upward scroll or a pointer within 32px of the top edge, stays visible while focus is inside or the mobile menu is open; hidden state is inert and click-through.
+- Auto-hide header after leaving Hero: hides above the viewport on downward scroll, returns on upward scroll or a pointer within 32px of the top edge, stays visible while focus is inside or the mobile menu is open; hidden state is inert and click-through. Once scrolled (>24px) the header uses the owner-approved translucent-white glass bar (`rgb(255 255 255 / 0.78)`, `backdrop-filter: blur(22px) saturate(1.25)`, bottom hairline) so page content blurs cleanly beneath nav text; transparent at top and while the menu is open, opaque `cream-200` with no blur under `prefers-reduced-transparency: reduce`.
 - Test with browser zoom at 200%.
 
 ---
@@ -233,7 +233,7 @@ Required breakpoints:
 - Semantic landmarks: `header`, `nav`, `main`, `section`, `footer`.
 - Split headings keep an `aria-label` equal to readable text; decorative split spans are hidden.
 - Stat counters keep the final value as `aria-label` while counting.
-- Marquees expose `role="group"`, label, sr-only description and a labelled pause/play toggle; duplicated tracks are `aria-hidden`.
+- Marquees expose `role="group"`, label and sr-only description; duplicated tracks are `aria-hidden`; no manual pause controls.
 - Every input has a visible label.
 - Icon-only controls have `aria-label`.
 - Keyboard focus is always visible.
@@ -242,7 +242,7 @@ Required breakpoints:
 - Filters/tabs use correct roles and keyboard behavior.
 - Meaningful images have alt text; decorative art is `alt=""`/`aria-hidden`.
 - Contrast meets WCAG AA.
-- `prefers-reduced-motion` is fully supported; header hide/reveal snaps (no slide) while all triggers still work. `prefers-reduced-transparency: reduce` removes the viewport edge blur and softens the vignette.
+- `prefers-reduced-motion` is fully supported; header hide/reveal snaps (no slide) while all triggers still work. `prefers-reduced-transparency: reduce` removes the viewport edge blur and the scrolled header's backdrop blur (header falls back to opaque `cream-200` with no blur) and softens the vignette.
 - No information is conveyed by colour alone.
 - Test with keyboard only and a screen reader for primary flows.
 
@@ -257,7 +257,7 @@ Required breakpoints:
 - Two font families, latin subset, `display: swap`.
 - No huge PNGs, no unoptimized video, no remote runtime assets.
 - Grain via SVG filter or small tile.
-- `backdrop-filter` is allowed only for the fixed, transparent, mask-faded viewport edge-blur strips (no fill, border, card or glass panel; hidden under `prefers-reduced-transparency: reduce`). The vignette is a plain radial gradient.
+- `backdrop-filter` is allowed only for the fixed scrolled header glass bar (owner-approved: `rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`, hairline border; transparent at top/with menu open) and the fixed, transparent, mask-faded viewport edge-blur strips (no fill, border, card or glass panel). Under `prefers-reduced-transparency: reduce`, the header falls back to opaque `cream-200` with no blur and the edge strips hide. The vignette is a plain radial gradient. No other glass surfaces.
 - Budget: initial JS ≤ ~250KB gzipped, images within inventory ceilings.
 - Targets: Lighthouse mobile ≥90, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms.
 - Test with 4× CPU throttling and Fast 3G.

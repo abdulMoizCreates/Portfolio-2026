@@ -65,9 +65,9 @@
 - [x] Two-column editorial split: serif “I am” + oversized two-line name + intro + CTA/text link left; enlarged full-colour cutout portrait directly on cream at right, with a single `ink-950` curved horizon path (quadratic sweep entering from the lower-left and rising to the right) behind its lower-right whose ink covers the portrait's entire bottom fade and joins the marquee (no card container, no parallax, no orb/keyline/arch).
 - [x] Rotating circular badge anchored to portrait bottom-left, overlapping the shoulder/ink sweep; portrait bottom fades into the ink horizon, while the ink field stays full ink, covers the portrait's entire bottom fade and flows into the marquee.
 - [x] Typography scale: Instrument Serif italic support; bold Inter sans emphasis enlarged and distinct per section (Hero fixed, About → Skills → Projects → Contact increasing).
-- [x] Magnetic “View my work” pill; text link to Contact.
+- [x] Magnetic “View my work” outlined button; text link to Contact.
 - [x] Heading-only blur-focus reveal on load; no fade/clip entrances on copy, buttons or portrait.
-- [x] Full-bleed ink disciplines marquee with pausable/offscreen-paused loop and alternating sans/serif items.
+- [x] Full-bleed ink disciplines marquee with offscreen-paused loop (no manual control) and alternating sans/serif items.
 - [x] Reduced-motion final state: static heading, no magnetic/spotlight, static marquee, badge static.
 - [x] Visual review at 1440, 1672, 390, 768.
 
@@ -93,7 +93,7 @@
 - [x] Both placeholder architecture plates (`about-monolith-01/02.webp`) removed from About and its GSAP parallax removed; old plates kept in `public/assets/scenes/` as unreferenced.
 - [x] Revolving tool orbit: single hairline ring (`38%` radius), 88s clockwise CSS track, upright counter-rotating monochrome logo medallions for the owner-supplied families in `src/data/tools.ts` — Development (JS, React, Node, Next, Docker, MongoDB), Editing (Premiere Pro, After Effects, Blender), Designing (Lightroom, Photoshop, Illustrator), Others (Claude, GPT). Logos are single-colour ink marks from Simple Icons (`ToolLogos.tsx`) in circular cream halos; no visible text labels, no brand colours, no invented names.
 - [x] Tokens evenly spaced around the ring (`360 / count`, half-step offset); full 360° rotation overlap-free at every tested viewport (320–2560) — minimum token gap 9.47px and edge clearance 23.99px at 320px.
-- [x] Circular pause/play control (`aria-label`, `aria-pressed`), offscreen pause via `IntersectionObserver` (160px margin), reduced-motion static upright state with toggle hidden.
+- [x] Offscreen pause via `IntersectionObserver` (160px margin), reduced-motion static upright state; no manual pause control.
 - [x] Heading blur-focus reveal on scroll (headings only).
 - [x] Stat count-up on view (`1.25s`) with final value in `aria-label`; `∞` static; reduced motion shows final values immediately.
 - [x] No portrait repetition; no glass/code-window artifacts; no WebGL.
@@ -104,7 +104,7 @@
 
 - Owner confirmation of About story, stat accuracy (`01+ Years Experience`, `100% Passion`, `∞ Ideas`) and timeline entries.
 - Owner to supply any additional confirmed “Others” productivity tool names (currently only Claude + GPT).
-- Owner to confirm the monochrome brand marks (Simple Icons CC0 paths; marks remain trademarks of their owners) and approve the 88s continuous clockwise auto-orbit with pause (implemented).
+- Owner to confirm the monochrome brand marks (Simple Icons CC0 paths; marks remain trademarks of their owners) and approve the 88s continuous clockwise auto-orbit, offscreen-paused with no manual control (implemented).
 
 ## Phase 6 — Skills (four chapters)
 
@@ -196,7 +196,7 @@
 - [x] Remove copy/button/card/stat/plate entrance tweens and clip-path wipes; keep content readable immediately.
 - [x] Add global scroll progress bar, Hero marquee/magnetic CTA, About parallax/counters, Skills sticky index/spotlight, Projects spotlight, Contact film marquee/badges; remove awkward Hero pointer parallax.
 - [x] Typography refinement: replace Playfair with Instrument Serif italic; enlarge Inter emphasis words per section so sans > serif; larger card titles/stat values.
-- [x] `prefers-reduced-motion` final states everywhere; marquee toggle + offscreen pause; badge static.
+- [x] `prefers-reduced-motion` final states everywhere; marquee offscreen pause; badge static.
 - [x] Cleanup verified: splits reverted, triggers scoped, listeners/observers disposed, no leftover inline filter/transform/opacity on heading chars.
 - [x] No console errors/warnings on load; no horizontal overflow caused by transforms; resize stable (no duplicate splits).
 - [ ] Device performance profiling / 60fps trace on a mid-range phone (pending Phase 12).
@@ -219,12 +219,12 @@ Verified 18 December 2026:
 - [x] Skip link is first in tab order, visible on focus, navigates to `#main-content`.
 - [x] Keyboard focus ring visible (2px oxblood/cream, 3px offset).
 - [x] Mobile menu: opens focusing first link, locks body scroll, traps Tab/Shift+Tab, closes on Escape and restores focus to trigger, link click closes menu and scrolls to section below header.
-- [x] Header auto-hide (21 Dec 2026): tucks above the viewport after Hero on downward scroll; reveals on upward scroll or pointer within top 32px; stays visible while focus is inside or menu is open; hidden state is `inert`/click-through; snaps under reduced motion — header QA 228 passed, 0 failed.
+- [x] Header auto-hide (21 Dec 2026): tucks above the viewport after Hero on downward scroll; reveals on upward scroll or pointer within top 32px; stays visible while focus is inside or menu is open; hidden state is `inert`/click-through; snaps under reduced motion; scrolled state shows the translucent-white backdrop-blur bar with hairline (`rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`), transparent at top/with menu open, opaque `cream-200` fallback under reduced transparency — header QA 256 passed, 0 failed (22 Dec 2026).
 - [x] Split headings: `aria-label` matches rendered text; zero split chars under reduced motion.
 - [x] Stat counters: final value in `aria-label`; final values immediate under reduced motion.
-- [x] Marquees: toggle `aria-pressed`/label update and pause animation; offscreen pause works; reduced motion static with toggle hidden.
+- [x] Marquees: offscreen pause works; reduced motion static with no manual controls.
 - [x] No dead links; disabled controls skipped in tab order; all buttons named; all images have alt attributes.
-- [x] Interactive circular controls are 44×44px (menu trigger, marquee toggles, socials, back-to-top).
+- [x] Interactive circular controls are 44×44px (menu trigger, socials, back-to-top).
 - [x] Tested at 390, 768, 1440, 1672 with visual review of screenshots.
 
 Remaining launch-hardening checks:

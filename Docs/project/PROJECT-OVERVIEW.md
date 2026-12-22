@@ -99,7 +99,7 @@ Most developer portfolios use the same recipe: dark hero, gradient blob, project
 
 - **Printed-matter palette** — cream, ink, oxblood, sand, no digital gradients.
 - **Typographic scale contrast** — massive grotesque words against intimate italic serif phrases.
-- **Colour photography and restrained ornament** — full-colour portrait on oxblood, warm-ink halftone About brain, graded scene plates, a single hairline tool orbit ring, rotating typographic badges, disciplined marquees. No glass panels, extra orbiting lines or chrome artifacts.
+- **Colour photography and restrained ornament** — full-colour portrait on oxblood, warm-ink halftone About brain, graded scene plates, a single hairline tool orbit ring, rotating typographic badges, disciplined marquees. No decorative glass panels (the scrolled header's frosted-white bar is the sole owner-approved glass surface), extra orbiting lines or chrome artifacts.
 - **Section-specific staging** — each scene has a different spatial logic, while type, colour and motion language stay coherent.
 - **Motion as editing** — heading-only blur-focus reveals, a slow pausable tool orbit, parallax plates, a sticky chapter index, pausable marquees and pointer spotlight craft; no generic fade-up soup.
 - **No WebGL in the current direction** — everything is built with DOM/CSS/SVG through one GSAP + Lenis stack for performance and accessibility.
