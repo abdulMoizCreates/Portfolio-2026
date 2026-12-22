@@ -1,9 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useRef } from "react";
 
+import { ToolOrbit } from "@/components/artifacts/ToolOrbit";
 import { profile, stats } from "@/data/profile";
+import { toolFamilies } from "@/data/tools";
 import { blurRevealHeading } from "@/lib/blurReveal";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
@@ -29,46 +30,6 @@ export function About() {
               y: 22,
               blur: 10,
             }),
-          );
-        }
-
-        const image = scope.current?.querySelector<HTMLElement>("[data-about-image]");
-        if (image) {
-          gsap.fromTo(
-            image,
-            { yPercent: -4, scale: 1.1 },
-            {
-              yPercent: 4,
-              scale: 1.1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: scope.current,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            },
-          );
-        }
-
-        const detailImage = scope.current?.querySelector<HTMLElement>(
-          "[data-about-detail-image]",
-        );
-        if (detailImage) {
-          gsap.fromTo(
-            detailImage,
-            { yPercent: 4, scale: 1.14 },
-            {
-              yPercent: -4,
-              scale: 1.14,
-              ease: "none",
-              scrollTrigger: {
-                trigger: scope.current,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            },
           );
         }
 
@@ -138,27 +99,7 @@ export function About() {
         </div>
 
         <div className={styles.visual}>
-          <figure className={styles.plate}>
-            <Image
-              src="/assets/scenes/about-monolith-02.webp"
-              alt="Glass office towers reflected in one another under a heavy sky"
-              fill
-              sizes="(max-width: 899px) 92vw, 40vw"
-              className={styles.plateImg}
-              data-about-image
-            />
-          </figure>
-
-          <figure className={styles.detailPlate}>
-            <Image
-              src="/assets/scenes/about-monolith-01.webp"
-              alt="Angular white and glass facade of a contemporary building against a pale sky"
-              fill
-              sizes="(max-width: 899px) 30vw, 15vw"
-              className={styles.detailImg}
-              data-about-detail-image
-            />
-          </figure>
+          <ToolOrbit families={toolFamilies} />
         </div>
 
         <dl className={styles.stats} data-about-stats>

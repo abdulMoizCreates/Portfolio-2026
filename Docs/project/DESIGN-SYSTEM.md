@@ -1,6 +1,6 @@
 # Design System — Portfolio 2026
 
-**Status:** Canonical. Reflects the implemented editorial direction (updated 21 December 2026).  
+**Status:** Canonical. Reflects the implemented editorial direction (updated 22 December 2026).  
 **Sources:** `Docs/UI-images/` (section references) and `Docs/Inspirations/` (editorial art direction).  
 **Implementation home:** `Client/src/app/globals.css` (tokens, shared classes), CSS Modules per section.
 
@@ -154,7 +154,7 @@ Examples in the live page:
 | Section | Composition |
 | --- | --- |
 | **Hero** | Full-height two-column split: serif “I am” + oversized two-line name + intro + pill CTA/text link on the left; enlarged full-colour cutout portrait on the right standing directly on the cream canvas, backed by a single `ink-950` curved horizon sweep (one quadratic path entering from the lower-left and rising to the right) behind its lower-right; the ink covers the portrait's entire bottom fade and flows into the ink disciplines marquee at the bottom edge (rotating badge anchored at its bottom-left). No container card and no pointer parallax. A full-bleed ink disciplines marquee (Web Development · Visual Design · Video Editing · AI Filmmaking · Creative Technologist) closes the viewport. Stacks on mobile as name → copy → portrait, with the marquee below. |
-| **About** | Split spread: serif lead, two-line mixed headline, body and 3-stat row on the left; tall 4:5 architecture plate on the right with a smaller square architectural detail plate overlapping its lower-left corner. |
+| **About** | Split spread: serif lead, two-line mixed headline, body and 3-stat row on the left; right holds the Tool Orbit — an owner-supplied warm-ink monochrome halftone brain with a masked retro dot screen inside a single hairline circle (`38%` radius), orbited by 14 upright typographic tool tokens (oxblood dot + Inter 600 label) that counter-rotate against an 88s clockwise track. Circular pause control bottom-right; no glass, cards or gradients. On phones ≤ 639px the orbit stage runs full-bleed between padded copy and stats. |
 | **Skills** | A four-column chapter index (01–04; sticky below the header on desktop, static on mobile) heads four alternating chapters (copy left / plate right, then reversed). Each has serif lead + bold focus word, body, and a three-row capability list (bold Inter title + muted detail). One straight landscape plate per chapter with pointer spotlight and hover colour warmth. |
 | **Projects** | Intro stack: serif “My” + bold “Projects”, supporting sentence below, then three straight 16:10 landscape cards in a flat grid with index numeral, title, subtitle, summary and one meta line. A single “Project links are coming soon.” note closes the section while destinations are pending. |
 | **Contact** | Full-bleed dark ink closing panel: rotating dark badge at top-right, two-line display headline (serif “Let's Create Something” + bold sans “Extraordinary.”), supporting sentence, Explore and Connect columns, a full-width slow film-still marquee (three graded city stills) and a hairline bottom bar with circular back-to-top control. On very narrow phones the serif line may wrap naturally. |
@@ -176,6 +176,12 @@ Examples in the live page:
 - Arrow icon 16px; on hover the background lifts to `ink-700` and the arrow translates 3px up-right.
 - Active scales to 0.985. Focus uses the global 2px oxblood ring with 3px offset.
 - Header Contact button uses the same pill style at compact height (`2.75rem`).
+
+### About tool orbit tokens
+
+- Tokens are upright pills with no border: `background: var(--cream-200)` (same as canvas, so the halo only masks the ring hairline behind the label), circular `0.26em` oxblood dot, Inter 600 label, `0.12em 0.2em` padding, `gap: 0.22em`.
+- Label size: `clamp(0.75rem, 0.44rem + 0.55vw, 0.9375rem)` base; `0.875rem` at 640–899px; `clamp(0.65rem, 0.2rem + 2.25vw, 0.75rem)` at ≤ 639px.
+- Angular spacing is solved at render from Inter 600 advance widths so neighbouring tokens clear each other at every rotation, normalised to a full 360° ring. No brand logos; typographic labels only until the owner confirms otherwise.
 
 ### Shape rule
 
@@ -224,11 +230,12 @@ Examples in the live page:
 - GSAP + ScrollTrigger + SplitText + `@gsap/react`; one Lenis instance; `useGSAP` per section with `gsap.matchMedia()`; pausable CSS marquees and badges. Full specification in `Docs/project/ANIMATION-GUIDELINES.md`.
 - **Headings only:** Hero, section, card-title and Contact-subheading headings split to words/chars and focus in from blurred, slightly low, transparent (`filter: blur()`, `y`, `opacity`) to sharp in place. No entrance animation on copy, buttons, stats, cards, notes or image plates.
 - **Hero:** blur-in name on load; magnetic CTA pill; 36s disciplines marquee. Portrait is static (no parallax).
-- **About / Skills / Projects:** plate image scrub parallax; About stat counters; Skills sticky chapter index with scroll-spy; pointer spotlight hovers on Skills plates and Project covers; 26s rotating badges.
+- **About:** heading blur reveal; 88s clockwise tool orbit (upright counter-rotated tokens, pausable, offscreen-paused, static upright under reduced motion); stat counters. No plate parallax.
+- **Skills / Projects:** plate image scrub parallax; Skills sticky chapter index with scroll-spy; pointer spotlight hovers on Skills plates and Project covers.
 - **Contact:** 46s film-still marquee; rotating dark badge.
 - **Global:** 3px oxblood scroll progress bar; header scroll state, auto-hide/near-top reveal and active-link underline follow scroll/pointer listeners (`380ms` slide, instant snap under reduced motion).
-- **Tokens:** micro 180–260ms; heading reveals 0.5–0.9s with `power3.out`; counters 1.25s; ambient 26s; marquees 36–46s linear. No bounce, elastic or overshoot.
-- **Reduced motion:** all content renders in final state — no Lenis (native anchors), no split chars, no parallax/counters/marquee animation/badge spin, toggles hidden; static marquee row remains complete. No WebGL scene is mounted.
+- **Tokens:** micro 180–260ms; heading reveals 0.5–0.9s with `power3.out`; counters 1.25s; ambient 26s; marquees 36–46s linear; tool orbit 88s linear. No bounce, elastic or overshoot.
+- **Reduced motion:** all content renders in final state — no Lenis (native anchors), no split chars, no parallax/counters/marquee animation/badge spin/tool-orbit rotation, toggles hidden; static marquee row remains complete and the tool orbit stays upright. No WebGL scene is mounted.
 
 ---
 

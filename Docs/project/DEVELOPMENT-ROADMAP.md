@@ -1,6 +1,6 @@
 # Development Roadmap — Portfolio 2026
 
-**Status:** Editorial implementation and creative/motion pass complete across Hero, About, Skills, Projects and Contact; responsive/keyboard/reduced-motion/motion QA verified (18 December 2026). Remaining blockers are owner-supplied content (project links, contact email, social URLs, location/timezone, confirmed timeline/stats and project names) plus launch hardening (Lighthouse/axe, zoom/reflow, favicon/OG).  
+**Status:** Editorial implementation and creative/motion pass complete across Hero, About, Skills, Projects and Contact; About redesigned to the owner-directed halftone brain + tool orbit (22 December 2026); responsive/keyboard/reduced-motion/motion QA verified. Remaining blockers are owner-supplied content (project links, contact email, social URLs, location/timezone, confirmed timeline/stats, project names, extra “Others” tool names) plus launch hardening (Lighthouse/axe, zoom/reflow, favicon/OG).  
 **Rule:** Finish and verify one phase before starting the next. Never accumulate broken states.
 
 ---
@@ -86,26 +86,25 @@
 
 ## Phase 5 — About
 
-**Status: Complete** (content confirmation pending owner)
+**Status: Complete** (owner content confirmations pending)
 
-- [x] Split spread: lead, two-line mixed headline, body, 3-stat row left; tall architecture plate right with overlapping square detail plate lower-left.
+- [x] Split spread: serif lead, two-line mixed headline and body on the left; Tool Orbit visual on the right; 3-stat row left under the copy (unchanged copy, headline and stats).
+- [x] Owner-supplied `Docs/UI-images/Brain.png` processed to `public/assets/scenes/about-brain-monochrome.webp` (warm-ink monochrome, transparent pad, straight alpha), with masked CSS retro-dot screen and soft drop shadow.
+- [x] Both placeholder architecture plates (`about-monolith-01/02.webp`) removed from About and its GSAP parallax removed; old plates kept in `public/assets/scenes/` as unreferenced.
+- [x] Revolving tool orbit: single hairline ring (`38%` radius), 88s clockwise CSS track, upright counter-rotating typographic tokens (oxblood dot + Inter 600 label) for the owner-supplied families in `src/data/tools.ts` — Development (JS, React, Node, Next, Docker, MongoDB), Editing (Premiere Pro, After Effects, Blender), Designing (Lightroom, Photoshop, Illustrator), Others (Claude, GPT). No logos, no invented names.
+- [x] Angular token spacing solved in render from Inter 600 advance widths; full 360° rotation overlap-free at every tested viewport (320–2560).
+- [x] Circular pause/play control (`aria-label`, `aria-pressed`), offscreen pause via `IntersectionObserver` (160px margin), reduced-motion static upright state with toggle hidden.
 - [x] Heading blur-focus reveal on scroll (headings only).
-- [x] Both plates use scrubbed image parallax inside rounded overflow-hidden figures.
 - [x] Stat count-up on view (`1.25s`) with final value in `aria-label`; `∞` static; reduced motion shows final values immediately.
-- [x] No portrait repetition; no glass/code-window artifacts.
-- [x] Responsive stack verified at 390/768.
+- [x] No portrait repetition; no glass/code-window artifacts; no WebGL.
+- [x] Accessibility: orbit `role="group"` label, descriptive brain alt, sr-only family/tool list, decorative ring/tokens `aria-hidden`.
+- [x] Full-rotation QA: 20 viewports (320/360/390/414/480/600/639/640/768/844×390/899/900/920/1024/1100/1280/1440/1672/1920/2560) passed with zero token overlaps, zero brain-ink collisions, zero doc overflow; interaction + reduced-motion checks passed at 1440 and 390.
 
-**Remaining blockers**
+**Remaining blockers / confirmations**
 
 - Owner confirmation of About story, stat accuracy (`01+ Years Experience`, `100% Passion`, `∞ Ideas`) and timeline entries.
-
-**Pending redesign (owner direction, 21 Dec 2026 — planned, not yet implemented)**
-
-- [ ] Remove both placeholder architecture plates (`about-monolith-02.webp` main, `about-monolith-01.webp` detail) from About; keep copy, headline and stats row unchanged.
-- [ ] Replace with a textured monochrome brain (warm ink, paper/retro-dot halftone texture) orbited by a revolving ring of tool tokens grouped as Development (JS, React, Node, Next, Docker, MongoDB), Editing (Premiere Pro, After Effects, Blender), Designing (Lightroom, Photoshop, Illustrator) and Others (Claude, GPT + TBD productivity tools). Typographic tokens recommended over brand logos; slow continuous orbit with pause vs scroll-scrub TBD.
-- [ ] Awaiting owner-supplied brain image (or CC0/public-domain source approval — no AI-generated imagery per project rules), exact tool names/spellings, text-vs-logo decision and orbit motion choice. Full brief, proposed execution and current implementation details: `Docs/context/2026-12-21-about-brain-orbit-idea.md`.
-
----
+- Owner to supply any additional confirmed “Others” productivity tool names (currently only Claude + GPT).
+- Owner to confirm typographic tokens vs licensed brand logos and approve the 88s continuous clockwise auto-orbit with pause (implemented recommendation).
 
 ## Phase 6 — Skills (four chapters)
 

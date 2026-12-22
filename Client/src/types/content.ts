@@ -26,6 +26,12 @@ export type Capability = {
   detail: string;
 };
 
+export type ToolFamily = {
+  id: "development" | "editing" | "designing" | "others";
+  label: string;
+  tools: string[];
+};
+
 export type SkillChapter = {
   id: "development" | "visual-design" | "video-editing" | "ai-filmmaking";
   label: string;

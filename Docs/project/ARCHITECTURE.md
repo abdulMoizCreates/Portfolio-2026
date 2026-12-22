@@ -1,6 +1,6 @@
 # Architecture — Portfolio 2026
 
-**Status:** Implemented architecture (updated 18 December 2026).  
+**Status:** Implemented architecture (updated 22 December 2026).  
 **Framework:** Next.js 16.5.1 App Router, React 19.3.1, TypeScript strict.  
 **Rendering model:** Statically prerendered single page with client-side islands for motion and interaction.  
 **Backend:** None. `server/` remains untouched.
@@ -53,7 +53,9 @@ Client/
 │   │   │   └── ScrollProgress.tsx / .module.css
 │   │   ├── artifacts/
 │   │   │   ├── GrainOverlay.tsx
-│   │   │   └── SocialGlyphs.tsx
+│   │   │   ├── SocialGlyphs.tsx
+│   │   │   ├── ToolOrbit.tsx / .module.css
+│   │   │   └── ViewportAtmosphere.tsx / .module.css
 │   │   └── sections/
 │   │       ├── Hero/      (Hero.tsx, Hero.module.css)
 │   │       ├── About/     (About.tsx, About.module.css)
@@ -66,6 +68,7 @@ Client/
 │   │   ├── profile.ts
 │   │   ├── navigation.ts
 │   │   ├── skills.ts
+│   │   ├── tools.ts
 │   │   ├── projects.ts
 │   │   └── socials.ts
 │   ├── lib/
@@ -103,6 +106,7 @@ Client/
 - `SmoothScrollProvider` (Lenis + ScrollTrigger sync + scroll-margin-aware anchor scrolling)
 - `ScrollProgress` (rAF-throttled progress bar)
 - `Marquee` (pause state + offscreen observer)
+- `ToolOrbit` (rendered inside `About`; CSS orbit + pause state + offscreen observer; solves token angles from Inter advance widths)
 - `Hero`, `About`, `Skills`, `Projects`, `Contact` (GSAP heading reveals / parallax / counters / pointer spotlight / scroll-to)
 - `lib/gsap.ts`, `lib/blurReveal.ts`, `hooks/useMagnetic.ts` (client-only helpers)
 
@@ -142,6 +146,12 @@ export type Project = {
   status: "published" | "pending";
 };
 
+export type ToolFamily = {
+  id: "development" | "editing" | "designing" | "others";
+  label: string;
+  tools: string[];
+};
+
 export type SkillChapter = {
   id: "development" | "visual-design" | "video-editing" | "ai-filmmaking";
   index: string;
@@ -157,6 +167,7 @@ export type SkillChapter = {
 ### Source of truth
 
 - Personal facts were originally supplied in `Docs/data/about.json` (since removed) and are mirrored in `src/data/profile.ts`; `null` marks unknown fields.
+- About tool families live in `src/data/tools.ts` (`ToolFamily[]`, owner-supplied 21 Dec 2026: Development, Editing, Designing, Others). Only 14 confirmed tool labels are present; the “Others” group awaits additional owner-confirmed names — never invent names in JSX or data.
 - Derive verifiable values only; do not invent fields the source did not confirm.
 - Projects, experience, and socials have no final source data yet. They remain explicitly empty/pending until the owner supplies verified content.
 - Never import `Docs/` into the client bundle. Docs are project documentation, not runtime data.
@@ -222,6 +233,13 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 - Use CSS Modules for: hero split and marquee, heading reveal wrappers, plate parallax, sticky chapter index, card spotlight hovers, mobile menu overlay, section-specific grids.
 - Do not mix three styling approaches (no styled-components, no SCSS, no inline style objects for static styling). Inline styles are acceptable only for JS-driven dynamic custom properties (e.g. `--progress`, `--spot-x`, `--marquee-duration`).
 
+### About Tool Orbit
+
+- `ToolOrbit` is a client component under `components/artifacts/` consumed by `About`; its layout/motion lives in `ToolOrbit.module.css`.
+- Layers are isolated (`isolation: isolate`): brain figure `z-index: 0` (processed WebP + masked CSS dot screen), hairline ring `z-index: 1`, rotating track `z-index: 2`, pause toggle `z-index: 3`.
+- Dynamic values (`--angle`, `--counter-start`, `--counter-end`) are inline CSS custom properties; all other styling is in the CSS Module. Static token positions are computed deterministically during render from `CHAR_EM` advance widths and CSS constants — keep `HALO_EM`, `HEIGHT_EM` and `GAP_EM` in sync with `.token` padding/gap/dot/line-height.
+- No physics/animation loop; orbit motion and offscreen pause are CSS + `IntersectionObserver` with `data-paused` / `data-offscreen` attributes.
+
 ### Class naming
 
 - CSS Modules: semantic camelCase (`.portraitFrame`, `.titleSerif`, `.cardMedia`).
@@ -250,7 +268,7 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 ### Section components (`Hero`, `About`, `Skills`, `Projects`, `Contact`)
 
 - Each owns its layout CSS Module and a scoped `useGSAP` block wrapped in `gsap.matchMedia()`.
-- Heading-only blur-focus reveals (`blurRevealHeading`) fire once on load/scroll; image parallax scrubs within About/Skills; About counters count once; Skills chapter index and header active nav use scroll-spy listeners.
+- Heading-only blur-focus reveals (`blurRevealHeading`) fire once on load/scroll; image parallax scrubs within Skills; About renders `ToolOrbit` (CSS orbit, pause toggle, offscreen pause, reduced-motion static state) and counters count once; Skills chapter index and header active nav use scroll-spy listeners.
 - Under reduced motion, `matchMedia` skips all tweens/listeners so the final layout renders immediately.
 - `Contact` is the closing `<footer id="contact">`; the other four sit inside `<main>`.
 

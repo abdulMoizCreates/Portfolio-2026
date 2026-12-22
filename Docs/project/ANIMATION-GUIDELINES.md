@@ -1,6 +1,6 @@
 # Animation Guidelines — Portfolio 2026
 
-**Status:** Canonical motion specification (updated to current implementation, 21 December 2026).  
+**Status:** Canonical motion specification (updated to current implementation, 22 December 2026).  
 **Libraries:** GSAP 3.15.1, ScrollTrigger, SplitText, `@gsap/react`, Lenis 1.3.30. No WebGL canvas is active; Three.js packages remain installed but unused.  
 **Related:** `.agents/skills/motion-engineering/SKILL.md`, `.agents/skills/gsap-*`, `.agents/skills/threejs-*`, `Docs/project/DESIGN-SYSTEM.md`.
 
@@ -11,7 +11,7 @@
 | Heading reveals | `src/lib/blurReveal.ts` — SplitText words → chars start blurred, slightly low and transparent, then sharpen/settle in place. Headings only (Hero `h1`, section `h2`s, project card `h3`s, Contact subheadings). |
 | Scroll & document progress | Fixed 3px oxblood `ScrollProgress` bar (`--progress` scaled with `transform: scaleX`). |
 | Hero | Load-triggered heading blur reveal; magnetic “View my work” pill (fine pointers only); static enlarged cutout portrait in front of a single static curved `ink-950` horizon path (quadratic sweep from lower-left to right) covering the portrait's whole bottom fade and flowing into the marquee (no card, no parallax, no extra shapes or animation); full-bleed pausable disciplines marquee. |
-| About | Heading blur reveal; main + detail architecture plates scrub parallax; stat count-up (`01+`, `100%`, `∞`) with final-value `aria-label`. |
+| About | Heading blur reveal; Tool Orbit — warm-ink halftone brain with static CSS dot screen, orbited by upright typographic tool tokens counter-rotating against an 88s clockwise CSS track; pause toggle, offscreen pause, static upright under reduced motion; stat count-up (`01+`, `100%`, `∞`) with final-value `aria-label`. |
 | Skills | Sticky four-chapter index on desktop with scroll-spy + active underline, anchor scrolling via Lenis; heading blur reveal per chapter; plate scrub parallax and pointer spotlight hover. |
 | Projects | Heading + card-title blur reveals; straight cards with pointer spotlight hover and image zoom. |
 | Contact | Heading + subheading blur reveals; rotating dark badge; slow pausable film-still marquee (3 stills, duplicated for loop); overview badges. |
@@ -19,7 +19,7 @@
 | Pausable / static art | Marquees pause via their toggle and automatically offscreen (`IntersectionObserver`, 160px margin); reduced motion shows a static wrapped set with no toggle. Rotating badges spin continuously and stop under reduced motion. |
 | Viewport atmosphere | Static CSS frame (no GSAP, no animation): 8 mask-faded `backdrop-filter` edge spans (`z-index: 70`, under header/menu) + warm radial ink vignette (`z-index: 82`, above header/menu, below progress/grain). Under reduced transparency the edge blur hides and the vignette drops to `opacity: 0.6`. |
 
-**Removed from the earlier direction:** generic fade-up entrances on copy, buttons, stats, cards and list rows; clip-path wipes and scale-settle entrances on image plates; orbit lines, floating tool tiles, glass slabs, code windows, WebGL/chrome artifacts; pins; endless background loops.
+**Removed from the earlier direction:** generic fade-up entrances on copy, buttons, stats, cards and list rows; clip-path wipes and scale-settle entrances on image plates; unapproved orbit lines, floating tool tiles, glass slabs, code windows, WebGL/chrome artifacts; pins; endless background loops. (The single hairline ring in the About Tool Orbit is the owner-approved exception.)
 
 ---
 
@@ -183,10 +183,16 @@ All GSAP setup lives in each section's `useGSAP` scoped to its ref, gated behind
 ### About
 
 - Heading `h2` blur-reveals on scroll (see table).
-- Lead, headline text, body paragraph, stat labels and plates are visible immediately.
-- Architecture plates: tall main plate on the right, smaller detail plate overlapping its lower-left corner. Both use scrubbed image parallax inside `overflow: hidden` rounded figures:
-  - Main image `yPercent -4 → 4` at `scale 1.1` across `section top bottom → bottom top`.
-  - Detail image `yPercent 4 → -4` at `scale 1.14` across the same range.
+- Lead, headline text, body paragraph, stat labels, brain and tokens are visible immediately; no entrance tweens or fade-ups.
+- Tool Orbit (`components/artifacts/ToolOrbit.tsx` + `.module.css`) — the section's single motion idea, pure CSS keyframes (no GSAP timeline, no WebGL):
+  - Static layers: owner-supplied brain (`about-brain-monochrome.webp`, `z-index: 0`, `width: 56%`; `53%` ≤ 1279px, `52%` ≤ 639px) with soft `drop-shadow`; masked CSS retro-dot screen (`mix-blend-mode: multiply`, masked by the brain WebP, rotated `28deg`); single hairline ring `1px solid rgba(23,20,18,.24)` on a `38%` radius (`--orbit-inset: 12%`, shared with the track).
+  - Track `.track`: positioned inset `12%`, rotates `0 → 360deg` clockwise, `88s linear infinite`, `transform-origin: 50% 50%`.
+  - Tokens: each `.anchor` sits at its solved `--angle`; `.token` is pinned at the top of the ring (`top: 0; left: 50%`) and counter-rotates from `rotate(var(--counter-start))` to `rotate(var(--counter-end))` (`-angle → -angle - 360deg`) over the same `88s linear infinite`, so labels stay upright and complete exactly one opposite turn per orbit.
+  - Angular spacing is solved in render from Inter 600 advance widths (`CHAR_EM`) plus CSS chrome (`HALO_EM = 0.2×2 + 0.22 + 0.26`, `HEIGHT_EM = 1.15 + 0.12×2`, `GAP_EM = 0.14`) at the tightest ratio (`10.4px ÷ (0.38 × 320px)` = 320px viewport); each gap chord is `hypot(reach, height)` and gaps are normalised to 360°. Start offset splits the last gap across twelve o'clock so no token sits exactly on the vertical axis in the initial/reduced-motion frame.
+  - Labels: 14 tokens in `src/data/tools.ts` (Development: JS, React, Node, Next, Docker, MongoDB; Editing: Premiere Pro, After Effects, Blender; Designing: Lightroom, Photoshop, Illustrator; Others: Claude, GPT). Typographic tokens only (oxblood dot + Inter 600 pill, `--cream-200` halo masking the ring), no logos.
+  - Pause control: 44px circular button bottom-right (`aria-label` toggles “Pause tool orbit” / “Play tool orbit”, `aria-pressed` reflects paused), `.orbit[data-paused="true"]` pauses track + token animations. `IntersectionObserver` (`rootMargin: 160px 0px`) sets `data-offscreen` to pause when far offscreen.
+  - Responsive: tokens `clamp(0.75rem, 0.44rem + 0.55vw, 0.9375rem)` base, `0.875rem` at 640–899px, `clamp(0.65rem, 0.2rem + 2.25vw, 0.75rem)` at ≤ 639px; ≤ 639px the stage is full-bleed (`About.module.css` negative gutter margin), toggle offsets `right: clamp(0.5rem, 2vw, 1.25rem)`, `bottom: clamp(0.25rem, 1.5vw, 1rem)`.
+  - Accessibility: orbit `role="group" aria-label="Tools orbiting a halftone brain"`; brain `alt="Monochrome ink illustration of a human brain with a retro halftone dot texture"`; sr-only paragraph lists all families/tools; token track and ring `aria-hidden="true"`.
 - Stats: numeric stat values count up once when the stat row reaches `top 88%` (`1.25s`, `power2.out`, prefix/suffix/padding preserved). `∞` is left as static text. Each `<dd>` carries `aria-label` with the final value and restores the raw text on completion, so assistive tech never hears intermediate digits. No entrance fade on the stats.
 
 ### Skills — four chapters
@@ -356,6 +362,7 @@ When `prefers-reduced-motion: reduce`:
 - No ScrollTrigger tweens: no parallax, no counters (final stat values render immediately), no reveal animation.
 - No magnetic movement (`matchMedia` skips setup); no spotlight dependency for understanding content.
 - No marquee animation: single wrapped group, static, toggle hidden.
+- No Tool Orbit animation: `.track` and `.token` have `animation: none`, tokens rest upright at their solved angles, pause toggle hidden (`.toggle { display: none }`); dot screen and ring stay static.
 - No rotating badge spin: static ring.
 - No pinning, idle float, auto-rotation, or WebGL canvas.
 - Static viewport atmosphere (edge blur + vignette) stays visible and unchanged with no animation; under `prefers-reduced-transparency: reduce` the edge blur hides and the vignette softens to `opacity: 0.6`.
@@ -426,7 +433,7 @@ Checklist:
 - Headline blur runs only on small heading chars and clears after completion; never animate `filter: blur()` on large surfaces or body copy.
 - Animate `transform`, `opacity`, and short-lived char `filter`; never layout properties.
 - `will-change: transform` only on marquee tracks and progress bar (continuous compositor effects); avoid persistent `will-change` on sections.
-- Marquees pause automatically when offscreen (IntersectionObserver, 160px margin) and when the document is hidden (browser automatically deprioritizes CSS animations for hidden tabs).
+- Marquees and the About Tool Orbit pause automatically when offscreen (IntersectionObserver, 160px margin; orbit offscreen pauses both track and counter-rotating tokens via `data-offscreen`); when the document is hidden the browser automatically deprioritizes CSS animations.
 - Text stays readable while headings focus in; no animation blocks interaction.
 - No ticker beyond Lenis/GSAP's single ticker; pointer handlers are passive quickTo calls.
 - Header hide/reveal only toggles `transform`/`pointer-events` with a passive `pointermove` check and one rAF-throttled scroll/resize listener; it adds no animation loop.
@@ -455,7 +462,7 @@ Reject:
 - Letter-by-letter animation on body copy, navigation, labels or buttons; heading chars animate only through the blur-sharpen focus reveal.
 - Scroll-hijacking the entire page; pinned sections.
 - Multiple stacked reveals with long delays; content hidden before JS runs.
-- Infinite floating objects, decorative loops, orbit lines, or unapproved marquee content.
+- Infinite floating objects, decorative loops, orbit lines outside the approved About Tool Orbit, or unapproved marquee content.
 - Marquees without a pause control, offscreen pause, or reduced-motion static state.
 - Parallax on body text; hover effects that move layout; cards that tilt or overlap.
 - Autoplaying video with sound.
@@ -471,9 +478,9 @@ Before marking motion complete:
 
 - [x] Headings split into chars, start soft/low/transparent and settle sharp/in place/opaque; `aria-label` matches text; end state has no leftover inline styles.
 - [x] Only headings animate as reveals; copy, buttons, cards, stats and plates have no entrance tweens.
-- [x] Each scene has a distinct motion grammar (hero magnetic CTA + marquee, about parallax + counter, skills sticky index + spotlight, projects spotlight, contact film strip).
+- [x] Each scene has a distinct motion grammar (hero magnetic CTA + marquee, about tool orbit + counter, skills sticky index + parallax + spotlight, projects spotlight, contact film strip).
 - [x] No animation blocks interaction; copy is readable immediately.
-- [x] Marquees pause via control and offscreen; badges/marquees static and complete under reduced motion.
+- [x] Marquees and Tool Orbit pause via control and offscreen; badges/marquees/orbit static and complete under reduced motion; orbit QA passed 20 viewports × full 360° rotation + interaction/offscreen/reduced-motion checks (22 Dec 2026).
 - [x] Reduced motion shows a complete page with zero split chars, static stats, no overflow.
 - [x] Header auto-hides after Hero on downward scroll, reveals on upward scroll or near-top pointer, stays while focused/menu open, hidden state is inert/click-through, and snaps under reduced motion (header QA 228 passed, 0 failed).
 - [x] Resize does not duplicate splits or triggers; scroll-spy updates correctly including bottom of page on 2560×1440.

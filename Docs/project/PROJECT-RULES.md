@@ -72,7 +72,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 
 - Every section must have its own composition. Do not repeat the same card arrangement or floating-object pattern.
 - Project cards are straight landscape cards. No tilt, rotation, or confusing overlap.
-- No decorative glass panels, orbiting lines, floating tiles, or chrome artifacts.
+- No decorative glass panels, orbiting lines (outside the single approved About Tool Orbit ring), floating tiles, or chrome artifacts.
 - Use generous whitespace; do not fill empty space with decorative cards.
 - Chapter numbers, kickers and decorative rules are not used; only essential content remains (the Skills chapter index numbers are navigation).
 - **No square-shaped containers with sharp borders.** Buttons are pill/rounded; media plates and image frames have rounded corners; icon controls are circular; bordered surfaces never have sharp 90° corners.
@@ -147,7 +147,7 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 | Constants | SCREAMING_SNAKE | `MAX_PROJECTS` |
 | Types | PascalCase | `Project` |
 | Data attributes | kebab-case | `data-project-title` |
-| Assets | kebab-case | `about-monolith-01.webp` |
+| Assets | kebab-case | `about-brain-monochrome.webp` |
 | Section ids | kebab-case | `#work`, `#skills` |
 
 - No abbreviations except widely understood ones (`CTA`, `SEO`, `SVG`).

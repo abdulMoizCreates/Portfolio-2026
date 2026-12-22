@@ -1,3 +1,5 @@
+> **Implemented 22 Dec 2026** — see [`2026-12-22-about-brain-orbit-build.md`](./2026-12-22-about-brain-orbit-build.md) for the build, owner-supplied `Docs/UI-images/Brain.png` processing, orbit geometry/motion, QA and remaining owner confirmations. This file remains the original brief.
+
 # Conversation Context — About Redesign Idea: Textured Monochrome Brain + Revolving Tool Ring (21 Dec 2026)
 
 > **Handoff record for a planned, not-yet-implemented owner-directed change to the About section.** Follows [`2026-12-21-atmosphere-second-pass.md`](./2026-12-21-atmosphere-second-pass.md) (latest implemented state) and [`2026-12-21-animation-phase-audit.md`](./2026-12-21-animation-phase-audit.md) (animation-phase doc audit). **Read this before touching About or starting the animation phase.** The owner will supply the brain image and final details later; outstanding inputs are listed in §7.

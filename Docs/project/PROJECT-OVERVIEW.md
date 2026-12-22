@@ -43,7 +43,7 @@ The site is structured like a short editorial film. Each section is a **scene** 
 Working chapter order (current implementation):
 
 1. **Hero — The introduction.** Oversized mixed name, full-colour cutout portrait with a single curved `ink-950` horizon path rising from lower-left to right behind its lower-right covering the entire bottom fade and flowing into the marquee (no container card), rotating badge, positioning, and a full-bleed disciplines marquee.
-2. **About — The mind.** Editorial statement, personal story, layered architectural plates with parallax, verified stats.
+2. **About — The mind.** Editorial statement, personal story, a monochrome halftone brain orbited by upright tool tokens in a single hairline ring (pausable, static under reduced motion), and verified stats.
 3. **Skills — The craft.** Four chapters: Web Development, Visual Design, Video Editing, AI Filmmaking, each with its own composition and straight photographic plate under a sticky chapter index.
 4. **Projects — The proof.** Straight landscape cards in a flat grid of real work; project links pending owner-supplied URLs.
 5. **Experience — The path.** Omitted unless confirmed content supports it; verified education/training would fold into About.
@@ -55,7 +55,7 @@ The visual story moves from **cream paper to warm photography to dark ink**:
 
 - Hero: cream paper, oversized ink type, a single curved `ink-950` horizon sweep rising from lower-left to right behind the full-colour cutout portrait's lower-right, covering its whole bottom fade on ink and flowing into the marquee.
 - Across every chapter, a static viewport atmosphere — soft peripheral edge blur under fixed chrome plus a warm ink radial vignette — acts like a lens frame, giving depth at the screen perimeter while keeping type crisp in the reading area.
-- About and Skills: essayistic type paired with graded colour photography that warms on interaction.
+- About: essayistic type paired with a warm-ink halftone brain and a slow orbit of typographic tool tokens; Skills: essayistic type paired with graded colour photography that warms on interaction.
 - Projects: the work itself in a calm, straight editorial grid.
 - Contact: full dark ink panel, cream type, oxblood/cream badge and a moving film strip.
 
@@ -99,9 +99,9 @@ Most developer portfolios use the same recipe: dark hero, gradient blob, project
 
 - **Printed-matter palette** — cream, ink, oxblood, sand, no digital gradients.
 - **Typographic scale contrast** — massive grotesque words against intimate italic serif phrases.
-- **Colour photography and restrained ornament** — full-colour portrait on oxblood, graded scene plates, rotating typographic badges, disciplined marquees. No glass panels, orbiting lines or chrome artifacts.
+- **Colour photography and restrained ornament** — full-colour portrait on oxblood, warm-ink halftone About brain, graded scene plates, a single hairline tool orbit ring, rotating typographic badges, disciplined marquees. No glass panels, extra orbiting lines or chrome artifacts.
 - **Section-specific staging** — each scene has a different spatial logic, while type, colour and motion language stay coherent.
-- **Motion as editing** — heading-only blur-focus reveals, parallax plates, a sticky chapter index, pausable marquees and pointer spotlight craft; no generic fade-up soup.
+- **Motion as editing** — heading-only blur-focus reveals, a slow pausable tool orbit, parallax plates, a sticky chapter index, pausable marquees and pointer spotlight craft; no generic fade-up soup.
 - **No WebGL in the current direction** — everything is built with DOM/CSS/SVG through one GSAP + Lenis stack for performance and accessibility.
 
 The result should feel like a portfolio that could belong to a small, taste-driven studio — except it belongs to one person.
@@ -152,7 +152,7 @@ First person, direct, calm. Avoid “I am passionate about…” openers. Use co
 
 1. **Foundation** — tokens, fonts, metadata, providers, header/footer shell.
 2. **Hero** — highest visual risk; lock the art direction early.
-3. **About** — establishes editorial density and glass/code language.
+3. **About** — establishes editorial density and the owner-directed brain + tool-orbit artifact.
 4. **Skills** — four scenes, built and verified one at a time.
 5. **Projects** — depends on real content and covers.
 6. **Experience / Contact / Footer** — close the narrative.
