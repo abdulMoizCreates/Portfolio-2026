@@ -1,7 +1,7 @@
 .orbit {
   --orbit-duration: 88s;
   --orbit-inset: 12%;
-  --token-size: clamp(0.75rem, 0.44rem + 0.55vw, 0.9375rem);
+  --token-size: 2.5rem;
   position: relative;
   width: 100%;
   aspect-ratio: 1;
@@ -64,7 +64,7 @@
   pointer-events: none;
 }
 
-/* Rotating track + upright tokens ------------------------------------------- */
+/* Rotating track + upright logo medallions ---------------------------------- */
 
 .track {
   position: absolute;
@@ -85,30 +85,24 @@
   position: absolute;
   top: 0;
   left: 50%;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.22em;
-  border-radius: 999px;
+  display: grid;
+  width: var(--token-size);
+  height: var(--token-size);
+  place-items: center;
+  border-radius: 50%;
   background: var(--cream-200);
-  padding: 0.12em 0.2em;
   color: var(--ink-900);
-  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
-  font-size: var(--token-size);
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  line-height: 1.15;
-  white-space: nowrap;
   transform: translate(-50%, -50%) rotate(var(--counter-start));
   animation: tokenCounterSpin var(--orbit-duration) linear infinite;
   will-change: transform;
 }
 
-.dot {
-  flex: none;
-  width: 0.26em;
-  height: 0.26em;
-  border-radius: 50%;
-  background: var(--oxblood-800);
+.logo {
+  display: block;
+  width: 58%;
+  height: 58%;
+  overflow: visible;
+  fill: currentColor;
 }
 
 @keyframes orbitSpin {
@@ -171,24 +165,24 @@
 
 /* Responsive ---------------------------------------------------------------- */
 
-/* Tablet portrait: single column, 544px stage — slightly larger labels. */
+/* Tablet portrait: 544px stage — slightly smaller medallions. */
 @media (min-width: 640px) and (max-width: 899px) {
   .orbit {
-    --token-size: 0.875rem;
+    --token-size: 2.25rem;
   }
 }
 
-/* Two-column and tablet: a touch more air between brain and labels. */
+/* Two-column and tablet: a touch more air between brain and marks. */
 @media (max-width: 1279px) {
   .brain {
     width: 53%;
   }
 }
 
-/* Phones: full-bleed stage (see About.module.css), fluid labels 10.4 → 12px. */
+/* Phones: full-bleed stage (see About.module.css), fluid medallions 28.8–33.6px. */
 @media (max-width: 639px) {
   .orbit {
-    --token-size: clamp(0.65rem, 0.2rem + 2.25vw, 0.75rem);
+    --token-size: clamp(1.8rem, 1.5rem + 1.5vw, 2.1rem);
   }
 
   .brain {
