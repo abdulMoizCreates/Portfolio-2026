@@ -39,7 +39,7 @@ Rules:
 
 | Section | File | Dimensions | Notes |
 | --- | --- | --- | --- |
-| About — halftone brain | `scenes/about-brain-monochrome.webp` | 878×763, ~86KB WebP RGBA | Owner-supplied `Docs/UI-images/Brain.png` (1024×1024 RGBA; content bbox x 90–935 / y 166–896) processed locally with sharp: cropped to the content bbox + 16px transparent pad, luminance remapped to warm ink `#181411` → light `#F7F1E8` (black/white points 6/244, contrast 1.07), straight alpha preserved. Retro-dot screen added in CSS over the masked brain; no colour grade. |
+| About — halftone brain | `scenes/about-brain-monochrome.webp` | 878×763, ~124KB WebP RGBA | Owner-supplied `Docs/UI-images/Brain.png` (1024×1024 RGBA; content bbox x 90–935 / y 166–896) processed locally with sharp: cropped to the content bbox + 16px transparent pad, luminance remapped to warm ink `#181411` → light `#F7F1E8` (black/white points 6/244, contrast 1.07), straight alpha preserved. Tone-aware 28° AM halftone print screen baked into the pixels (9.5px pitch at intrinsic size, dot radius from local darkness, strength 0.5, base gamma 1.06; WebP quality 88 / alphaQuality 92 / effort 6 → 127,056 bytes); no CSS overlay, no colour grade. |
 | Skills — Web Development | `scenes/ai-still-city.webp` | present | Aerial city skyline over water |
 | Skills — Visual Design | `scenes/visual-lily.webp` | present | Hands holding a bouquet of pink/yellow flowers on pink |
 | Skills — Video Editing | `scenes/film-still-desert.webp` | present | Layered mountain ridges in peach sunrise haze |
@@ -78,7 +78,8 @@ The scene and project covers were supplied/committed earlier in the project. The
 | Grain overlay | `components/artifacts/GrainOverlay.tsx` + `.grain-overlay` in `globals.css` |
 | Viewport atmosphere | `components/artifacts/ViewportAtmosphere.tsx` + `.module.css` (static masked backdrop-filter edge spans + radial ink vignette; no assets, no animation) |
 | Icon set | `lucide-react` (`ArrowRight`, `ArrowUpRight`, `ArrowUp`, `Menu`, `X`, `Play`, `Pause`) |
-| About tool orbit | `components/artifacts/ToolOrbit.tsx` + `.module.css` (warm-ink halftone brain, masked CSS dot screen, hairline CSS ring, counter-rotating upright typographic tool tokens, pause toggle, offscreen pause, reduced-motion static layout) |
+| About tool orbit | `components/artifacts/ToolOrbit.tsx` + `.module.css` (warm-ink halftone brain with baked tone-aware screen, hairline CSS ring, counter-rotating upright monochrome logo medallions, pause toggle, offscreen pause, reduced-motion static layout) |
+| Tool logos | `components/artifacts/ToolLogos.tsx` — 14 inline 24×24 single-path SVG marks from Simple Icons (`fill: currentColor` → ink `#171412`) mapped by tool label; neutral four-point fallback for future unmapped tools; GPT uses the OpenAI knot mark |
 | Marquee band / film strip | `components/primitives/Marquee.tsx` + `.module.css` (CSS keyframe track, pause toggle, offscreen pause, reduced-motion static row) |
 | Rotating badge | `components/primitives/RotatingBadge.tsx` + `.module.css` (SVG `<textPath>` + four-point star; CSS 26s spin) |
 | Scroll progress bar | `components/primitives/ScrollProgress.tsx` + `.module.css` (3px oxblood top bar) |
@@ -101,7 +102,7 @@ The scene and project covers were supplied/committed earlier in the project. The
 | 8 | Higher-resolution portrait | Sharper large screens | Optional owner export |
 | 9 | Contact email/location/timezone/availability | Contact detail | Supply verified values |
 | 10 | Additional “Others” tool names | About orbit “Others” family | Supply confirmed names (currently only Claude + GPT; do not invent) |
-| 11 | Tool tokens: text vs brand logos; orbit motion (auto-orbit vs scroll) | About orbit confirmation | Current implementation is typographic labels + 88s auto-orbit with pause; confirm or supply licensed SVG marks |
+| 11 | Orbit motion (auto-orbit vs scroll) | About orbit confirmation | Current implementation is 88s auto-orbit with pause (owner requested monochrome logos on 22 Dec 2026, now implemented); confirm motion choice |
 
 ---
 
@@ -111,6 +112,7 @@ The scene and project covers were supplied/committed earlier in the project. The
 | --- | --- | --- | --- | --- | --- |
 | `abdul-moiz-portrait-source.png` | Owner-supplied | Abdul Moiz | Owner-owned | 2026-12-09 | None |
 | `scenes/about-brain-monochrome.webp` | Derived from owner-supplied `Docs/UI-images/Brain.png` | Abdul Moiz | Owner-owned | 2026-12-22 | None — reference source `Docs/UI-images/Brain.png` stays outside `public/` |
+| `components/artifacts/ToolLogos.tsx` (14 tool marks) | Simple Icons (https://simpleicons.org) via Iconify `simple-icons` API | Simple Icons contributors; brand marks owned by their respective companies | CC0 1.0 (icon paths); brand marks remain trademarks of their owners | 2026-12-22 | None — used to identify tools; no endorsement implied |
 | `scenes/*` (excl. brain), `projects/*-cover.webp` (including `contact-film-*` used in Contact) | Supplied earlier in project | Pending record | Pending record | — | — |
 
 ---

@@ -89,22 +89,22 @@
 **Status: Complete** (owner content confirmations pending)
 
 - [x] Split spread: serif lead, two-line mixed headline and body on the left; Tool Orbit visual on the right; 3-stat row left under the copy (unchanged copy, headline and stats).
-- [x] Owner-supplied `Docs/UI-images/Brain.png` processed to `public/assets/scenes/about-brain-monochrome.webp` (warm-ink monochrome, transparent pad, straight alpha), with masked CSS retro-dot screen and soft drop shadow.
+- [x] Owner-supplied `Docs/UI-images/Brain.png` processed to `public/assets/scenes/about-brain-monochrome.webp` (warm-ink monochrome, transparent pad, straight alpha) with a tone-aware halftone print screen baked into the asset (no CSS overlay) and soft drop shadow.
 - [x] Both placeholder architecture plates (`about-monolith-01/02.webp`) removed from About and its GSAP parallax removed; old plates kept in `public/assets/scenes/` as unreferenced.
-- [x] Revolving tool orbit: single hairline ring (`38%` radius), 88s clockwise CSS track, upright counter-rotating typographic tokens (oxblood dot + Inter 600 label) for the owner-supplied families in `src/data/tools.ts` — Development (JS, React, Node, Next, Docker, MongoDB), Editing (Premiere Pro, After Effects, Blender), Designing (Lightroom, Photoshop, Illustrator), Others (Claude, GPT). No logos, no invented names.
-- [x] Angular token spacing solved in render from Inter 600 advance widths; full 360° rotation overlap-free at every tested viewport (320–2560).
+- [x] Revolving tool orbit: single hairline ring (`38%` radius), 88s clockwise CSS track, upright counter-rotating monochrome logo medallions for the owner-supplied families in `src/data/tools.ts` — Development (JS, React, Node, Next, Docker, MongoDB), Editing (Premiere Pro, After Effects, Blender), Designing (Lightroom, Photoshop, Illustrator), Others (Claude, GPT). Logos are single-colour ink marks from Simple Icons (`ToolLogos.tsx`) in circular cream halos; no visible text labels, no brand colours, no invented names.
+- [x] Tokens evenly spaced around the ring (`360 / count`, half-step offset); full 360° rotation overlap-free at every tested viewport (320–2560) — minimum token gap 9.47px and edge clearance 23.99px at 320px.
 - [x] Circular pause/play control (`aria-label`, `aria-pressed`), offscreen pause via `IntersectionObserver` (160px margin), reduced-motion static upright state with toggle hidden.
 - [x] Heading blur-focus reveal on scroll (headings only).
 - [x] Stat count-up on view (`1.25s`) with final value in `aria-label`; `∞` static; reduced motion shows final values immediately.
 - [x] No portrait repetition; no glass/code-window artifacts; no WebGL.
-- [x] Accessibility: orbit `role="group"` label, descriptive brain alt, sr-only family/tool list, decorative ring/tokens `aria-hidden`.
-- [x] Full-rotation QA: 20 viewports (320/360/390/414/480/600/639/640/768/844×390/899/900/920/1024/1100/1280/1440/1672/1920/2560) passed with zero token overlaps, zero brain-ink collisions, zero doc overflow; interaction + reduced-motion checks passed at 1440 and 390.
+- [x] Accessibility: orbit `role="group"` label (“Tool logos orbiting a halftone brain”), descriptive brain alt, sr-only family/tool list carrying every tool name, decorative ring/logos/tokens `aria-hidden`.
+- [x] Full-rotation QA: 20 viewports (320/360/390/414/480/600/639/640/768/844×390/899/900/920/1024/1100/1280/1440/1672/1920/2560) passed with zero token overlaps, zero brain-ink collisions, zero doc overflow; all 14 logos render as inline SVG in the single ink colour; interaction + reduced-motion checks passed at 1440 and 390.
 
 **Remaining blockers / confirmations**
 
 - Owner confirmation of About story, stat accuracy (`01+ Years Experience`, `100% Passion`, `∞ Ideas`) and timeline entries.
 - Owner to supply any additional confirmed “Others” productivity tool names (currently only Claude + GPT).
-- Owner to confirm typographic tokens vs licensed brand logos and approve the 88s continuous clockwise auto-orbit with pause (implemented recommendation).
+- Owner to confirm the monochrome brand marks (Simple Icons CC0 paths; marks remain trademarks of their owners) and approve the 88s continuous clockwise auto-orbit with pause (implemented).
 
 ## Phase 6 — Skills (four chapters)
 

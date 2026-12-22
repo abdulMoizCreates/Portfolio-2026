@@ -61,6 +61,7 @@
   --display-contact: clamp(2.35rem, 11.5vw, 9.5rem);
   --section-clearance: clamp(1.25rem, 2.4vw, 2.5rem);
   --radius-media: 12px;
+  --radius-button: 10px;
   --radius-pill: 999px;
 }
 
@@ -174,11 +175,11 @@ ol {
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  border: 1px solid var(--ink-900);
-  border-radius: var(--radius-pill);
-  background: var(--ink-900);
+  border: 1px solid color-mix(in srgb, var(--ink-900) 36%, transparent);
+  border-radius: var(--radius-button);
+  background: transparent;
   padding: 0.85rem 1.4rem;
-  color: var(--cream-100);
+  color: var(--ink-900);
   font-family: var(--font-inter), "Inter", system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 500;
@@ -188,12 +189,14 @@ ol {
   transition:
     background-color 220ms ease,
     border-color 220ms ease,
+    color 220ms ease,
     transform 220ms ease;
 }
 
 .btn:hover {
-  border-color: var(--ink-700);
-  background: var(--ink-700);
+  border-color: var(--oxblood-800);
+  background: color-mix(in srgb, var(--oxblood-800) 7%, transparent);
+  color: var(--oxblood-800);
 }
 
 .btn:active {

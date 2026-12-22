@@ -43,7 +43,7 @@ The site is structured like a short editorial film. Each section is a **scene** 
 Working chapter order (current implementation):
 
 1. **Hero — The introduction.** Oversized mixed name, full-colour cutout portrait with a single curved `ink-950` horizon path rising from lower-left to right behind its lower-right covering the entire bottom fade and flowing into the marquee (no container card), rotating badge, positioning, and a full-bleed disciplines marquee.
-2. **About — The mind.** Editorial statement, personal story, a monochrome halftone brain orbited by upright tool tokens in a single hairline ring (pausable, static under reduced motion), and verified stats.
+2. **About — The mind.** Editorial statement, personal story, a monochrome halftone brain orbited by upright monochrome tool-logo medallions in a single hairline ring (pausable, static under reduced motion), and verified stats.
 3. **Skills — The craft.** Four chapters: Web Development, Visual Design, Video Editing, AI Filmmaking, each with its own composition and straight photographic plate under a sticky chapter index.
 4. **Projects — The proof.** Straight landscape cards in a flat grid of real work; project links pending owner-supplied URLs.
 5. **Experience — The path.** Omitted unless confirmed content supports it; verified education/training would fold into About.
@@ -55,7 +55,7 @@ The visual story moves from **cream paper to warm photography to dark ink**:
 
 - Hero: cream paper, oversized ink type, a single curved `ink-950` horizon sweep rising from lower-left to right behind the full-colour cutout portrait's lower-right, covering its whole bottom fade on ink and flowing into the marquee.
 - Across every chapter, a static viewport atmosphere — soft peripheral edge blur under fixed chrome plus a warm ink radial vignette — acts like a lens frame, giving depth at the screen perimeter while keeping type crisp in the reading area.
-- About: essayistic type paired with a warm-ink halftone brain and a slow orbit of typographic tool tokens; Skills: essayistic type paired with graded colour photography that warms on interaction.
+- About: essayistic type paired with a warm-ink halftone brain and a slow orbit of monochrome tool-logo medallions; Skills: essayistic type paired with graded colour photography that warms on interaction.
 - Projects: the work itself in a calm, straight editorial grid.
 - Contact: full dark ink panel, cream type, oxblood/cream badge and a moving film strip.
 

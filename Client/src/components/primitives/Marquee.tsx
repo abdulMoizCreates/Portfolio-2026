@@ -1,7 +1,6 @@
 "use client";
 
-import { Pause, Play } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -26,7 +25,6 @@ export function Marquee({
   reverse = false,
   className,
 }: MarqueeProps) {
-  const [paused, setPaused] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -50,7 +48,6 @@ export function Marquee({
       className={cn(styles.marquee, styles[variant], className)}
       role="group"
       aria-label={label}
-      data-paused={paused}
       data-reverse={reverse}
       style={{ "--marquee-duration": `${duration}s` } as CSSProperties}
     >
@@ -62,20 +59,6 @@ export function Marquee({
           <div className={styles.group}>{children}</div>
         </div>
       </div>
-
-      <button
-        type="button"
-        className={styles.toggle}
-        aria-label={paused ? `Play ${label}` : `Pause ${label}`}
-        aria-pressed={paused}
-        onClick={() => setPaused((value) => !value)}
-      >
-        {paused ? (
-          <Play size={15} strokeWidth={1.8} fill="currentColor" aria-hidden="true" />
-        ) : (
-          <Pause size={15} strokeWidth={1.8} fill="currentColor" aria-hidden="true" />
-        )}
-      </button>
     </div>
   );
 }

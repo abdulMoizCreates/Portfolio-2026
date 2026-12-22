@@ -8,7 +8,7 @@
   isolation: isolate;
 }
 
-/* Brain + retro dot screen -------------------------------------------------- */
+/* Brain (baked warm-ink monochrome with tone-aware halftone screen) -------- */
 
 .brain {
   position: absolute;
@@ -26,31 +26,6 @@
   height: auto;
   filter: drop-shadow(0 20px 26px rgba(23, 20, 18, 0.1));
   user-select: none;
-}
-
-.screen {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  mix-blend-mode: multiply;
-  -webkit-mask-image: url("/assets/scenes/about-brain-monochrome.webp");
-  mask-image: url("/assets/scenes/about-brain-monochrome.webp");
-  -webkit-mask-position: center;
-  mask-position: center;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  pointer-events: none;
-}
-
-.screen::before {
-  position: absolute;
-  inset: -35%;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' viewBox='0 0 7 7'%3E%3Ccircle cx='3.5' cy='3.5' r='1.2' fill='%23171412' fill-opacity='0.6'/%3E%3C/svg%3E");
-  background-size: 6.4px 6.4px;
-  content: "";
-  transform: rotate(28deg);
 }
 
 /* Orbit hairline (radius = 50% - inset, kept in sync with .track) ----------- */
@@ -121,46 +96,11 @@
   }
 }
 
-/* Paused / offscreen -------------------------------------------------------- */
+/* Offscreen pause ----------------------------------------------------------- */
 
-.orbit[data-paused="true"] .track,
-.orbit[data-paused="true"] .token,
 .orbit[data-offscreen="true"] .track,
 .orbit[data-offscreen="true"] .token {
   animation-play-state: paused;
-}
-
-/* Pause / play control ------------------------------------------------------ */
-
-.toggle {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 0;
-  display: inline-flex;
-  width: 2.75rem;
-  height: 2.75rem;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink-900);
-  cursor: pointer;
-  opacity: 0.78;
-  transition:
-    opacity 200ms ease,
-    background-color 200ms ease,
-    color 200ms ease;
-}
-
-.toggle:hover,
-.toggle:focus-visible {
-  opacity: 1;
-}
-
-.toggle:focus-visible {
-  outline-color: var(--focus);
 }
 
 /* Responsive ---------------------------------------------------------------- */
@@ -188,11 +128,6 @@
   .brain {
     width: 52%;
   }
-
-  .toggle {
-    right: clamp(0.5rem, 2vw, 1.25rem);
-    bottom: clamp(0.25rem, 1.5vw, 1rem);
-  }
 }
 
 /* Reduced motion: complete, upright static composition ---------------------- */
@@ -201,9 +136,5 @@
   .track,
   .token {
     animation: none;
-  }
-
-  .toggle {
-    display: none;
   }
 }

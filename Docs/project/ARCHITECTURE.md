@@ -54,6 +54,7 @@ Client/
 │   │   ├── artifacts/
 │   │   │   ├── GrainOverlay.tsx
 │   │   │   ├── SocialGlyphs.tsx
+│   │   │   ├── ToolLogos.tsx
 │   │   │   ├── ToolOrbit.tsx / .module.css
 │   │   │   └── ViewportAtmosphere.tsx / .module.css
 │   │   └── sections/
@@ -106,7 +107,7 @@ Client/
 - `SmoothScrollProvider` (Lenis + ScrollTrigger sync + scroll-margin-aware anchor scrolling)
 - `ScrollProgress` (rAF-throttled progress bar)
 - `Marquee` (pause state + offscreen observer)
-- `ToolOrbit` (rendered inside `About`; CSS orbit + pause state + offscreen observer; solves token angles from Inter advance widths)
+- `ToolOrbit` (rendered inside `About`; CSS orbit + pause state + offscreen observer; evenly spaced logo medallions; icons from local `ToolLogos.tsx`)
 - `Hero`, `About`, `Skills`, `Projects`, `Contact` (GSAP heading reveals / parallax / counters / pointer spotlight / scroll-to)
 - `lib/gsap.ts`, `lib/blurReveal.ts`, `hooks/useMagnetic.ts` (client-only helpers)
 
@@ -235,9 +236,9 @@ Define raw tokens on `:root` so CSS Modules can use them too.
 
 ### About Tool Orbit
 
-- `ToolOrbit` is a client component under `components/artifacts/` consumed by `About`; its layout/motion lives in `ToolOrbit.module.css`.
-- Layers are isolated (`isolation: isolate`): brain figure `z-index: 0` (processed WebP + masked CSS dot screen), hairline ring `z-index: 1`, rotating track `z-index: 2`, pause toggle `z-index: 3`.
-- Dynamic values (`--angle`, `--counter-start`, `--counter-end`) are inline CSS custom properties; all other styling is in the CSS Module. Static token positions are computed deterministically during render from `CHAR_EM` advance widths and CSS constants — keep `HALO_EM`, `HEIGHT_EM` and `GAP_EM` in sync with `.token` padding/gap/dot/line-height.
+- `ToolOrbit` is a client component under `components/artifacts/` consumed by `About`; its layout/motion lives in `ToolOrbit.module.css`. `ToolLogos.tsx` holds the inline monotone Simple Icons paths keyed by tool label (plus a neutral fallback mark) — no icon-library dependency or external requests.
+- Layers are isolated (`isolation: isolate`): brain figure `z-index: 0` (processed WebP with baked tone-aware halftone screen), hairline ring `z-index: 1`, rotating track `z-index: 2`, pause toggle `z-index: 3`.
+- Dynamic values (`--angle`, `--counter-start`, `--counter-end`) are inline CSS custom properties; all other styling is in the CSS Module. Angles are evenly spaced deterministically during render (`(index + 0.5) × 360 / count`), so new owner tools slot in without hand-tuned positions; medallion size is CSS `--token-size`, logo scale `58%`.
 - No physics/animation loop; orbit motion and offscreen pause are CSS + `IntersectionObserver` with `data-paused` / `data-offscreen` attributes.
 
 ### Class naming
