@@ -47,8 +47,8 @@ export function DesignSpecimen() {
           const gridV = q('[data-design-grid="v"]');
           const guide = q("[data-design-guide]");
           const shadow = q("[data-design-shadow]");
-          const handleLines = q("[data-design-bezier-handle]");
-          const bezier = q("[data-design-bezier]");
+          const handleLines = q<SVGPathElement>("[data-design-bezier-handle]");
+          const bezier = q<SVGPathElement>("[data-design-bezier]");
           const nodes = q("[data-design-node]");
           const identity = q("[data-design-identity]");
           const toolbar = q("[data-design-toolbar]");
@@ -123,12 +123,12 @@ export function DesignSpecimen() {
           // Measure the vector paths so the draw-on dash matches the final
           // geometry at every viewport size (dash lengths stay in user units).
           const handleLengths = handleLines.map((el) => {
-            const length = (el as SVGPathElement).getTotalLength();
-            (el as SVGPathElement).style.strokeDasharray = `${length}px`;
+            const length = el.getTotalLength();
+            el.style.strokeDasharray = `${length}px`;
             return length;
           });
-          const bezierLength = (bezier[0] as SVGPathElement).getTotalLength();
-          (bezier[0] as SVGPathElement).style.strokeDasharray = `${bezierLength}px`;
+          const bezierLength = bezier[0].getTotalLength();
+          bezier[0].style.strokeDasharray = `${bezierLength}px`;
 
           // Pen path
           handleLines.forEach((el, index) => {
@@ -369,8 +369,7 @@ export function DesignSpecimen() {
             .to({}, { duration: 0.08 }, 0.92);
 
           return () => {
-            [...handleLines, ...bezier].forEach((el) => {
-              const path = el as SVGPathElement;
+            [...handleLines, ...bezier].forEach((path) => {
               path.style.removeProperty("stroke-dasharray");
               path.style.removeProperty("stroke-dashoffset");
             });

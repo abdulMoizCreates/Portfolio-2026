@@ -104,18 +104,17 @@
 .bezierLine,
 .handleLine {
   fill: none;
-  vector-effect: non-scaling-stroke;
 }
 
 .bezierLine {
   stroke: var(--ink-900);
   stroke-linecap: round;
-  stroke-width: 1.8px;
+  stroke-width: 0.56px;
 }
 
 .handleLine {
   stroke: color-mix(in srgb, var(--ink-900) 42%, transparent);
-  stroke-width: 1px;
+  stroke-width: 0.32px;
 }
 
 .node {
@@ -430,7 +429,7 @@
 .penPos {
   position: absolute;
   z-index: 7;
-  top: calc(52% + 1.08cqw);
+  top: calc(52% + 1.5cqw);
   left: 53.9%;
   width: 6.2%;
 }
@@ -627,6 +626,14 @@
     aspect-ratio: 1 / 1;
   }
 
+  .bezierLine {
+    stroke-width: 1.1px;
+  }
+
+  .handleLine {
+    stroke-width: 0.55px;
+  }
+
   .halo {
     top: 1%;
     left: 5%;
@@ -656,6 +663,15 @@
   .toolbarPos {
     top: 9%;
     left: 3.2%;
+  }
+
+  .toolbar {
+    gap: clamp(0.18rem, 1.1cqw, 0.65rem);
+    padding: clamp(0.3rem, 1.15cqw, 0.75rem) clamp(0.22rem, 0.9cqw, 0.58rem);
+  }
+
+  .toolIcon {
+    width: clamp(0.85rem, 3.2cqw, 1.55rem);
   }
 
   .sparklePos {
@@ -688,8 +704,8 @@
   }
 
   .penPos {
-    top: calc(58% + 0.64cqw);
-    left: 53.2%;
+    top: calc(58% + 1.05cqw);
+    left: 53.1%;
     width: 6.2%;
   }
 
