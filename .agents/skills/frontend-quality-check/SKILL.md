@@ -115,13 +115,16 @@ Use an image diff or side-by-side view. Record any remaining differences and why
 - [ ] No information conveyed by colour alone.
 - [ ] Page remains usable at 200% zoom and with 320px reflow.
 - [ ] `prefers-reduced-motion` shows the full composed page with no essential motion.
+- [ ] Decorative artifacts expose one accessible `role="img"` figure with a descriptive `aria-label` and hide their inner visuals (`aria-hidden`, zero focusable children): `DevTerminal` and `DesignSpecimen`.
 - [ ] Split text does not duplicate or hide text from screen readers.
 - [ ] Video is muted by default, has controls if meaningful, and no flashing content.
 
 ## 5. Motion
 
 - [ ] No animation blocks reading or delays content beyond 400ms.
-- [ ] No infinite motion except the approved marquee/status dot, and both can pause.
+- [ ] Scroll-typed terminal artifact (`DevTerminal`) reveals all 141 verified chars as the chapter scrolls, reverses on scroll back, and renders complete static without caret under reduced motion/no-JS; zero layout shift.
+- [ ] Scroll-kerned design artifact (`DesignSpecimen`) moves only the Instrument Serif `a` (`xPercent: 45 → 0`, `scrub: 0.35`) into its final overlap against the Inter `A`, reverses on scroll back, keeps every other piece static, and renders statically kerned under reduced motion/no-JS; viewport aspect 5:4 → 4:3 → auto height, zero overflow, zero layout shift, zero focusable children.
+- [ ] No infinite motion except the approved marquees, rotating badges and About Tool Orbit; loops pause offscreen with no manual controls, and all stop under reduced motion.
 - [ ] No motion sickness triggers: no large parallax on text, no continuous zoom.
 - [ ] ScrollTrigger pins release correctly and do not trap the page.
 - [ ] All GSAP contexts, triggers, Lenis, SplitText, observers, and RAF loops clean up.
@@ -147,6 +150,7 @@ Use an image diff or side-by-side view. Record any remaining differences and why
 ## 7. Content integrity
 
 - [ ] Only verified personal data is displayed.
+- [ ] Skills Web Development `DevTerminal` uses only confirmed capabilities from `src/data/skills.ts` (no invented commands, packages, metrics or output); Skills Visual Design `DesignSpecimen` uses only the truthful chapter copy/capabilities, `profile` name/role and real site tokens (no images, invented brands, monospace or new fonts); the Video Editing and AI Filmmaking Skills placeholder images remain untouched until the owner directs the next chapter.
 - [ ] No invented projects, clients, metrics, testimonials, awards, or dates.
 - [ ] Placeholder brands from references are not presented as real.
 - [ ] Every link has a real destination; no dead `href="#"`.

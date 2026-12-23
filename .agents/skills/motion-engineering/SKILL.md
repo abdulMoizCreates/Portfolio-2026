@@ -28,9 +28,9 @@ Three rules:
 
 - **Heading reveals only:** `src/lib/blurReveal.ts` uses SplitText `type: "words,chars"`; chars start blurred, slightly low and transparent, then sharpen into place. Used on Hero `h1`, section `h2`s, project card `h3`s and Contact subheadings. Never on body copy, nav, buttons, capability rows, notes or labels.
 - **No generic fade-ups:** copy, buttons, cards, stats, plates and list rows have no entrance tweens.
-- **CSS keyframes:** pausable marquees (`Marquee`) and rotating badges (`RotatingBadge`); mobile menu fade/slide.
-- **Scroll-driven GSAP:** plate image parallax (`yPercent -4 → 4`, `scale 1.1`/`1.14`, `scrub: true`) and About stat counters.
-- **Pointer motion:** Hero magnetic CTA pill; Skills plate and Projects cover pointer spotlight (CSS custom properties, no GSAP).
+- **CSS keyframes:** offscreen-paused marquees (`Marquee`), the 88s clockwise Tool Orbit (`ToolOrbit`) and rotating badges (`RotatingBadge`); no manual pause controls; mobile menu fade/slide.
+- **Scroll-driven GSAP:** plate image parallax for the two remaining photographic Skills plates (`yPercent -4 → 4`, `scale 1.1`, `scrub: true`), the Skills Web Development `DevTerminal` scrubbed typing timeline (`autoAlpha` chars + inline caret), the Skills Visual Design `DesignSpecimen` scrubbed serif-glyph kerning (`xPercent: 45 → 0`, `scrub: 0.35`), and About stat counters.
+- **Pointer motion:** Hero magnetic CTA pill; remaining Skills photographic plates and Projects covers pointer spotlight (CSS custom properties, no GSAP).
 - **No WebGL / R3F:** Three.js packages remain installed but unimported. Do not mount a canvas without approval.
 - **No pinning, no `ScrollTrigger.batch`.**
 
@@ -40,7 +40,7 @@ Three rules:
 - ScrollTrigger, SplitText (both in the installed GSAP package)
 - `@gsap/react` `useGSAP`
 - Lenis `1.3.30`
-- CSS modules for marquee/badge/menu keyframes
+- CSS modules for marquee/orbit/badge/menu keyframes
 - No second animation library
 
 Register once in `Client/src/lib/gsap.ts`:
@@ -177,13 +177,13 @@ Rules:
 
 | Scene | Motion and interaction |
 | --- | --- |
-| Hero | Load-triggered heading blur reveal (only load animation); magnetic “View my work” pill (`useMagnetic`, strength `0.3`, max `12px`, `quickTo` `0.45s`, fine pointer + no-preference only); static portrait in front of a static single curved ink horizon path covering its bottom fade (no card, no parallax, no animation, no extra shapes); pausable disciplines marquee (`band`, 36s); rotating badge spin. |
-| About | Heading blur reveal; tall main plate and overlapping detail plate scrub-parallax (`yPercent -4 → 4` at `scale 1.1` / `yPercent 4 → -4` at `scale 1.14`, `scrub: true`); stat counters count up once at `top 88%` (`1.25s`, `power2.out`), numeric values only, `∞` static, `aria-label` keeps final value and raw text restores on complete. |
-| Skills | Sticky four-chapter index on desktop (`≥ 900px`) with rAF-throttled scroll-spy (line `innerHeight * 0.42`), active underline + `aria-current="location"`, click anchors via Lenis; heading blur reveal per chapter; plate scrub-parallax; pointer spotlight via `--spot-x` / `--spot-y` and CSS opacity/mix-blend transition (non-touch pointers). |
+| Hero | Load-triggered heading blur reveal (only load animation); magnetic “View my work” pill (`useMagnetic`, strength `0.3`, max `12px`, `quickTo` `0.45s`, fine pointer + no-preference only); static portrait in front of a static single curved ink horizon path covering its bottom fade (no card, no parallax, no animation, no extra shapes); offscreen-paused disciplines marquee (`band`, 36s); rotating badge spin. |
+| About | Heading blur reveal; Tool Orbit — warm-ink monochrome halftone brain (tone-aware print screen baked into the WebP, single hairline ring at `38%` radius) with 14 upright counter-rotated monochrome logo medallions on an 88s clockwise CSS track, offscreen-paused and static upright under reduced motion, no manual pause control; stat counters count up once at `top 88%` (`1.25s`, `power2.out`), numeric values only, `∞` static, `aria-label` keeps final value and raw text restores on complete. |
+| Skills | Sticky four-chapter index on desktop (`≥ 900px`) with rAF-throttled scroll-spy (line `innerHeight * 0.42`), active underline + `aria-current="location"`, click anchors via Lenis; heading blur reveal per chapter; Web Development `DevTerminal` scrubbed typing (141 verified stack chars, inline caret, reversible, reduced-motion/no-JS static complete); Visual Design `DesignSpecimen` scrubbed serif-glyph kerning (`xPercent: 45 → 0` against the Inter `A`, `scrub: 0.35`, reversible, statically kerned under reduced motion/no-JS; all other pieces static); scrub-parallax on the remaining two photographic plates (Video Editing, AI Filmmaking); pointer spotlight via `--spot-x` / `--spot-y` and CSS opacity/mix-blend transition (non-touch pointers). |
 | Projects | Heading and card-title blur reveals only; straight landscape cards in flat grid (no entrance, tilt, rotation, overlap or rail); non-touch pointer spotlight on cover (`--spot-x` / `--spot-y`) and gentle `scale 1.04` zoom. |
-| Contact | Heading and subheading blur reveals; rotating dark badge (hidden `< 900px`); pausable film-still marquee (`film`, 46s, three stills duplicated, `loading="eager"`); no other entrances. |
-| Header & menu | rAF-throttled scroll listener sets `data-scrolled` past 24px and auto-hides the header (`data-hidden` → `translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`, `inert`, `pointer-events: none`) once `#hero` leaves the header line on downward scroll (`>= 4px` delta); reveals on upward scroll (`>= 4px` delta) or non-touch pointer within top `32px` (held over visible header, stays while focus inside/menu open); rAF scroll-spy on `[data-section]` (line 42% viewport, page bottom forces Contact, none active over Hero); mobile menu `320ms` fade/slide-in `cubic-bezier(0.22, 1, 0.36, 1)`, focus trap, Escape, focus return, body scroll lock, Lenis stop/start. |
-| Global primitives | `ScrollProgress`: fixed 3px oxblood bar, `--progress` scaled with `transform: scaleX`, rAF on scroll/resize. `Marquee`: duplicated groups translate `0 → -50%` `linear infinite` over `--marquee-duration`, pause toggle with `aria-pressed` + label swap, `IntersectionObserver` (`rootMargin: 160px 0px`) pauses offscreen. `RotatingBadge`: SVG text ring spins `26s linear infinite`. `ViewportAtmosphere`: static CSS-only edge-blur spans + radial ink vignette (no GSAP, no animation). |
+| Contact | Heading and subheading blur reveals; rotating dark badge (hidden `< 900px`); offscreen-paused film-still marquee (`film`, 46s, three stills duplicated, `loading="eager"`, no manual pause control); no other entrances. |
+| Header & menu | rAF-throttled scroll listener sets `data-scrolled` past 24px → translucent-white backdrop-blur bar (`rgb(255 255 255 / 0.78)`, `backdrop-filter: blur(22px) saturate(1.25)`, drop shadow `0 12px 32px rgb(23 20 18 / 0.12)`, no border/outline; transparent at top and while the menu is open; opaque `cream-200` with no blur under `prefers-reduced-transparency: reduce`) and auto-hides the header (`data-hidden` → `translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`, `inert`, `pointer-events: none`) once `#hero` leaves the header line on downward scroll (`>= 4px` delta); reveals on upward scroll (`>= 4px` delta) or non-touch pointer within top `32px` (held over visible header, stays while focus inside/menu open); rAF scroll-spy on `[data-section]` (line 42% viewport, page bottom forces Contact, none active over Hero); mobile menu `320ms` fade/slide-in `cubic-bezier(0.22, 1, 0.36, 1)`, focus trap, Escape, focus return, body scroll lock, Lenis stop/start. |
+| Global primitives | `ScrollProgress`: fixed 3px oxblood bar, `--progress` scaled with `transform: scaleX`, rAF on scroll/resize. `Marquee`: duplicated groups translate `0 → -50%` `linear infinite` over `--marquee-duration`, `IntersectionObserver` (`rootMargin: 160px 0px`) pauses offscreen, no manual controls. `ToolOrbit`: 88s clockwise track, upright counter-rotating medallions, same `IntersectionObserver` offscreen pause, no manual controls, static upright under reduced motion. `RotatingBadge`: SVG text ring spins `26s linear infinite`. `ViewportAtmosphere`: static CSS-only edge-blur spans + radial ink vignette (no GSAP, no animation). |
 
 One motion idea per section; do not add a second competing effect.
 
@@ -224,8 +224,10 @@ gsap.fromTo(
 ```
 
 - Parallax images live inside `overflow: hidden` rounded figures, scaled up to avoid exposed edges.
+- **DevTerminal typing (`components/artifacts/DevTerminal.tsx`)**: single scrubbed timeline (`scrub: 0.35`) inside `gsap.matchMedia()` with conditions `reduceMotion: "(prefers-reduced-motion: reduce)"`, `desktop: "(min-width: 900px)"`, `mobile: "(max-width: 899.98px)"` (the conditions form re-inits on breakpoint changes and avoids the 899–900px gap). Desktop `start: "top 85%", end: "top 22%"`; mobile `start: "top 88%", end: "bottom 66%"`. Pre-render all 141 chars so layout is final from first paint; hide with `autoAlpha: 0`; reveal each via `timeline.set(char, { autoAlpha: 1 }, time)` at `0.055s` steps, starting `0.05s`, with pauses `+0.26s` at command line ends, `+0.08s` at intermediate output lines, `+0.36s` at final output, and a `0.08s` trailing hold. Caret: absolute span in the relative body; binary-search cached char times for the last active char and position at `translate3d(charRect.right - bodyRect.left + 1px, charRect.top - bodyRect.top - charRect.height * 0.06, 0)` with height `charRect.height * 1.12`; update in `onUpdate` and `onRefresh` (resize). Reduced motion must return before hiding chars and CSS sets caret `display: none`; SSR/no-JS shows the complete transcript with caret CSS `opacity: 0`. Accessible as one `figure role="img"` with descriptive `aria-label`; inner window `aria-hidden`, no focusables. Only use truthful capabilities from `src/data/skills.ts`; never invent terminal commands/packages/metrics.
+- **DesignSpecimen kerning (`components/artifacts/DesignSpecimen.tsx`)**: one `gsap.fromTo(serifGlyph, { xPercent: 45 }, { xPercent: 0, ease: "none", scrollTrigger: { trigger: root, start: "top 84%", end: "top 36%", scrub: 0.35 } })` inside `useGSAP` + `gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", ...)`; return `mm.revert()` from the `useGSAP` callback. Only the Instrument Serif italic `a` (`[data-design-glyph="serif"]`) moves into its final overlap against the Inter `A`; every other piece (poster card/back card, identity card, palette, wireframe) is static. Reduced motion/no-JS never creates the tween and leaves the serif glyph at its natural final position (no inline transform). Accessible as one `figure role="img"` with descriptive `aria-label`; inner board `aria-hidden`, zero focusables. Never add extra animated pieces, images, SVG, canvas, monospace or new fonts to this artifact.
 - No pinned sections and no `ScrollTrigger.batch` in the current direction. If a future approved scene genuinely needs pinning, pin a dedicated desktop-only stage via `matchMedia`, kill it in cleanup, and never pin the whole page.
-- Do not animate `top`, `left`, `width`, `height`, `margin`, `box-shadow`, or `filter: blur()` on large surfaces.
+- Do not animate `top`, `left`, `width`, `height`, `margin`, `box-shadow`, or `filter: blur()` on large surfaces (the fixed header's 260ms glass background/shadow state change is the sole approved exception; `backdrop-filter` itself is never transitioned).
 - `ScrollTrigger.refresh()` runs once after fonts are ready; matchMedia handles breakpoint re-inits.
 
 ## Reduced motion
@@ -235,12 +237,14 @@ The reduced-motion experience is a designed static state, not a broken page. Whe
 - No Lenis; native scrolling and instant anchors honouring `scroll-margin-top`.
 - No heading splitting (zero `.split-char` nodes); headings are plain visible text.
 - No ScrollTrigger tweens: no parallax, no counters (final stat values render immediately), no reveal animation.
+- No terminal typing or specimen kerning: `DevTerminal` renders the complete 141-character transcript statically; the caret is `display: none`; no chars hidden or measured (no-JS shows full transcript with caret `opacity: 0`). `DesignSpecimen` renders the serif `a` statically kerned at its final overlap (`xPercent` 0, no inline transform; no-JS same).
 - No magnetic pill; no pointer spotlight dependence.
-- No marquee animation: single wrapped static group, second copy `display: none`, toggle `display: none`, viewport `overflow: visible`.
+- No marquee animation: single wrapped static group, second copy `display: none`, viewport `overflow: visible`.
+- No tool orbit animation: track and counter-rotation stop, the 14 medallions rest upright at evenly spaced angles; the brain and hairline ring remain visible.
 - No rotating badge spin: rings are static.
 - No pinning or WebGL canvas.
 - Static viewport atmosphere (edge blur + vignette) remains visible with no animation; under `prefers-reduced-transparency: reduce` the edge blur hides and the vignette softens to `opacity: 0.6`. Never give atmosphere layers motion/transitions.
-- Short CSS state feedback still works (header, nav underline, menu open/close, hovers; skip link focus). Header hide/reveal snaps instantly (no slide) while all scroll/pointer/focus triggers still work. `globals.css` forces `animation-duration: 0.01ms`, `animation-iteration-count: 1`, `transition-duration: 0.01ms`, `scroll-behavior: auto`.
+- Short CSS state feedback still works (header glass/shadow state, nav underline, menu open/close, hovers; skip link focus). Header hide/reveal snaps instantly (no slide) while all scroll/pointer/focus triggers still work. `globals.css` forces `animation-duration: 0.01ms`, `animation-iteration-count: 1`, `transition-duration: 0.01ms`, `scroll-behavior: auto`.
 - Page remains visually complete at every breakpoint.
 
 Test with Playwright:
@@ -249,7 +253,7 @@ Test with Playwright:
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
 ```
 
-Assert static `animationName === "none"` on marquee track and badge ring, zero `.split-char` nodes, final heading visible, hidden marquee toggle, visible static layout, no horizontal overflow and zero console errors.
+Assert static `animationName === "none"` on marquee track, badge rings and orbit track/tokens, zero `.split-char` nodes, final heading visible, all 141 `DevTerminal` chars visible with caret `display: none`, `DesignSpecimen` serif glyph statically kerned with no inline transform, no pause/play controls present, visible static layout, no horizontal overflow and zero console errors.
 
 ## Cleanup checklist
 
@@ -257,8 +261,10 @@ Assert static `animationName === "none"` on marquee track and badge ring, zero `
 - [ ] ScrollTrigger instances created inside `useGSAP`/matchMedia context are killed.
 - [ ] Lenis destroyed and ticker callback removed; `lenisRef` cleared.
 - [ ] SplitText reverted; no leftover inline `filter`/`transform`/`opacity` on split chars.
+- [ ] `DevTerminal` matchMedia/timeline reverted; no leftover inline `opacity`/`transform`/`height` on `[data-terminal-caret]`.
+- [ ] `DesignSpecimen` matchMedia/timeline reverted; no leftover inline `transform` on `[data-design-glyph="serif"]`; no extra ScrollTriggers after resize/strict-mode double effects.
 - [ ] rAF loops/listeners for header scroll/hide/reveal, header spy, Skills chapter spy and ScrollProgress removed and pending frames cancelled; header `pointermove`/`pointerleave`/`blur` listeners removed.
-- [ ] Marquee `IntersectionObserver` disconnected.
+- [ ] Marquee and ToolOrbit `IntersectionObserver`s disconnected.
 - [ ] Mobile menu restores body overflow, restarts Lenis and returns focus to trigger; Escape and Tab trap intact.
 - [ ] Magnetic listeners (`pointermove`, `pointerleave`, `blur`) removed and tweens killed.
 - [ ] No WebGL resources exist in the current direction; if ever approved, dispose renderer/geometries/materials/textures.
@@ -268,11 +274,11 @@ Assert static `animationName === "none"` on marquee track and badge ring, zero `
 
 - Animate `transform`, `opacity`, and short-lived char `filter: blur()` only; blur runs on small heading chars and clears via `clearProps` after completion.
 - `will-change: transform` only on marquee tracks and the scroll progress bar; avoid persistent `will-change` on sections/plates.
-- Marquees pause offscreen via `IntersectionObserver` and with their explicit control; badges and marquees have no JS ticker beyond GSAP/Lenis single ticker.
+- Marquees and the Tool Orbit pause offscreen via `IntersectionObserver` (no manual controls); badges, marquees and orbit have no JS ticker beyond GSAP/Lenis single ticker.
 - Pointer handlers are passive `quickTo` calls or simple CSS custom property writes; no layout reads in loops.
 - Keep motion JS under ~150KB gzipped (GSAP + Lenis + React glue). No Three.js/Drei chunk is loaded.
 - Test with 4× CPU throttling in Chrome DevTools and a mid-range mobile profile; target 60fps on a standard laptop.
-- No infinite motion except the two marquees and two rotating badges; all stop under reduced motion and marquees pause offscreen/by control.
+- No infinite motion except the two marquees, the About Tool Orbit and two rotating badges; all stop under reduced motion and the loops pause offscreen.
 
 ## Anti-patterns
 
@@ -280,11 +286,11 @@ Reject:
 
 - Generic fade-up/slide-up entrances on every section; any entrance on body copy, buttons, stat rows, notes, cards or plates (headings only).
 - Clip-path wipes, scale-settle or rotation entrances on media plates/cards.
-- Letter-by-letter animation on body copy, navigation, labels or buttons; heading chars animate only via the blur-sharpen focus reveal.
+- Letter-by-letter animation on body copy, navigation, labels or buttons; heading chars animate only via the blur-sharpen focus reveal (approved artifact exceptions: `DevTerminal` types its verified stack keywords inside the terminal and `DesignSpecimen` kerns its single serif specimen glyph inside the `Aa` poster).
 - Scroll-hijacking the whole page; pinned sections; `ScrollTrigger.batch`.
 - `back`/`elastic`/`bounce` eases or spring overshoot.
-- Infinite floating objects, decorative loops, orbit lines or unapproved marquee content.
-- Marquees without a pause control, offscreen pause or reduced-motion static state.
+- Infinite floating objects, decorative loops, unapproved orbit lines (the single About orbit ring is the approved exception) or unapproved marquee content.
+- Marquees or the Tool Orbit without offscreen pause or a reduced-motion static state; adding manual pause/play controls (removed by owner request).
 - Parallax on body text; hover effects that move layout; tilted or overlapping project cards.
 - Animations that replay on scroll up; hidden content awaiting JS.
 - Adding a second animation library, or adding Three.js/R3F/WebGL without owner approval.
@@ -295,10 +301,11 @@ Reject:
 - [ ] Headings only split/animate; copy, buttons, cards, stats and plates are present immediately.
 - [ ] Split headings start soft/low/transparent and settle sharp/in place/opaque; `aria-label` matches text; no leftover inline styles.
 - [ ] Reveals/counters use `once: true`; no duplicate triggers after resize or strict-mode double effects.
-- [ ] Marquees pause via control and offscreen; badges/marquees static under reduced motion.
+- [ ] Marquees and Tool Orbit pause offscreen with no manual pause controls; badges/marquees/orbit static under reduced motion.
+- [ ] `DesignSpecimen` kerns only its serif glyph on scroll and is statically kerned with zero inline transforms under reduced motion/no-JS; all other pieces stay static.
 - [ ] Reduced motion renders complete page with zero split chars, static counters/stats, no overflow and no console errors.
 - [ ] Focus, Escape, focus trap/return and scroll lock unaffected by motion.
-- [ ] Header auto-hides only after Hero on downward scroll and returns on scroll up or near-top pointer; hidden state is inert/click-through; stays visible while focused/menu open; snaps under reduced motion.
+- [ ] Header auto-hides only after Hero on downward scroll and returns on scroll up or near-top pointer; hidden state is inert/click-through; stays visible while focused/menu open; snaps under reduced motion. Scrolled header shows translucent-white `rgb(255 255 255 / 0.78)` + `blur(22px) saturate(1.25)` + drop shadow `0 12px 32px rgb(23 20 18 / 0.12)` with no border/outline; transparent at top and while the menu is open; opaque `cream-200` with no blur under reduced transparency.
 - [ ] No horizontal overflow at 320, 360, 390, 768, 1024, 1280, 1440, 1672, 1920, 2560 (plus 844×390 and tall desktops).
 - [ ] No WebGL canvas / Three.js chunk loaded; `pin-spacer` count is zero.
 - [ ] The site still feels premium with animations disabled.

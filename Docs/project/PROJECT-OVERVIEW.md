@@ -43,8 +43,8 @@ The site is structured like a short editorial film. Each section is a **scene** 
 Working chapter order (current implementation):
 
 1. **Hero — The introduction.** Oversized mixed name, full-colour cutout portrait with a single curved `ink-950` horizon path rising from lower-left to right behind its lower-right covering the entire bottom fade and flowing into the marquee (no container card), rotating badge, positioning, and a full-bleed disciplines marquee.
-2. **About — The mind.** Editorial statement, personal story, a monochrome halftone brain orbited by upright monochrome tool-logo medallions in a single hairline ring (pausable, static under reduced motion), and verified stats.
-3. **Skills — The craft.** Four chapters: Web Development, Visual Design, Video Editing, AI Filmmaking, each with its own composition and straight photographic plate under a sticky chapter index.
+2. **About — The mind.** Editorial statement, personal story, a monochrome halftone brain orbited by upright monochrome tool-logo medallions in a single hairline ring (88s clockwise orbit, offscreen-paused, static under reduced motion), and verified stats.
+3. **Skills — The craft.** Four chapters: Web Development, Visual Design, Video Editing, AI Filmmaking, each with its own composition under a sticky chapter index. Web Development pairs copy with a warm-ink terminal window (`ink-950`) whose verified stack keywords type in on scroll; Visual Design pairs copy with a code-built cream `DesignSpecimen` board (oversized `Aa` type poster, `ink-950` AM identity card, five site-token swatches, desktop + phone wireframe) whose serif `a` kerns into the Inter `A` on scroll; the remaining two chapters (Video Editing, AI Filmmaking) pair copy with straight graded colour plates.
 4. **Projects — The proof.** Straight landscape cards in a flat grid of real work; project links pending owner-supplied URLs.
 5. **Experience — The path.** Omitted unless confirmed content supports it; verified education/training would fold into About.
 6. **Contact / Footer — The invitation.** A dark ink closing statement with real contact actions, film-still marquee and a calm bottom bar.
@@ -55,7 +55,7 @@ The visual story moves from **cream paper to warm photography to dark ink**:
 
 - Hero: cream paper, oversized ink type, a single curved `ink-950` horizon sweep rising from lower-left to right behind the full-colour cutout portrait's lower-right, covering its whole bottom fade on ink and flowing into the marquee.
 - Across every chapter, a static viewport atmosphere — soft peripheral edge blur under fixed chrome plus a warm ink radial vignette — acts like a lens frame, giving depth at the screen perimeter while keeping type crisp in the reading area.
-- About: essayistic type paired with a warm-ink halftone brain and a slow orbit of monochrome tool-logo medallions; Skills: essayistic type paired with graded colour photography that warms on interaction.
+- About: essayistic type paired with a warm-ink halftone brain and a slow orbit of monochrome tool-logo medallions; Skills: essayistic type paired with a warm-ink terminal artifact (`DevTerminal`) for Web Development, a straight cream type/palette/wireframe specimen board (`DesignSpecimen`) for Visual Design, and graded colour photography (that warms on interaction) for Video Editing and AI Filmmaking.
 - Projects: the work itself in a calm, straight editorial grid.
 - Contact: full dark ink panel, cream type, oxblood/cream badge and a moving film strip.
 
@@ -101,7 +101,7 @@ Most developer portfolios use the same recipe: dark hero, gradient blob, project
 - **Typographic scale contrast** — massive grotesque words against intimate italic serif phrases.
 - **Colour photography and restrained ornament** — full-colour portrait on oxblood, warm-ink halftone About brain, graded scene plates, a single hairline tool orbit ring, rotating typographic badges, disciplined marquees. No decorative glass panels (the scrolled header's frosted-white bar is the sole owner-approved glass surface), extra orbiting lines or chrome artifacts.
 - **Section-specific staging** — each scene has a different spatial logic, while type, colour and motion language stay coherent.
-- **Motion as editing** — heading-only blur-focus reveals, a slow pausable tool orbit, parallax plates, a sticky chapter index, pausable marquees and pointer spotlight craft; no generic fade-up soup.
+- **Motion as editing** — heading-only blur-focus reveals, a slow offscreen-paused tool orbit, parallax plates, a sticky chapter index, offscreen-paused marquees and pointer spotlight craft; no generic fade-up soup.
 - **No WebGL in the current direction** — everything is built with DOM/CSS/SVG through one GSAP + Lenis stack for performance and accessibility.
 
 The result should feel like a portfolio that could belong to a small, taste-driven studio — except it belongs to one person.

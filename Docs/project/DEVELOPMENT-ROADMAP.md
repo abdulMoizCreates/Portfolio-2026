@@ -1,6 +1,6 @@
 # Development Roadmap — Portfolio 2026
 
-**Status:** Editorial implementation and creative/motion pass complete across Hero, About, Skills, Projects and Contact; About redesigned to the owner-directed halftone brain + tool orbit (22 December 2026); responsive/keyboard/reduced-motion/motion QA verified. Remaining blockers are owner-supplied content (project links, contact email, social URLs, location/timezone, confirmed timeline/stats, project names, extra “Others” tool names) plus launch hardening (Lighthouse/axe, zoom/reflow, favicon/OG).  
+**Status:** Editorial implementation and creative/motion pass complete across Hero, About, Skills, Projects and Contact; About redesigned to the owner-directed halftone brain + tool orbit (22 December 2026); Skills Web Development placeholder replaced with the code-built scroll-typing `DevTerminal` and Visual Design placeholder replaced with the code-built `DesignSpecimen` type/palette/wireframe board (23 December 2026); responsive/keyboard/reduced-motion/motion QA verified. Remaining blockers are owner-supplied content (project links, contact email, social URLs, location/timezone, confirmed timeline/stats, project names, extra “Others” tool names, remaining Video Editing + AI Filmmaking Skills graphics/direction) plus launch hardening (Lighthouse/axe, zoom/reflow, favicon/OG).  
 **Rule:** Finish and verify one phase before starting the next. Never accumulate broken states.
 
 ---
@@ -108,15 +108,22 @@
 
 ## Phase 6 — Skills (four chapters)
 
-**Status: Complete**
+**Status: Complete (Dev terminal + Design specimen built; Video Editing + AI Filmmaking plates remain pending owner graphics/direction)**
 
 - [x] Four alternating chapters (Web Development, Visual Design, Video Editing, AI Filmmaking) built from `src/data/skills.ts`.
 - [x] Four-column chapter index: sticky below header at ≥ 900px with cream backdrop; static in-flow row on mobile.
 - [x] Active chapter scroll-spy (rAF scroll listener) + `aria-current="location"` + oxblood underline; anchor scrolling honours `scroll-margin-top` beneath header and sticky index.
 - [x] Heading-only blur reveal per chapter; body/capability rows render immediately.
-- [x] One straight landscape plate per chapter with scrubbed parallax + pointer spotlight + hover colour warmth.
-- [x] Reduced motion: static plates/index, no split chars.
-- [x] No WebGL canvas, chrome ring, glass slabs, code windows or floating tiles in the current direction.
+- [x] Web Development placeholder plate replaced with code-built `DevTerminal` (owner request): rounded `ink-950` terminal (`figure role="img"` + descriptive `aria-label`), truthful verified stack only (Frontend / Backend / API & Systems), 141 system-monospace chars typed on scroll (`scrub: 0.35`) with an inline caret tracking the active char; complete static transcript without caret under reduced motion and no-JS; no manual controls.
+- [x] Visual Design placeholder plate replaced with code-built `DesignSpecimen` (owner follow-up “now move on to the design subsection”): straight rounded `cream-300` specimen board (`figure role="img"` + descriptive `aria-label`) holding an oversized `Aa` type poster (Inter 800 + Instrument Serif italic, `cream-50` card over `oxblood-800` back card, crop marks, caption “Inter / Instrument Serif”), `ink-950` identity card (`AmMonogram`, Abdul Moiz, Creative Technologist), `cream-50` palette card of five real site tokens (ink, grey, sand, cream, oxblood), and desktop + phone UI wireframe strip; one scrubbed ScrollTrigger timeline kerns the serif `a` (`xPercent 45 → 0`, `scrub: 0.35`) into its final overlap against the Inter `A` and reverses on scroll back; all other pieces static; statically kerned under reduced motion/no-JS; no image, SVG, canvas, monospace or new font.
+- [x] One straight landscape plate per remaining photographic chapter (Video Editing, AI Filmmaking) with scrubbed parallax + pointer spotlight + hover colour warmth; `visual-lily.webp` and `ai-still-city.webp` remain unreferenced in `public/assets/scenes/`.
+- [x] Reduced motion: static plates/index, no split chars, terminal fully typed without caret, specimen pair statically kerned.
+- [x] No WebGL canvas, chrome ring, glass slabs, floating tiles or tilted/floating code windows in the current direction (the terminal is straight, rounded and seated in the normal Skills grid; the specimen board is straight and seated).
+- [x] QA (23 Dec 2026): `DesignSpecimen` 1553 passed / 0 failed across 12 viewports (320–2560) + reduced-motion/no-JS states, 38 / 0 dynamic wheel/resize/reduced-motion tests; `DevTerminal` regression 1183 / 0 (updated for two remaining plates) + 26 / 0 dynamic; `qa-no-toggle` ALL PASSED, header QA 256 / 0, atmosphere QA 1010 / 0 on the production build.
+
+**Remaining work**
+
+- Owner review of the Web Development `DevTerminal` and Visual Design `DesignSpecimen`; do not start Video Editing or AI Filmmaking replacements until the owner directs the next one (owner-supplied graphics/direction).
 
 **Acceptance criteria**
 
@@ -126,7 +133,7 @@
 
 **Blockers**
 
-- Confirmation of skill copy, tool lists and chapter imagery licensing before public launch.
+- Confirmation of skill copy, tool lists and chapter imagery/graphics licensing before public launch; owner-supplied graphics or direction for the remaining two Skills plates (Video Editing, AI Filmmaking).
 
 ---
 
@@ -172,7 +179,7 @@
 - [x] Full-bleed dark ink closing panel (`footer#contact`) with rotating dark badge, display headline blur reveal, subheading blur reveals.
 - [x] Supporting sentence + Explore navigation column + Connect social column.
 - [x] Pending socials rendered as disabled circular buttons with accessible “link coming soon” names; honest note; no dead links.
-- [x] Full-width pausable film-still marquee (three graded city stills, 46s loop, static single wrapped row under reduced motion).
+- [x] Full-width offscreen-paused film-still marquee (three graded city stills, 46s loop, no manual pause control, static single wrapped row under reduced motion).
 - [x] Hairline bottom bar with copyright, footer line and circular 44px back-to-top button.
 - [x] Reduced-motion and mobile states verified.
 
@@ -194,7 +201,7 @@
 
 - [x] Replace repetitive per-element entrances with heading-only SplitText blur-focus reveal (`blurRevealHeading`).
 - [x] Remove copy/button/card/stat/plate entrance tweens and clip-path wipes; keep content readable immediately.
-- [x] Add global scroll progress bar, Hero marquee/magnetic CTA, About parallax/counters, Skills sticky index/spotlight, Projects spotlight, Contact film marquee/badges; remove awkward Hero pointer parallax.
+- [x] Add global scroll progress bar, Hero marquee/magnetic CTA, About parallax/counters, Skills sticky index/spotlight, Projects spotlight, Contact film marquee/badges; remove awkward Hero pointer parallax. (Skills Web Development `DevTerminal` scrubbed typing and Visual Design `DesignSpecimen` serif-glyph kerning scrub added 23 Dec 2026.)
 - [x] Typography refinement: replace Playfair with Instrument Serif italic; enlarge Inter emphasis words per section so sans > serif; larger card titles/stat values.
 - [x] `prefers-reduced-motion` final states everywhere; marquee offscreen pause; badge static.
 - [x] Cleanup verified: splits reverted, triggers scoped, listeners/observers disposed, no leftover inline filter/transform/opacity on heading chars.
@@ -219,13 +226,13 @@ Verified 18 December 2026:
 - [x] Skip link is first in tab order, visible on focus, navigates to `#main-content`.
 - [x] Keyboard focus ring visible (2px oxblood/cream, 3px offset).
 - [x] Mobile menu: opens focusing first link, locks body scroll, traps Tab/Shift+Tab, closes on Escape and restores focus to trigger, link click closes menu and scrolls to section below header.
-- [x] Header auto-hide (21 Dec 2026): tucks above the viewport after Hero on downward scroll; reveals on upward scroll or pointer within top 32px; stays visible while focus is inside or menu is open; hidden state is `inert`/click-through; snaps under reduced motion; scrolled state shows the translucent-white backdrop-blur bar with hairline (`rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`), transparent at top/with menu open, opaque `cream-200` fallback under reduced transparency — header QA 256 passed, 0 failed (22 Dec 2026).
+- [x] Header auto-hide (21 Dec 2026): tucks above the viewport after Hero on downward scroll; reveals on upward scroll or pointer within top 32px; stays visible while focus is inside or menu is open; hidden state is `inert`/click-through; snaps under reduced motion; scrolled state shows the translucent-white backdrop-blur bar with soft drop shadow and no outline (`rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`, `0 12px 32px rgb(23 20 18 / 0.12)`), transparent at top/with menu open, opaque `cream-200` fallback under reduced transparency — header QA 256 passed, 0 failed (22 Dec 2026).
 - [x] Split headings: `aria-label` matches rendered text; zero split chars under reduced motion.
 - [x] Stat counters: final value in `aria-label`; final values immediate under reduced motion.
 - [x] Marquees: offscreen pause works; reduced motion static with no manual controls.
 - [x] No dead links; disabled controls skipped in tab order; all buttons named; all images have alt attributes.
 - [x] Interactive circular controls are 44×44px (menu trigger, socials, back-to-top).
-- [x] Tested at 390, 768, 1440, 1672 with visual review of screenshots.
+- [x] Tested at 390, 768, 1440, 1672 with visual review of screenshots; Skills `DesignSpecimen` visual review at 1440/1024/768/390/320 + reduced-motion/no-JS captures (23 Dec 2026).
 
 Remaining launch-hardening checks:
 
@@ -265,7 +272,7 @@ Remaining launch-hardening checks:
 3 Foundation            ✔ complete
 4 Hero                  ✔ complete
 5 About                 ✔ complete (content confirmation pending)
-6 Skills (4 chapters)   ✔ complete
+6 Skills (4 chapters)   ✔ complete for current direction (Dev terminal + Design specimen built; Video Editing/AI Filmmaking plates await owner direction)
 7 Projects              ✔ implemented — links/final content pending owner
 8 Experience            ○ optional / blocked on content (omitted)
 9 Contact / Footer      ✔ implemented — email/socials pending owner

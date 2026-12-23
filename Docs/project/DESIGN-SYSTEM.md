@@ -1,6 +1,6 @@
 # Design System — Portfolio 2026
 
-**Status:** Canonical. Reflects the implemented editorial direction (updated 22 December 2026).  
+**Status:** Canonical. Reflects the implemented editorial direction (updated 23 December 2026).  
 **Sources:** `Docs/UI-images/` (section references) and `Docs/Inspirations/` (editorial art direction).  
 **Implementation home:** `Client/src/app/globals.css` (tokens, shared classes), CSS Modules per section.
 
@@ -85,7 +85,7 @@
   - Masks are linear gradients from `#000` at the edge to transparent, mirrored per edge: wide skirt `0.76 @ 34% → 0.28 @ 70%`; core `0.84 @ 42%` (top/bottom) and `0.82 @ 44%` (sides). The wide skirt's outer tail fades quickly so body copy in the gutter stays crisp, while full-bleed art, the hero marquee edge and content crossing the viewport edge pick up a soft cinematic falloff; the wide skirt + core stack creates a progressive depth-of-field gradient.
 - **Vignette (`.vignette`, fixed, `z-index: 82`):** warm ink radial falloff above sections, header and menu, below `ScrollProgress` (`86`), grain (`90`) and skip link (`200`): `radial-gradient(ellipse farthest-corner at 50% 46%, transparent 33%, rgb(23 20 18 / 0.05) 56%, rgb(23 20 18 / 0.12) 78%, rgb(18 16 16 / 0.235) 100%)`. Deepened again toward the centre and corners; photographic ink-only falloff — no extra hues.
 - **Preferences:** static (no animation or transitions). Under `prefers-reduced-transparency: reduce`, `.edgeBlur` is `display: none` and the vignette softens to `opacity: 0.6`; under `prefers-reduced-motion: reduce`, both remain visible and static.
-- **Glass rule:** `backdrop-filter` is used by the transparent viewport edge blur and the owner-approved scrolled header bar (`rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`, hairline border). Do not reuse backdrop blur to build any other glass panels or tiles. Under `prefers-reduced-transparency: reduce`, the edge blur hides, the vignette softens, and the scrolled header falls back to opaque `cream-200` with no blur.
+- **Glass rule:** `backdrop-filter` is used by the transparent viewport edge blur and the owner-approved scrolled header bar (`rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`, drop shadow `0 12px 32px rgb(23 20 18 / 0.12)`, no border/outline). Do not reuse backdrop blur to build any other glass panels or tiles. Under `prefers-reduced-transparency: reduce`, the edge blur hides, the vignette softens, and the scrolled header falls back to opaque `cream-200` with no blur.
 
 ---
 
@@ -95,7 +95,7 @@
 
 - **Inter** — everything structural: oversized display emphasis words, section headings, navigation, body, buttons, metadata. Weights 400–800. CSS variable `--font-inter`.
 - **Instrument Serif** — italic expressive support only: lead-in phrases, supporting headline lines, monogram, chapter numerals, project indexes, one menu link. Weight 400. CSS variable `--font-editorial` (mapped to Tailwind's `--font-serif`).
-- No third display family. System monospace only inside code-style artifacts (none currently shipped).
+- No third display family. System monospace only inside code/terminal artifacts (currently the Skills Web Development terminal, `DevTerminal`); the Visual Design `DesignSpecimen` uses Inter + Instrument Serif only. No new font dependency.
 
 ### Emphasis rule (core to the direction)
 
@@ -156,7 +156,7 @@ Examples in the live page:
 | --- | --- |
 | **Hero** | Full-height two-column split: serif “I am” + oversized two-line name + intro + outlined CTA/text link on the left; enlarged full-colour cutout portrait on the right standing directly on the cream canvas, backed by a single `ink-950` curved horizon sweep (one quadratic path entering from the lower-left and rising to the right) behind its lower-right; the ink covers the portrait's entire bottom fade and flows into the ink disciplines marquee at the bottom edge (rotating badge anchored at its bottom-left). No container card and no pointer parallax. A full-bleed ink disciplines marquee (Web Development · Visual Design · Video Editing · AI Filmmaking · Creative Technologist) closes the viewport. Stacks on mobile as name → copy → portrait, with the marquee below. |
 | **About** | Split spread: serif lead, two-line mixed headline, body and 3-stat row on the left; right holds the Tool Orbit — an owner-supplied warm-ink monochrome halftone brain with a tone-aware halftone print screen baked into the image inside a single hairline circle (`38%` radius), orbited by 14 upright monochrome logo medallions (single-colour ink marks in circular cream halos) that counter-rotate against an 88s clockwise track. No manual pause control; no glass, cards or gradients. On phones ≤ 639px the orbit stage runs full-bleed between padded copy and stats. |
-| **Skills** | A four-column chapter index (01–04; sticky below the header on desktop, static on mobile) heads four alternating chapters (copy left / plate right, then reversed). Each has serif lead + bold focus word, body, and a three-row capability list (bold Inter title + muted detail). One straight landscape plate per chapter with pointer spotlight and hover colour warmth. |
+| **Skills** | A four-column chapter index (01–04; sticky below the header on desktop, static on mobile) heads four alternating chapters (copy left / visual right, then reversed). Each has serif lead + bold focus word, body, and a three-row capability list (bold Inter title + muted detail). Web Development uses a straight rounded `ink-950` terminal window (`DevTerminal`, 5:4 desktop, 16:10 ≤ 899px, auto height ≤ 639px) whose system-monospace transcript types in on scroll (cream keywords, oxblood-tinted `$` prompt, warm title dots, inline caret). Visual Design uses a straight code-built `DesignSpecimen` board (`cream-300` frame, 5:4 desktop, 4:3 640–899px, auto height ≤ 639px): oversized `Aa` type poster (`cream-50` card with `oxblood-800` back card), `ink-950` AM identity card, `cream-50` palette card of five real site tokens, and a desktop + phone wireframe strip; the Instrument Serif `a` kerns into the Inter `A` on a scrubbed timeline. The other two chapters keep one straight landscape colour plate each (Video Editing, AI Filmmaking) with pointer spotlight and hover colour warmth. |
 | **Projects** | Intro stack: serif “My” + bold “Projects”, supporting sentence below, then three straight 16:10 landscape cards in a flat grid with index numeral, title, subtitle, summary and one meta line. A single “Project links are coming soon.” note closes the section while destinations are pending. |
 | **Contact** | Full-bleed dark ink closing panel: rotating dark badge at top-right, two-line display headline (serif “Let's Create Something” + bold sans “Extraordinary.”), supporting sentence, Explore and Connect columns, a full-width slow film-still marquee (three graded city stills) and a hairline bottom bar with circular back-to-top control. On very narrow phones the serif line may wrap naturally. |
 
@@ -165,7 +165,7 @@ Examples in the live page:
 - Every section has a distinct composition; no repeated card grid or floating-object arrangement.
 - Project cards stay straight — never tilt, rotate or overlap.
 - Show whitespace; do not fill empty space with decorative cards.
-- On tablet (≤ 899px) Skills stacks copy then plate; the chapter index becomes a static in-flow row. Projects becomes two columns with the third card full-width, then one column ≤ 639px.
+- On tablet (≤ 899px) Skills stacks copy then artifact/plate; the chapter index becomes a static in-flow row. Projects becomes two columns with the third card full-width, then one column ≤ 639px.
 
 ---
 
@@ -188,7 +188,7 @@ Examples in the live page:
 ### Shape rule
 
 - **No square-shaped containers with sharp borders.**
-- Media plates and project covers: `border-radius: var(--radius-media)` (12px) with `overflow: hidden`.
+- Media plates, project covers and the `DesignSpecimen` frame: `border-radius: var(--radius-media)` (12px) with `overflow: hidden`; inner specimen cards use 10px radius.
 - Icon controls (social buttons, menu trigger): circular (`border-radius: 50%`).
 - Buttons (`.btn`): `border-radius: var(--radius-button)` (10px), transparent fill, 1px ink-mix border; hover shifts border/text to oxblood with a 7% oxblood tint.
 - Skip link: `border-radius: 999px`.
@@ -196,16 +196,25 @@ Examples in the live page:
 
 ### Navigation
 
-- Fixed header; transparent over the hero. Once scrolled past `24px`, it becomes a translucent-white frosted bar (`background: rgb(255 255 255 / 0.78)`, `-webkit-backdrop-filter` / `backdrop-filter: blur(22px) saturate(1.25)`, bottom hairline) so scrolling content is blurred beneath the nav and cannot visually collide with its links. While the mobile menu is open (`data-menu-open="true"`), the header returns to transparent with no blur; under `prefers-reduced-transparency: reduce`, the scrolled header falls back to opaque `cream-200` with no blur. After leaving the Hero on downward scroll it tucks above the viewport (`translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`) and returns on upward scroll or when a pointer enters the top `32px` zone; it also stays visible while the pointer is over the visible header, keyboard focus is inside it, or the mobile menu is open. Hidden state is `inert` + `pointer-events: none`; deep links/reloads mid-page start visible until the next downward scroll.
+- Fixed header; transparent over the hero. Once scrolled past `24px`, it becomes a translucent-white frosted bar (`background: rgb(255 255 255 / 0.78)`, `-webkit-backdrop-filter` / `backdrop-filter: blur(22px) saturate(1.25)`, soft drop shadow `0 12px 32px rgb(23 20 18 / 0.12)`, no border/outline) so scrolling content is blurred beneath the nav and cannot visually collide with its links; the shadow (no outline) provides the separation edge. While the mobile menu is open (`data-menu-open="true"`), the header returns to transparent with no blur; under `prefers-reduced-transparency: reduce`, the scrolled header falls back to opaque `cream-200` with no blur. After leaving the Hero on downward scroll it tucks above the viewport (`translateY(calc(-100% - 2px))`, `380ms cubic-bezier(0.22, 1, 0.36, 1)`) and returns on upward scroll or when a pointer enters the top `32px` zone; it also stays visible while the pointer is over the visible header, keyboard focus is inside it, or the mobile menu is open. Hidden state is `inert` + `pointer-events: none`; deep links/reloads mid-page start visible until the next downward scroll.
 - Left: Instrument Serif “AM” monogram. Centre: Work / About / Skills / Contact with an animated underline on hover/active. No nav link is active on the hero; the underline follows the section in view. Right: outlined **Contact** button (same `.btn` style at compact height) linking to `#contact`.
 - ≤ 900px: monogram + circular outlined menu button on the right (Menu icon → X when open; hover shifts border/text to oxblood with a 7% oxblood tint); the desktop nav and Contact button hide.
 - Mobile menu: full-screen cream overlay, oversized bold sans links (Contact in Instrument Serif italic), closing line and primary button. Traps focus, closes on Escape, returns focus to the trigger.
 
 ### Media plates
 
-- Rounded corners (`--radius-media`, 12px), `cream-300` mat, `next/image` cover fill.
+- Rounded corners (`--radius-media`, 12px), `cream-300` mat, `next/image` cover fill. Applied to the two remaining Skills photographic plates (Video Editing, AI Filmmaking), Project covers and Contact film stills.
 - Subtle graded colour filter; images inside overflow-hidden figure wrappers with a slow vertical parallax scrub (disabled for reduced motion).
 - Captions are removed; `alt` text carries meaning for assistive tech.
+
+### Skills Design specimen
+
+- `DesignSpecimen` (`components/artifacts/DesignSpecimen.tsx` + `.module.css`) fills the Visual Design chapter with a straight, code-built specimen board — no image, SVG, canvas, monospace or new font dependency.
+- Frame: rounded `cream-300` (`#E4DAD0`) mat (`--radius-media` 12px, soft shadow, `overflow: hidden`), 5:4 at ≥ 900px, 4:3 at 640–899px, auto height ≤ 639px; internal sizing uses container query units (`cqw`).
+- Pieces (all straight and seated, no tilt or overlap): oversized `Aa` type poster (`cream-50` card with `oxblood-800` back card, corner crop marks, Inter 800 `A` + Instrument Serif italic `a`, caption “Inter / Instrument Serif”); `ink-950` identity card (`AmMonogram`, `Abdul Moiz`, `Creative Technologist` from `profile`); `cream-50` palette card with five real site tokens (`ink #171412`, `grey #8A827A`, `sand #C0AC95`, `cream #E4DAD0`, `oxblood #4F1010`); desktop + phone UI wireframe strip (`cream-50`) with a serif italic `a` in each media frame. Cards use 10px radius and a soft low-contrast shadow.
+- Motion (one idea): the Instrument Serif italic `a` kerns from `xPercent: 45` into its tight final overlap against the Inter `A` via one scrubbed ScrollTrigger timeline (`trigger` root, `start: "top 84%"`, `end: "top 36%"`, `scrub: 0.35`, `ease: "none"`), reversible on scroll; all other specimen pieces stay static. Reduced motion and no-JS render the statically kerned final pair.
+- Responsive: desktop Visual Design is copy left / artifact right (chapter 3, odd child); ≤ 899px stacks copy then board; ≤ 639px becomes auto-height with a 16:10 poster, side-by-side identity + palette row (hex labels hidden), and wireframe row (desktop + phone), padded in `rem`.
+- Accessibility: root `<figure role="img" aria-label="Visual design specimen board: an oversized Aa type specimen in Inter and Instrument Serif, the AM monogram with Abdul Moiz, Creative Technologist on an ink card, a palette of ink #171412, grey #8A827A, sand #C0AC95, cream #E4DAD0 and oxblood #4F1010 swatches, and a responsive desktop and mobile interface wireframe.">`; inner board `aria-hidden="true"`; zero focusable children.
 
 ### Shared primitives
 
@@ -230,15 +239,15 @@ Examples in the live page:
 
 ## 6. Motion
 
-- GSAP + ScrollTrigger + SplitText + `@gsap/react`; one Lenis instance; `useGSAP` per section with `gsap.matchMedia()`; pausable CSS marquees and badges. Full specification in `Docs/project/ANIMATION-GUIDELINES.md`.
+- GSAP + ScrollTrigger + SplitText + `@gsap/react`; one Lenis instance; `useGSAP` per section with `gsap.matchMedia()`; offscreen-paused CSS marquees, rotating badges and About tool orbit with no manual pause controls. Full specification in `Docs/project/ANIMATION-GUIDELINES.md`.
 - **Headings only:** Hero, section, card-title and Contact-subheading headings split to words/chars and focus in from blurred, slightly low, transparent (`filter: blur()`, `y`, `opacity`) to sharp in place. No entrance animation on copy, buttons, stats, cards, notes or image plates.
 - **Hero:** blur-in name on load; magnetic CTA button; 36s disciplines marquee. Portrait is static (no parallax).
 - **About:** heading blur reveal; 88s clockwise tool orbit (upright counter-rotated monochrome logo medallions, offscreen-paused, static upright under reduced motion); stat counters. No plate parallax.
-- **Skills / Projects:** plate image scrub parallax; Skills sticky chapter index with scroll-spy; pointer spotlight hovers on Skills plates and Project covers.
+- **Skills / Projects:** Skills sticky chapter index with scroll-spy; scroll-scrubbed keyword typing in the Web Development `DevTerminal` (scroll-driven, reversible, reduced-motion static complete, no caret); scroll-scrubbed kerning of the Visual Design `DesignSpecimen` serif `a` (`xPercent: 45 → 0` against the Inter `A`, reversible, statically kerned under reduced motion/no-JS); plate image scrub parallax for the two remaining photographic Skills plates (Video Editing, AI Filmmaking) and pointer spotlight hovers on those plates and Project covers.
 - **Contact:** 46s film-still marquee; rotating dark badge.
-- **Global:** 3px oxblood scroll progress bar; header scroll state (transparent → frosted translucent-white glass bar with hairline; opaque cream fallback under reduced transparency), auto-hide/near-top reveal and active-link underline follow scroll/pointer listeners (`380ms` slide, instant snap under reduced motion).
-- **Tokens:** micro 180–260ms; heading reveals 0.5–0.9s with `power3.out`; counters 1.25s; ambient 26s; marquees 36–46s linear; tool orbit 88s linear. No bounce, elastic or overshoot.
-- **Reduced motion:** all content renders in final state — no Lenis (native anchors), no split chars, no parallax/counters/marquee animation/badge spin/tool-orbit rotation; static marquee row remains complete and the tool orbit stays upright. No WebGL scene is mounted.
+- **Global:** 3px oxblood scroll progress bar; header scroll state (transparent → frosted translucent-white glass bar with drop shadow and no outline; opaque cream fallback under reduced transparency), auto-hide/near-top reveal and active-link underline follow scroll/pointer listeners (`380ms` slide, instant snap under reduced motion).
+- **Tokens:** micro 180–260ms; heading reveals 0.5–0.9s with `power3.out`; counters 1.25s; ambient 26s; marquees 36–46s linear; tool orbit 88s linear; specimen kerning scrub `0.35`. No bounce, elastic or overshoot.
+- **Reduced motion:** all content renders in final state — no Lenis (native anchors), no split chars, no parallax/counters/marquee animation/badge spin/tool-orbit rotation/terminal typing (full transcript shown without caret)/specimen kerning scrub (specimen pair statically kerned); static marquee row remains complete and the tool orbit stays upright. No WebGL scene is mounted.
 
 ---
 
@@ -254,6 +263,8 @@ Examples in the live page:
 - Split headings keep an `aria-label` equal to the readable heading text; split char spans are hidden from assistive tech.
 - Stat counters keep the final value as `aria-label` while digits animate; reduced motion shows final values directly.
 - Marquees expose `role="group"` + label + sr-only description; no manual pause controls.
+- The `DevTerminal` figure is a single `role="img"` with an `aria-label` listing the typed stack (React, Tailwind, GSAP; Node.js, Express, MongoDB; REST APIs, integrations, scalable architecture); the visual window is `aria-hidden` and has no focusable children; reduced motion/no-JS renders the transcript complete without the caret.
+- The `DesignSpecimen` figure is a single `role="img"` with an `aria-label` describing the `Aa` type specimen, AM monogram identity card, site-token palette swatches and desktop/phone wireframe; the inner board is `aria-hidden` and contains zero focusable children; the kerned pair is statically kerned under reduced motion/no-JS.
 - Mobile menu focus trap + Escape + focus return; disabled socials are skipped in tab order.
 - Anchor scrolling lands section tops below the fixed header because each non-hero section owns top padding of `calc(var(--header-h) + var(--section-clearance))`; Skills chapters also set `scroll-margin-top: calc(var(--header-h) + 5.65rem)` to clear the sticky chapter index on desktop. Lenis and the reduced-motion fallback both honour CSS `scroll-margin-top`. The header Contact button hides on mobile so the menu trigger stays in the header row.
 
@@ -270,8 +281,11 @@ Examples in the live page:
 - [ ] Every section composition is distinct; cards are straight; no square bordered containers.
 - [ ] Photography keeps colour with a light unifying grade.
 - [ ] Only headings use the blur-focus reveal; copy/buttons/cards appear immediately.
+- [ ] Skills Web Development shows the straight rounded `ink-950` DevTerminal (no placeholder city image); transcript types 0→141 chars as the chapter scrolls, reverses on scroll back, and renders complete static without a caret under reduced motion/no-JS.
+- [ ] Skills Visual Design shows the straight rounded `DesignSpecimen` board (no placeholder flower image, no image/SVG/canvas/monospace): oversized `Aa` poster, `ink-950` AM identity card, five real site-token swatches, desktop + phone wireframe; the serif `a` kerns from `xPercent: 45` to `0` on scroll, reverses on scroll back, and is statically kerned under reduced motion/no-JS; every other piece stays static; zero focusable children.
+- [ ] Remaining two photographic Skills chapters (Video Editing, AI Filmmaking) keep their straight landscape plates with parallax/spotlight/warmth.
 - [ ] Marquees pause offscreen; reduced motion is static and complete; no console errors; no horizontal overflow.
-- [ ] Scrolled header shows the translucent-white backdrop-blur bar with hairline; transparent at top and with the mobile menu open; opaque `cream-200` with no blur under reduced transparency.
+- [ ] Scrolled header shows the translucent-white backdrop-blur bar with soft drop shadow and no outline; transparent at top and with the mobile menu open; opaque `cream-200` with no blur under reduced transparency.
 - [ ] Header tucks away above the viewport after Hero on downward scroll; returns on upward scroll or near-top pointer (`32px`), stays while focused or menu open, hidden state is inert/click-through, and reduced motion snaps without sliding.
 - [ ] Viewport atmosphere is present and static: 8 transparent masked blur spans at z 70 (under header/menu) and warm radial vignette at z 82 (under progress/grain), none intercepting pointers; reduced transparency hides the edge blur and softens the vignette.
 - [ ] Pending content shown honestly (no invented links or details).

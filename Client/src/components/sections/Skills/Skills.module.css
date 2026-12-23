@@ -89,7 +89,7 @@
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
   column-gap: clamp(2rem, 6vw, 6rem);
-  padding-block: clamp(2.25rem, 4vw, 3.75rem);
+  padding-block: clamp(1.5rem, 4vh, 3.25rem);
   scroll-margin-top: calc(var(--header-h) + 1.25rem);
 }
 
@@ -101,7 +101,7 @@
   padding-bottom: 0;
 }
 
-.chapter:nth-child(even) .plate {
+.chapter:nth-child(even) > figure {
   order: -1;
 }
 
@@ -258,6 +258,7 @@
   }
 
   .chapter {
+    min-height: calc(100svh - var(--header-h) - 7rem);
     scroll-margin-top: calc(var(--header-h) + 5.65rem);
   }
 }
@@ -266,11 +267,19 @@
   .chapter,
   .chapter:nth-child(even) {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(1.75rem, 4vw, 2.5rem);
-    padding-block: clamp(2rem, 5.5vw, 3rem);
+    row-gap: clamp(2rem, 5vw, 2.75rem);
+    padding-block: clamp(3.25rem, 10vw, 5rem);
   }
 
-  .chapter:nth-child(even) .plate {
+  .chapter:first-of-type {
+    padding-top: 0;
+  }
+
+  .chapter:last-child {
+    padding-bottom: 0;
+  }
+
+  .chapter:nth-child(even) > figure {
     order: 0;
   }
 

@@ -1,0 +1,746 @@
+.specimen {
+  --design-card-radius: 10px;
+  --design-shadow:
+    0 1.3cqw 2.8cqw rgba(23, 20, 18, 0.16),
+    0 0.25cqw 0.6cqw rgba(23, 20, 18, 0.08);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: var(--cream-300);
+  box-shadow: 0 24px 60px rgba(23, 20, 18, 0.1);
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Atmosphere --------------------------------------------------------------- */
+
+.halo {
+  position: absolute;
+  z-index: 0;
+  top: -2%;
+  left: 7.5%;
+  width: 55%;
+  aspect-ratio: 1;
+  border: 1px solid color-mix(in srgb, var(--ink-900) 6%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cream-50) 46%, transparent);
+  transform-origin: center;
+}
+
+.halo::after {
+  position: absolute;
+  inset: 11%;
+  border: 1px solid color-mix(in srgb, var(--ink-900) 7%, transparent);
+  border-radius: 50%;
+  content: "";
+}
+
+.gridLine {
+  position: absolute;
+  z-index: 1;
+  background: color-mix(in srgb, var(--ink-900) 9%, transparent);
+}
+
+.gridLineH {
+  top: 59.5%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  transform-origin: left center;
+}
+
+.gridLineV {
+  top: 0;
+  bottom: 0;
+  left: 62.8%;
+  width: 1px;
+  transform-origin: center top;
+}
+
+.guide {
+  position: absolute;
+  z-index: 1;
+  inset: 4.5% 4%;
+  border: 1px dashed color-mix(in srgb, var(--ink-900) 12%, transparent);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.floorShadow {
+  position: absolute;
+  z-index: 0;
+  top: 59.6%;
+  left: 10%;
+  width: 52%;
+  height: 5%;
+  border-radius: 50%;
+  background: rgba(23, 20, 18, 0.14);
+  filter: blur(12px);
+  transform-origin: center;
+}
+
+/* Bezier curve ------------------------------------------------------------- */
+
+.bezierSvg {
+  position: absolute;
+  z-index: 2;
+  top: 52%;
+  left: 11%;
+  width: 50%;
+  height: auto;
+  aspect-ratio: 100 / 44;
+  overflow: visible;
+}
+
+.bezierLine,
+.handleLine {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.bezierLine {
+  stroke: var(--ink-900);
+  stroke-linecap: round;
+  stroke-width: 1.8px;
+}
+
+.handleLine {
+  stroke: color-mix(in srgb, var(--ink-900) 42%, transparent);
+  stroke-width: 1px;
+}
+
+.node {
+  fill: var(--cream-50);
+  stroke: var(--ink-900);
+  stroke-width: 1.6px;
+  transform-box: fill-box;
+  transform-origin: center;
+  vector-effect: non-scaling-stroke;
+}
+
+.node rect,
+.node circle {
+  vector-effect: non-scaling-stroke;
+}
+
+/* Identity card ------------------------------------------------------------ */
+
+.identityPos {
+  position: absolute;
+  z-index: 5;
+  top: 22.5%;
+  left: 65.5%;
+  width: 29.5%;
+}
+
+.identityAnim {
+  width: 100%;
+}
+
+.identity {
+  display: flex;
+  width: 100%;
+  height: 12.4cqw;
+  align-items: center;
+  gap: 1.6cqw;
+  overflow: hidden;
+  border-radius: var(--design-card-radius);
+  background: var(--ink-950);
+  box-shadow: var(--design-shadow);
+  color: var(--cream-50);
+  padding: 1.5cqw 2cqw;
+}
+
+.monogram {
+  flex: none;
+  margin-left: -0.03em;
+  color: var(--cream-50);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1.4rem, 8.2cqw, 4rem);
+  font-weight: 400;
+  letter-spacing: -0.19em;
+  line-height: 0.72;
+}
+
+.identityCopy {
+  display: grid;
+  min-width: 0;
+  gap: 0.35cqw;
+  border-left: 1px solid color-mix(in srgb, var(--cream-100) 18%, transparent);
+  padding-left: 1.5cqw;
+}
+
+.identityName {
+  color: var(--cream-50);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.64rem, 1.95cqw, 0.94rem);
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  line-height: 1.18;
+}
+
+.identityRole {
+  color: color-mix(in srgb, var(--cream-100) 62%, transparent);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.52rem, 1.6cqw, 0.76rem);
+  font-weight: 400;
+  letter-spacing: 0.005em;
+  line-height: 1.28;
+}
+
+/* Tool rail ---------------------------------------------------------------- */
+
+.toolbarPos {
+  position: absolute;
+  z-index: 6;
+  top: 13%;
+  left: 4.2%;
+}
+
+.toolbarAnim {
+  width: max-content;
+}
+
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.22rem, 1.1cqw, 0.65rem);
+  border: 1px solid color-mix(in srgb, var(--ink-900) 8%, transparent);
+  border-radius: var(--radius-pill);
+  background: var(--cream-50);
+  box-shadow:
+    0 0.9cqw 2.2cqw rgba(23, 20, 18, 0.13),
+    0 0.2cqw 0.5cqw rgba(23, 20, 18, 0.07);
+  padding: clamp(0.35rem, 1.15cqw, 0.75rem) clamp(0.28rem, 0.9cqw, 0.58rem);
+}
+
+.toolIcon {
+  display: grid;
+  width: clamp(0.95rem, 3.2cqw, 1.55rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-600);
+}
+
+.toolIcon:first-child {
+  background: color-mix(in srgb, var(--oxblood-800) 10%, transparent);
+  color: var(--oxblood-800);
+}
+
+.toolIcon svg {
+  width: 58%;
+  height: 58%;
+}
+
+.toolLetter {
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.56rem, 1.75cqw, 0.9rem);
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Palette ------------------------------------------------------------------ */
+
+.palettePos {
+  position: absolute;
+  z-index: 5;
+  top: 41.5%;
+  left: 65.5%;
+  width: 29.5%;
+}
+
+.paletteAnim {
+  width: 100%;
+}
+
+.palette {
+  display: flex;
+  width: 100%;
+  height: 14cqw;
+  flex-direction: column;
+  gap: clamp(0.22rem, 0.85cqw, 0.5rem);
+  overflow: hidden;
+  border-radius: var(--design-card-radius);
+  background: var(--cream-50);
+  box-shadow: var(--design-shadow);
+  padding: clamp(0.45rem, 1.75cqw, 1rem);
+}
+
+.swatch {
+  min-height: 0;
+  flex: 1;
+  border-radius: 999px;
+}
+
+.ink {
+  background: var(--ink-900);
+}
+
+.grey {
+  background: var(--grey-400);
+}
+
+.sand {
+  background: var(--sand-400);
+}
+
+.cream {
+  background: var(--cream-300);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-900) 8%, transparent);
+}
+
+.oxblood {
+  background: var(--oxblood-800);
+}
+
+/* Type selection ----------------------------------------------------------- */
+
+.selectionPos {
+  position: absolute;
+  z-index: 4;
+  top: 9.5%;
+  left: 12.5%;
+  width: 48%;
+  height: 50%;
+}
+
+.selectionAnim {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+.selectionBox {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid color-mix(in srgb, var(--oxblood-800) 78%, var(--ink-900));
+  border-radius: 3px;
+  padding: 0 2cqw;
+}
+
+.handle {
+  --handle-size: clamp(7px, 1.4cqw, 11px);
+  position: absolute;
+  width: var(--handle-size);
+  height: var(--handle-size);
+  border: 1px solid var(--oxblood-800);
+  border-radius: 2px;
+  background: var(--cream-50);
+  box-shadow: 0 0.25cqw 0.6cqw rgba(23, 20, 18, 0.16);
+  transform-origin: center;
+}
+
+.handleTL {
+  top: calc(var(--handle-size) / -2);
+  left: calc(var(--handle-size) / -2);
+}
+
+.handleTR {
+  top: calc(var(--handle-size) / -2);
+  right: calc(var(--handle-size) / -2);
+}
+
+.handleBL {
+  bottom: calc(var(--handle-size) / -2);
+  left: calc(var(--handle-size) / -2);
+}
+
+.handleBR {
+  right: calc(var(--handle-size) / -2);
+  bottom: calc(var(--handle-size) / -2);
+}
+
+.typePair {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  color: var(--ink-950);
+  font-size: 35.5cqw;
+  line-height: 0.74;
+  white-space: nowrap;
+}
+
+.glyph {
+  display: block;
+}
+
+.glyphSans {
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.065em;
+  line-height: 0.78;
+}
+
+.glyphSerif {
+  margin-left: -0.085em;
+  font-family: var(--font-editorial), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.78;
+}
+
+/* Cursor ------------------------------------------------------------------- */
+
+.cursorPos {
+  position: absolute;
+  z-index: 8;
+  top: 40%;
+  left: 54.5%;
+  width: 7.2%;
+}
+
+.cursorAnim {
+  width: 100%;
+  transform-origin: 12% 8%;
+}
+
+.cursorSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0.9cqw 1.2cqw rgba(23, 20, 18, 0.22));
+}
+
+.cursorShape {
+  fill: var(--cream-50);
+  stroke: var(--ink-900);
+  stroke-linejoin: round;
+  stroke-width: 2.4px;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Pen nib ------------------------------------------------------------------ */
+
+.penPos {
+  position: absolute;
+  z-index: 7;
+  top: calc(52% + 1.08cqw);
+  left: 53.9%;
+  width: 6.2%;
+}
+
+.penAnim {
+  width: 100%;
+  transform-origin: center;
+}
+
+.penSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 1.2cqw 1.6cqw rgba(23, 20, 18, 0.24));
+}
+
+.nibBand {
+  fill: var(--ink-900);
+}
+
+.nibBody {
+  fill: var(--cream-50);
+  stroke: var(--ink-900);
+  stroke-linejoin: round;
+  stroke-width: 2px;
+}
+
+.nibFacet {
+  fill: var(--ink-900);
+}
+
+.nibCutout {
+  fill: var(--cream-50);
+  stroke: var(--ink-900);
+  stroke-width: 2px;
+}
+
+.nibSlit {
+  fill: none;
+  stroke: var(--ink-900);
+  stroke-linecap: round;
+  stroke-width: 1.8px;
+}
+
+/* Layers stack ------------------------------------------------------------- */
+
+.layersPos {
+  position: absolute;
+  z-index: 5;
+  top: 5.5%;
+  left: 83.5%;
+  width: 11.5%;
+}
+
+.layersAnim {
+  width: 100%;
+}
+
+.layers {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.layer {
+  position: absolute;
+  width: 74%;
+  aspect-ratio: 1;
+  border-radius: var(--design-card-radius);
+  box-shadow:
+    0 0.65cqw 1.4cqw rgba(23, 20, 18, 0.14),
+    0 0.15cqw 0.4cqw rgba(23, 20, 18, 0.07);
+}
+
+.layerTop {
+  z-index: 3;
+  top: 0;
+  right: 0;
+  background: var(--cream-50);
+}
+
+.layerTop::before {
+  position: absolute;
+  top: 15%;
+  left: 15%;
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--oxblood-800);
+  content: "";
+}
+
+.layerTop::after {
+  position: absolute;
+  right: 30%;
+  bottom: 17%;
+  left: 15%;
+  height: 9%;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink-900) 26%, transparent);
+  content: "";
+}
+
+.layerMid {
+  z-index: 2;
+  top: 16%;
+  left: 13%;
+  border: 1px solid color-mix(in srgb, var(--ink-900) 7%, transparent);
+  background: var(--sand-400);
+}
+
+.layerBottom {
+  z-index: 1;
+  top: 32%;
+  left: 0;
+  background: var(--ink-900);
+}
+
+/* Image placeholder -------------------------------------------------------- */
+
+.imagePos {
+  position: absolute;
+  z-index: 5;
+  top: 62.5%;
+  left: 65.5%;
+  width: 29.5%;
+}
+
+.imageAnim {
+  width: 100%;
+}
+
+.imageCard {
+  width: 100%;
+  aspect-ratio: 100 / 68;
+  overflow: hidden;
+  border-radius: var(--design-card-radius);
+  background: var(--cream-50);
+  box-shadow: var(--design-shadow);
+}
+
+.imageSvg {
+  width: 100%;
+  height: 100%;
+}
+
+.imageSun {
+  fill: var(--oxblood-800);
+}
+
+.imageBack {
+  fill: var(--sand-400);
+}
+
+.imageFront {
+  fill: var(--ink-700);
+}
+
+/* Sparkle ------------------------------------------------------------------ */
+
+.sparklePos {
+  position: absolute;
+  z-index: 6;
+  top: 6.5%;
+  left: 7.6%;
+  width: 3.4%;
+}
+
+.sparkleAnim {
+  width: 100%;
+  transform-origin: center;
+}
+
+.sparkleSvg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.sparkleSvg path {
+  fill: var(--ink-900);
+}
+
+/* Responsive --------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  .specimen {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 639px) {
+  .specimen {
+    aspect-ratio: 1 / 1;
+  }
+
+  .halo {
+    top: 1%;
+    left: 5%;
+    width: 62%;
+  }
+
+  .gridLineH {
+    top: 58%;
+  }
+
+  .gridLineV {
+    left: 60%;
+  }
+
+  .guide {
+    inset: 4% 3.5%;
+    border-radius: 14px;
+  }
+
+  .floorShadow {
+    top: 46%;
+    left: 11%;
+    width: 44%;
+    height: 4%;
+  }
+
+  .toolbarPos {
+    top: 9%;
+    left: 3.2%;
+  }
+
+  .sparklePos {
+    top: 3.5%;
+    left: 5.5%;
+    width: 4.2%;
+  }
+
+  .selectionPos {
+    top: 8%;
+    left: 12%;
+    width: 46%;
+    height: 40%;
+  }
+
+  .typePair {
+    font-size: 35.5cqw;
+  }
+
+  .cursorPos {
+    top: 38%;
+    left: 51%;
+    width: 8.6%;
+  }
+
+  .bezierSvg {
+    top: 58%;
+    left: 12%;
+    width: 48%;
+  }
+
+  .penPos {
+    top: calc(58% + 0.64cqw);
+    left: 53.2%;
+    width: 6.2%;
+  }
+
+  .layersPos {
+    top: 5%;
+    left: 82%;
+    width: 14%;
+  }
+
+  .identityPos {
+    top: 22%;
+    left: 62%;
+    width: 34%;
+  }
+
+  .identity {
+    height: 19cqw;
+    gap: 1.3cqw;
+    padding: 1.5cqw 1.8cqw;
+  }
+
+  .monogram {
+    font-size: clamp(1.15rem, 7.4cqw, 1.9rem);
+  }
+
+  .identityCopy {
+    gap: 0.35cqw;
+    padding-left: 1.35cqw;
+  }
+
+  .identityName {
+    font-size: clamp(0.6rem, 2.35cqw, 0.78rem);
+  }
+
+  .identityRole {
+    font-size: clamp(0.5rem, 1.95cqw, 0.64rem);
+  }
+
+  .palettePos {
+    top: 43%;
+    left: 62%;
+    width: 34%;
+  }
+
+  .palette {
+    height: 17cqw;
+  }
+
+  .imagePos {
+    top: 63%;
+    left: 62%;
+    width: 34%;
+  }
+}

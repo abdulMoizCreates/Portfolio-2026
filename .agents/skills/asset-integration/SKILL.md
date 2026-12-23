@@ -40,11 +40,9 @@ Use lowercase kebab-case, descriptive, with dimensions or role when helpful:
 
 ```text
 abdul-moiz-portrait.webp
-abdul-moiz-portrait@2x.webp
-about-monolith-architecture-01.webp
-skill-visual-lily-1200.webp
-project-munshi-cover-1600.webp
-film-strip-vintage-01.webp
+about-brain-monochrome.webp
+contact-film-01.webp
+film-still-desert.webp
 am-monogram.svg
 ```
 
@@ -111,29 +109,11 @@ Rules:
 
 ## Composition techniques
 
-### Floating tool tiles
+### Current artifact treatments
 
-- Build the tile shape in CSS: rounded squircle, layered gradients, inner highlight, soft shadow.
-- Brand glyphs are inline SVG. Adobe marks (`Ae`, `Pr`) may be rendered as typographic marks; do not fake the official logo.
-- Hover lift ≤6px; no continuous floating unless a single, slow idle on hero.
-
-### Glass panels
-
-- Use `background: linear-gradient(...)`, `border: 1px solid rgba(255,255,255,.35)`, `backdrop-filter: blur(12px)`, and an inner top highlight.
-- Keep glass to artifacts: terminal, identity card, stack bar.
-- Do not put long body copy in glass.
-
-### Chrome / metal
-
-- Prefer R3F for the single interactive ring in Visual Design; it handles real reflections.
-- CSS chrome is acceptable for small static rings using layered conic/radial gradients and blur highlights.
-- Keep specular highlights sharp and few; avoid rainbow iridescence.
-
-### Film strips
-
-- Build perforations and frame borders with CSS/SVG so they stay crisp.
-- Film stills must be licensed or public domain. Record the source.
-- The strip can curve via SVG path + clipPath or a sequence of rotated frames. Avoid a heavy full PNG of a film strip unless it is high quality and optimized.
+- Code-built examples: `DevTerminal` (straight rounded `ink-950` window, system monospace only inside it, CSS/HTML only) and `DesignSpecimen` (straight rounded `cream-300` frame holding `cream-50` cards, an `oxblood-800` back card and an `ink-950` identity card; no image, SVG, canvas or new font). Build artifacts as HTML/CSS components, never exported screenshots.
+- No glass cards, floating tool tiles, chrome/metal rings or R3F scenes in the current direction. The only `backdrop-filter` surfaces are the owner-approved scrolled header bar (`rgb(255 255 255 / 0.78)` + `blur(22px) saturate(1.25)`, opaque cream fallback under reduced transparency) and the static viewport edge-blur spans.
+- Film strips: the Contact film band uses three graded colour stills (`contact-film-01/02/03.webp`) inside a CSS keyframe marquee (offscreen-paused, static wrapped row under reduced motion); do not ship a full film-strip PNG.
 
 ### Layering and masking
 

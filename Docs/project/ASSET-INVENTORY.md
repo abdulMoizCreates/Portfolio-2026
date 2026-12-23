@@ -1,6 +1,6 @@
 # Asset Inventory — Portfolio 2026
 
-**Last updated:** 22 December 2026  
+**Last updated:** 23 December 2026  
 **Asset root:** `Client/public/assets/`  
 **Reference roots:** `Docs/UI-images/` (section references), `Docs/Inspirations/` (editorial direction) — never shipped.
 
@@ -40,16 +40,14 @@ Rules:
 | Section | File | Dimensions | Notes |
 | --- | --- | --- | --- |
 | About — halftone brain | `scenes/about-brain-monochrome.webp` | 878×763, ~124KB WebP RGBA | Owner-supplied `Docs/UI-images/Brain.png` (1024×1024 RGBA; content bbox x 90–935 / y 166–896) processed locally with sharp: cropped to the content bbox + 16px transparent pad, luminance remapped to warm ink `#181411` → light `#F7F1E8` (black/white points 6/244, contrast 1.07), straight alpha preserved. Tone-aware 28° AM halftone print screen baked into the pixels (9.5px pitch at intrinsic size, dot radius from local darkness, strength 0.5, base gamma 1.06; WebP quality 88 / alphaQuality 92 / effort 6 → 127,056 bytes); no CSS overlay, no colour grade. |
-| Skills — Web Development | `scenes/ai-still-city.webp` | present | Aerial city skyline over water |
-| Skills — Visual Design | `scenes/visual-lily.webp` | present | Hands holding a bouquet of pink/yellow flowers on pink |
 | Skills — Video Editing | `scenes/film-still-desert.webp` | present | Layered mountain ridges in peach sunrise haze |
 | Skills — AI Filmmaking | `scenes/ai-still-tree.webp` | present | Sunlit forest path |
 | Projects — Munshi AI | `projects/munshi-ai-cover.webp` | present | General-store interior |
 | Projects — RMS | `projects/rms-cover.webp` | present | Restaurant interior |
 | Projects — HCM-Lite | `projects/hcm-lite-cover.webp` | present | Modern glass office corridor |
-| Contact — film band | `scenes/contact-film-01.webp`, `contact-film-02.webp`, `contact-film-03.webp` | present | Pausable film-still marquee; `alt=""` (group labelled + described in sr-only text), darker unifying grade |
+| Contact — film band | `scenes/contact-film-01.webp`, `contact-film-02.webp`, `contact-film-03.webp` | present | Offscreen-paused film-still marquee (no manual pause control); `alt=""` (group labelled + described in sr-only text), darker unifying grade |
 
-All in-use photography retains colour with a light unifying CSS grade (`saturate(0.72–0.82) sepia(0.08) contrast(1.03) brightness(0.95)`); project covers and Skills plates lift back toward full colour on hover. Contact film stills use a slightly darker grade (`saturate(0.62) sepia(0.08) contrast(1.04) brightness(0.82)`), lifting on hover. No grayscale filter. The About brain is an owner-supplied monochrome illustration baked to warm ink tones (not a colour photograph).
+All in-use photography retains colour with a light unifying CSS grade (`saturate(0.72–0.82) sepia(0.08) contrast(1.03) brightness(0.95)`); project covers and the remaining two Skills plates (Video Editing, AI Filmmaking) lift back toward full colour on hover. Contact film stills use a slightly darker grade (`saturate(0.62) sepia(0.08) contrast(1.04) brightness(0.82)`), lifting on hover. No grayscale filter. The About brain is an owner-supplied monochrome illustration baked to warm ink tones (not a colour photograph). The Skills Web Development and Visual Design chapters use code-built artifacts (`DevTerminal`, `DesignSpecimen`) and reference no raster images.
 
 ### Available, not currently referenced
 
@@ -57,6 +55,8 @@ The former placeholder About architecture plates are no longer used:
 
 | File | Notes |
 | --- | --- |
+| `scenes/ai-still-city.webp` | Former Skills Web Development placeholder plate (aerial city skyline at dusk); replaced by the code-built `DevTerminal` on 23 Dec 2026, kept in `public/` unreferenced |
+| `scenes/visual-lily.webp` | Former Skills Visual Design placeholder plate (hands holding a bouquet of pink/yellow flowers on pink); replaced by the code-built `DesignSpecimen` on 23 Dec 2026, kept in `public/` unreferenced |
 | `scenes/about-monolith-01.webp` | Former About overlapping detail plate (angular white/glass facade) |
 | `scenes/about-monolith-02.webp` | Former About main 4:5 plate (glass towers under a stormy sky) |
 | `scenes/about-monolith-03.webp` | Tree-reflection facade |
@@ -78,6 +78,8 @@ The scene and project covers were supplied/committed earlier in the project. The
 | Grain overlay | `components/artifacts/GrainOverlay.tsx` + `.grain-overlay` in `globals.css` |
 | Viewport atmosphere | `components/artifacts/ViewportAtmosphere.tsx` + `.module.css` (static masked backdrop-filter edge spans + radial ink vignette; no assets, no animation) |
 | Icon set | `lucide-react` (`ArrowRight`, `ArrowUpRight`, `ArrowUp`, `Menu`, `X`) |
+| Skills — Web Development terminal | `components/artifacts/DevTerminal.tsx` + `.module.css` (CSS-built rounded `ink-950` window, 141 character spans typed by a scrubbed GSAP ScrollTrigger timeline, system monospace only inside the artifact, static complete under reduced motion/no-JS; no image, no new font, no WebGL) |
+| Skills — Visual Design specimen | `components/artifacts/DesignSpecimen.tsx` + `.module.css` (HTML/CSS-built rounded `cream-300` specimen board: oversized `Aa` type poster, `ink-950` AM identity card, five real site-token swatches, desktop + phone wireframe strip; one scrubbed GSAP kerning timeline on the serif glyph, statically kerned under reduced motion/no-JS; no image, SVG, canvas, monospace or new font) |
 | About tool orbit | `components/artifacts/ToolOrbit.tsx` + `.module.css` (warm-ink halftone brain with baked tone-aware screen, hairline CSS ring, counter-rotating upright monochrome logo medallions, offscreen pause, reduced-motion static layout) |
 | Tool logos | `components/artifacts/ToolLogos.tsx` — 14 inline 24×24 single-path SVG marks from Simple Icons (`fill: currentColor` → ink `#171412`) mapped by tool label; neutral four-point fallback for future unmapped tools; GPT uses the OpenAI knot mark |
 | Marquee band / film strip | `components/primitives/Marquee.tsx` + `.module.css` (CSS keyframe track, offscreen pause, reduced-motion static row; no manual controls) |
@@ -103,6 +105,7 @@ The scene and project covers were supplied/committed earlier in the project. The
 | 9 | Contact email/location/timezone/availability | Contact detail | Supply verified values |
 | 10 | Additional “Others” tool names | About orbit “Others” family | Supply confirmed names (currently only Claude + GPT; do not invent) |
 | 11 | Orbit motion (auto-orbit vs scroll) | About orbit confirmation | Current implementation is an 88s auto-orbit, offscreen-paused with no manual control (owner requested monochrome logos on 22 Dec 2026, now implemented); confirm motion choice |
+| 12 | Owner graphics/direction for remaining Skills chapters | Video Editing & AI Filmmaking Skills visuals | Currently provisional straight graded colour plates (`film-still-desert.webp`, `ai-still-tree.webp`); replace one chapter at a time when the owner directs |
 
 ---
 
@@ -132,8 +135,6 @@ The scene and project covers were supplied/committed earlier in the project. The
 ```text
 portrait/abdul-moiz-portrait.webp
 scenes/about-brain-monochrome.webp
-scenes/ai-still-city.webp
-scenes/visual-lily.webp
 scenes/film-still-desert.webp
 scenes/ai-still-tree.webp
 projects/munshi-ai-cover.webp

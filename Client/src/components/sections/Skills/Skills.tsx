@@ -3,23 +3,18 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 
+import { DesignSpecimen } from "@/components/artifacts/DesignSpecimen";
+import { DevTerminal } from "@/components/artifacts/DevTerminal";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { skillChapters } from "@/data/skills";
+import type { SkillChapter } from "@/types/content";
 import { blurRevealHeading } from "@/lib/blurReveal";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 import styles from "./Skills.module.css";
 
-const plates: Record<string, { src: string; alt: string }> = {
-  development: {
-    src: "/assets/scenes/ai-still-city.webp",
-    alt: "Aerial view of a city skyline beside a lake at dusk",
-  },
-  "visual-design": {
-    src: "/assets/scenes/visual-lily.webp",
-    alt: "Hands holding a bouquet of pink roses and yellow flowers against a pink backdrop",
-  },
+const plates: Partial<Record<SkillChapter["id"], { src: string; alt: string }>> = {
   "video-editing": {
     src: "/assets/scenes/film-still-desert.webp",
     alt: "Layered mountain ridges fading into a peach sunrise haze",
@@ -218,16 +213,22 @@ export function Skills() {
                 </ul>
               </div>
 
-              <figure className={styles.plate} onPointerMove={handleSpotlight}>
-                <Image
-                  src={plate.src}
-                  alt={plate.alt}
-                  fill
-                  sizes="(max-width: 899px) 92vw, 42vw"
-                  className={styles.plateImg}
-                  data-skill-image
-                />
-              </figure>
+              {chapter.id === "development" ? (
+                <DevTerminal />
+              ) : chapter.id === "visual-design" ? (
+                <DesignSpecimen />
+              ) : plate ? (
+                <figure className={styles.plate} onPointerMove={handleSpotlight}>
+                  <Image
+                    src={plate.src}
+                    alt={plate.alt}
+                    fill
+                    sizes="(max-width: 899px) 92vw, 42vw"
+                    className={styles.plateImg}
+                    data-skill-image
+                  />
+                </figure>
+              ) : null}
             </article>
           );
         })}

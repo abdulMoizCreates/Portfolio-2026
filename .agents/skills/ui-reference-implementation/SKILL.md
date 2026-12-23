@@ -20,25 +20,27 @@ When instructions conflict, resolve in this order:
 
 Known, approved deviations:
 
-- The projects reference shows tilted, overlapping cards. The owner requires **straight landscape cards** and permits a horizontal marquee/rail. Keep the reference's title block, oxblood strip, arcs, and progress controls; remove the tilt and overlap.
+- The projects reference shows tilted, overlapping cards. The owner requires **straight landscape cards** in a flat grid; remove the tilt, overlap and rail while keeping the editorial title block and oxblood-accented numbering.
 - The references use placeholder brand details (`PEHNAVA`, `Munshi AI`, etc.). Do not present placeholder names as real projects or clients without owner confirmation.
 - Reference chapter numbering is inconsistent (`01/04`, `03/04`, `04/04`, `05/06`). Normalise skill chapters to `01–04` unless the owner says otherwise.
 - Reference navigation includes `Journal` but no journal content exists. Do not ship dead links.
+- Reference buttons are dark pills; current direction uses **outlined, softly rounded controls** (10px radius, transparent fill, ink hairline border, oxblood-tint hover).
+- Reference glass cards / chrome rings / tilted code windows are replaced by straight seated artifacts (`DevTerminal`, `DesignSpecimen`); glass is limited to the scrolled header bar and static viewport edge blur.
 
 ## Reference map
 
 | Reference | Target | Reproduce faithfully | Allowed adaptation |
 | --- | --- | --- | --- |
-| `Hero-section-Asymetrical.png` | Desktop hero | Portrait right, stacked ABDUL/MOIZ left, orbit line, tool tiles, timeline, vertical credo | Real portrait cutout; responsive height |
-| `Hero-Section-symetrical.png` | Mobile/alternate hero | Portrait centered, name behind, symmetric orbit and tools | Use as mobile recomposition |
-| `about-section.png` | About | Editorial split, glass monoliths, code terminal, interests rail, stats, 01/02 | Photo sourcing for monoliths |
-| `Developement-subsection.png` | Skill 01 Development | Copy left, code editor, glass slabs, React tile, stack bar, feature row | May merge with Web Development details |
+| `Hero-section-Asymetrical.png` | Desktop hero | Portrait right, stacked ABDUL/MOIZ left, orbit line, tool tiles, timeline, vertical credo | Real full-colour cutout portrait; single static `ink-950` curved horizon path covering bottom fade and joining the marquee; rotating badge; no card/parallax |
+| `Hero-Section-symetrical.png` | Mobile/alternate hero | Portrait centered, name behind, symmetric orbit and tools | Mobile recomposition stacks name/copy → portrait → marquee |
+| `about-section.png` | About | Editorial split, glass monoliths, code terminal, interests rail, stats, 01/02 | Implemented as Tool Orbit (owner brain + 14 monochrome logo medallions); no monoliths |
+| `Developement-subsection.png` | Skill 01 Development | Copy left, code editor, glass slabs, React tile, stack bar, feature row | Implemented as straight `DevTerminal` (warm-ink window, verified stack transcript typed on scroll); no glass/React tiles/chrome ring |
 | `Web-developement-subsection.png` | Skill 01 detail / alternate | Browser mockup, chrome ring, stack bar, terminal card, feature row | Use only if it strengthens Development; do not create a fifth category unless approved |
-| `Visual-design-subsection.png` | Skill 02 Visual Design | Aa poster, Photoshop panel, glass identity card, palette strip, chrome ring, pager | Replace `PEHNAVA` with AM identity |
-| `Video-editing-subsection.png` | Skill 03 Video Editing | Film strip, edit bay, camera, Adobe tool tiles, feature row, pager | Source/licence camera and film stills |
-| `AI Filmmaking_ Cinematic Storytelling.png` | Skill 04 AI Filmmaking | Camera rig, cinematic still, prompt panel, AI tool chips, grade panel, pager | Source cinematic stills legally |
-| `Minimalist Portfolio Projects Showcase.png` | Projects | Sticky title block, filters, oxblood strip, arcs, dark cards, progress | **Straight cards; no tilt/overlap** |
-| `Cinematic Burgundy Portfolio Footer.png` | Contact + footer | Film strip, burgundy semicircle, monumental serif statement, link columns, socials | Split into Contact and Footer sections while preserving the closing composition |
+| `Visual-design-subsection.png` | Skill 02 Visual Design | Aa poster, Photoshop panel, glass identity card, palette strip, chrome ring, pager | Implemented as straight code-built `DesignSpecimen` (Inter + Instrument Serif `Aa` poster, `ink-950` AM identity card, five site-token swatches, desktop + phone wireframe; single serif glyph kerning scrub); no Playfair, glass, chrome ring or PEHNAVA |
+| `Video-editing-subsection.png` | Skill 03 Video Editing | Film strip, edit bay, camera, Adobe tool tiles, feature row, pager | Currently provisional straight graded colour plate (`film-still-desert.webp`) with parallax/spotlight; await owner graphics/licence |
+| `AI Filmmaking_ Cinematic Storytelling.png` | Skill 04 AI Filmmaking | Camera rig, cinematic still, prompt panel, AI tool chips, grade panel, pager | Currently provisional straight graded colour plate (`ai-still-tree.webp`) with parallax/spotlight; await owner graphics/licence |
+| `Minimalist Portfolio Projects Showcase.png` | Projects | Sticky title block, filters, oxblood strip, arcs, dark cards, progress | **Straight cards in a flat grid; no tilt/overlap/rail**; real projects pending owner |
+| `Cinematic Burgundy Portfolio Footer.png` | Contact + footer | Film strip, burgundy semicircle, monumental serif statement, link columns, socials | Contact doubles as closing footer: dark `ink-900` panel, mixed serif + bold sans headline, rotating dark badge, 46s film-still marquee, Explore/Connect columns, circular back-to-top; no separate footer |
 
 ## Workflow
 
@@ -103,9 +105,9 @@ Once static fidelity is approved, add motion following `.agents/skills/motion-en
 - [ ] Header height, gutters, and column proportions are within a reasonable tolerance.
 - [ ] The focal artifact cluster occupies the same relative area.
 - [ ] Accent rules and dots land on the same grid lines.
-- [ ] Buttons are pill-shaped, dark, with a real arrow icon.
+- [ ] Buttons are outlined, softly rounded controls (10px radius, transparent fill, ink hairline border, real arrow icon), not solid dark pills.
 - [ ] Background is cream, not white or grey.
-- [ ] Shadows are soft and directional; glass is limited to small artifacts.
+- [ ] Shadows are soft and directional; artifacts stay matte/solid (glass only on the scrolled header bar and static viewport edge blur).
 - [ ] Every artifact is code/SVG/licensed asset — no screenshot crops.
 - [ ] All content is real or clearly marked provisional.
 - [ ] The section is legible at 390px and 200% zoom.

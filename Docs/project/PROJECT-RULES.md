@@ -195,6 +195,8 @@ If code and documentation disagree, stop and resolve it. Do not silently drift.
 - One Lenis instance in `SmoothScrollProvider`.
 - Reveals animate **headings only** through `blurRevealHeading` (SplitText words/chars, opacity + y + blur → sharp in place, `clearProps`). No entrance tweens on copy, buttons, stats, cards or plates.
 - Marquees pause automatically offscreen (`IntersectionObserver`) and expose no manual controls, collapsing to a static wrapped row under reduced motion; rotating badges stop under reduced motion. Those and the 3px scroll progress bar are the only continuous/idle motion.
+- The Skills Web Development `DevTerminal` is the only character-typing motion: one scrubbed ScrollTrigger timeline reveals its 141 verified stack characters (`autoAlpha` per char, `scrub: 0.35`) and tracks the active char with an inline caret; no manual controls. Reduced motion and no-JS render the complete transcript statically with no caret; the caret/timeline clean up on unmount. Never invent terminal commands, packages, metrics or output outside the confirmed capabilities in `src/data/skills.ts`.
+- The Skills Visual Design `DesignSpecimen` is the only glyph-kerning motion: one scrubbed ScrollTrigger timeline moves its Instrument Serif `a` (`xPercent: 45 → 0`, `scrub: 0.35`) into its final overlap against the Inter `A`; all other specimen pieces are static, and reduced motion/no-JS show the pair statically kerned. Keep specimen copy truthful to `src/data/skills.ts`, use only real site tokens and `profile` fields, and add no images, canvas, monospace or new fonts to it.
 - Animate transform/opacity (plus short-lived heading-char blur); avoid layout properties, large blur filters and animating box-shadow.
 - No bounce/elastic easing.
 - No pinned sections in the current direction; prefer focus reveals + parallax + hover craft over pinning.
@@ -221,7 +223,7 @@ Required breakpoints:
 - Simplify plates or spacing when content crowds.
 - Touch targets ≥44×44px (social buttons, back-to-top and menu trigger are 44px circles).
 - Sticky header must not cover anchors.
-- Auto-hide header after leaving Hero: hides above the viewport on downward scroll, returns on upward scroll or a pointer within 32px of the top edge, stays visible while focus is inside or the mobile menu is open; hidden state is inert and click-through. Once scrolled (>24px) the header uses the owner-approved translucent-white glass bar (`rgb(255 255 255 / 0.78)`, `backdrop-filter: blur(22px) saturate(1.25)`, bottom hairline) so page content blurs cleanly beneath nav text; transparent at top and while the menu is open, opaque `cream-200` with no blur under `prefers-reduced-transparency: reduce`.
+- Auto-hide header after leaving Hero: hides above the viewport on downward scroll, returns on upward scroll or a pointer within 32px of the top edge, stays visible while focus is inside or the mobile menu is open; hidden state is inert and click-through. Once scrolled (>24px) the header uses the owner-approved translucent-white glass bar (`rgb(255 255 255 / 0.78)`, `backdrop-filter: blur(22px) saturate(1.25)`, soft drop shadow `0 12px 32px rgb(23 20 18 / 0.12)`, no border/outline) so page content blurs cleanly beneath nav text and the shadow separates it from content; transparent at top and while the menu is open, opaque `cream-200` with no blur under `prefers-reduced-transparency: reduce`.
 - Test with browser zoom at 200%.
 
 ---
@@ -257,7 +259,7 @@ Required breakpoints:
 - Two font families, latin subset, `display: swap`.
 - No huge PNGs, no unoptimized video, no remote runtime assets.
 - Grain via SVG filter or small tile.
-- `backdrop-filter` is allowed only for the fixed scrolled header glass bar (owner-approved: `rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`, hairline border; transparent at top/with menu open) and the fixed, transparent, mask-faded viewport edge-blur strips (no fill, border, card or glass panel). Under `prefers-reduced-transparency: reduce`, the header falls back to opaque `cream-200` with no blur and the edge strips hide. The vignette is a plain radial gradient. No other glass surfaces.
+- `backdrop-filter` is allowed only for the fixed scrolled header glass bar (owner-approved: `rgb(255 255 255 / 0.78)`, `blur(22px) saturate(1.25)`, soft drop shadow `0 12px 32px rgb(23 20 18 / 0.12)`, no border/outline; transparent at top/with menu open) and the fixed, transparent, mask-faded viewport edge-blur strips (no fill, border, card or glass panel). Under `prefers-reduced-transparency: reduce`, the header falls back to opaque `cream-200` with no blur and the edge strips hide. The vignette is a plain radial gradient. No other glass surfaces.
 - Budget: initial JS ≤ ~250KB gzipped, images within inventory ceilings.
 - Targets: Lighthouse mobile ≥90, LCP ≤2.5s, CLS ≤0.05, INP ≤200ms.
 - Test with 4× CPU throttling and Fast 3G.
