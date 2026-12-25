@@ -1,4 +1,6 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { cn } from "@/lib/cn";
 
@@ -8,32 +10,44 @@ type MarqueeProps = {
   children: ReactNode;
   label: string;
   description: string;
-  variant?: "band" | "film";
-  reverse?: boolean;
+  variant?: "band";
   className?: string;
 };
 
 /**
- * Presentational marquee track. No autonomous animation: parents scrub
- * `[data-marquee-track]` with a pinned GSAP ScrollTrigger (two identical
- * groups make a -50% travel seamless); reduced motion shows the first group
- * wrapped statically.
+ * Seamless autonomous marquee. Two identical groups make a -50% CSS loop;
+ * the track pauses offscreen and becomes a single static wrapped group when
+ * reduced motion is requested.
  */
 export function Marquee({
   children,
   label,
   description,
   variant = "band",
-  reverse = false,
   className,
 }: MarqueeProps) {
+  const root = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = root.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => element.dataset.offscreen = String(!entry.isIntersecting),
+      { rootMargin: "160px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div
+      ref={root}
       className={cn(styles.marquee, styles[variant], className)}
       role="group"
       aria-label={label}
       data-marquee
-      data-reverse={reverse}
+      data-offscreen="true"
     >
       <p className="sr-only">{description}</p>
 

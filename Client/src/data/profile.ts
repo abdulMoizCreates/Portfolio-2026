@@ -23,8 +23,6 @@ export const profile = {
     "Ideas, pixels and stories — building a creative future together.",
   footerNote: "Designed & Developed with Passion.",
   copyrightYear: "2026",
-  email: null,
-  location: null,
 } as const;
 
 // The reference timeline is the approved visual source. Confirm the dates and

@@ -16,7 +16,6 @@ export const projects: Project[] = [
     href: "https://feasto-murex.vercel.app/",
     cover: "/assets/projects/feasto-cover.webp",
     alt: "Feasto food ordering website homepage with a stacked burger hero image and menu, offers and cart navigation",
-    status: "published",
   },
   {
     slug: "rms",
@@ -32,7 +31,6 @@ export const projects: Project[] = [
     href: "https://rms-chi-three.vercel.app/",
     cover: "/assets/projects/rms-home-cover.webp",
     alt: "RMS restaurant management website homepage with a plated dish hero photograph and restaurant navigation",
-    status: "published",
   },
   {
     slug: "hcm-lite",
@@ -48,14 +46,8 @@ export const projects: Project[] = [
     href: "https://hcm-lite.vercel.app/",
     cover: "/assets/projects/hcm-lite-home-cover.webp",
     alt: "HCM Lite human capital management website homepage with its attendance, leave and payroll headline",
-    status: "published",
   },
 ];
-
-export const projectFilters = [
-  { id: "all", label: "All" },
-  { id: "web-apps", label: "Web Apps" },
-] as const;
 
 // Chapter copy from the approved projects reference.
 export const projectsIntro = {

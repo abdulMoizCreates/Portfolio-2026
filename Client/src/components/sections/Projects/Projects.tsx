@@ -34,19 +34,15 @@ function ProjectCard({ project, wide = false }: { project: Project; wide?: boole
         <div className={styles.cardBody}>
           <div className={styles.cardHead}>
             <h3 className={styles.cardTitle} data-project-title>
-              {project.href ? (
-                <a
-                  className={styles.cardLink}
-                  href={project.href}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {project.title}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ) : (
-                project.title
-              )}
+              <a
+                className={styles.cardLink}
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {project.title}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </h3>
             <span className={styles.cardIndex} aria-hidden="true">
               {project.index}
@@ -63,8 +59,7 @@ function ProjectCard({ project, wide = false }: { project: Project; wide?: boole
 
 export function Projects() {
   const scope = useRef<HTMLElement>(null);
-  const visible = projects.filter((project) => project.status === "published");
-  const hasPendingLinks = visible.some((project) => !project.href);
+  const visible = projects;
 
   useGSAP(
     () => {
@@ -175,21 +170,11 @@ export function Projects() {
           <p className={styles.body}>{projectsIntro.body}</p>
         </div>
 
-        {visible.length === 0 ? (
-          <p className={styles.empty}>No published projects yet.</p>
-        ) : (
-          <div className={styles.grid}>
-            {visible.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} wide={index === 2} />
-            ))}
-          </div>
-        )}
-
-        {visible.length > 0 && hasPendingLinks && (
-          // Destinations are pending owner approval; surface the status once
-          // instead of repeating a dead link on every card.
-          <p className={styles.note}>Project links are coming soon.</p>
-        )}
+        <div className={styles.grid}>
+          {visible.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} wide={index === 2} />
+          ))}
+        </div>
       </div>
     </section>
   );

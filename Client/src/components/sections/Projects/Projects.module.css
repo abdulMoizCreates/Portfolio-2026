@@ -137,31 +137,6 @@
   line-height: 1.4;
 }
 
-.note {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
-  color: var(--ink-500);
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.note::before {
-  width: 0.45rem;
-  height: 0.45rem;
-  flex: none;
-  border-radius: 50%;
-  background: var(--oxblood-800);
-  content: "";
-}
-
-.empty {
-  padding: 2.5rem 0;
-  color: var(--ink-500);
-  font-size: 0.9375rem;
-}
-
 /* Responsive -------------------------------------------------------------- */
 
 @media (max-width: 1023px) {

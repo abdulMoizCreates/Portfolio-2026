@@ -2,13 +2,13 @@
   --clip-radius: clamp(5px, 0.95cqw, 9px);
   --label-w: 7.2cqw;
   --label-gap: 1.7cqw;
-  --ruler-h: 4.2cqw;
-  --ruler-gap: 1.4cqw;
-  --track-gap: 1.5cqw;
+  --ruler-h: 3.4cqw;
+  --ruler-gap: 0.9cqw;
+  --track-gap: 1cqw;
   --playhead-w: clamp(11px, 2.5cqw, 17px);
   position: relative;
   width: 100%;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 3 / 2;
   margin: 0;
   overflow: hidden;
   border-radius: var(--radius-media);
@@ -108,7 +108,7 @@
 .sheet {
   position: absolute;
   z-index: 2;
-  top: 6.4cqw;
+  top: 5.4cqw;
   right: 4.6cqw;
   left: 4.6cqw;
   display: flex;
@@ -119,15 +119,15 @@
     inset 0 0 0 1px rgba(23, 20, 18, 0.045),
     0 2.2cqw 4.6cqw rgba(23, 20, 18, 0.13),
     0 0.35cqw 0.9cqw rgba(23, 20, 18, 0.06);
-  padding: 3.6cqw 4cqw 4cqw;
+  padding: 2.8cqw 3.4cqw 3cqw;
 }
 
 .sheetHeader {
   display: flex;
-  height: 4.8cqw;
+  height: 3.8cqw;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2.2cqw;
+  margin-bottom: 1.5cqw;
 }
 
 .sheetTitle {
@@ -277,19 +277,19 @@
 }
 
 .trackV1 {
-  height: 12.2cqw;
+  height: 7cqw;
 }
 
 .trackV2 {
-  height: 9.8cqw;
+  height: 5.5cqw;
 }
 
 .trackV3 {
-  height: 4.8cqw;
+  height: 3.4cqw;
 }
 
 .trackAudio {
-  height: 12cqw;
+  height: 7.2cqw;
 }
 
 .trackLabel {
@@ -352,39 +352,6 @@
   position: absolute;
   top: 0;
   bottom: 0;
-}
-
-/* Footage thumbnails ------------------------------------------------------- */
-
-.thumbs {
-  display: flex;
-  width: 100%;
-  height: 100%;
-  align-items: center;
-  gap: clamp(3px, 0.7cqw, 7px);
-  overflow: hidden;
-  padding: 0 clamp(5px, 1.1cqw, 12px);
-}
-
-.thumb {
-  position: relative;
-  display: block;
-  height: 6.7cqw;
-  flex: none;
-  aspect-ratio: 3 / 2;
-  overflow: hidden;
-  border-radius: clamp(3px, 0.5cqw, 6px);
-  background: var(--ink-800);
-  box-shadow: inset 0 0 0 1px rgba(248, 243, 236, 0.1);
-}
-
-.trackV2 .thumb {
-  height: 5.3cqw;
-}
-
-.thumbImg {
-  object-fit: cover;
-  filter: saturate(0.78) sepia(0.06) contrast(1.03) brightness(0.96);
 }
 
 /* Trim handles ------------------------------------------------------------- */
@@ -614,7 +581,7 @@
 
 @media (max-width: 899px) {
   .timeline {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
   }
 
   .sheet {
@@ -634,45 +601,37 @@
   .timeline {
     --label-w: 8.4cqw;
     --label-gap: 2cqw;
-    --ruler-h: 6cqw;
-    --ruler-gap: 1.8cqw;
-    --track-gap: 1.8cqw;
-    aspect-ratio: 1 / 1;
+    --ruler-h: 5cqw;
+    --ruler-gap: 1.4cqw;
+    --track-gap: 1.35cqw;
+    aspect-ratio: 4 / 3;
   }
 
   .sheet {
-    top: 6.2cqw;
+    top: 5.7cqw;
     border-radius: clamp(12px, 2.4cqw, 18px);
-    padding: 4.2cqw 4.4cqw 4.6cqw;
+    padding: 3.6cqw 4.4cqw 3.8cqw;
   }
 
   .sheetHeader {
-    height: 5.4cqw;
-    margin-bottom: 2.6cqw;
+    height: 4.7cqw;
+    margin-bottom: 2cqw;
   }
 
   .trackV1 {
-    height: 15cqw;
+    height: 9cqw;
   }
 
   .trackV2 {
-    height: 12cqw;
+    height: 7.2cqw;
   }
 
   .trackV3 {
-    height: 6.4cqw;
+    height: 4.2cqw;
   }
 
   .trackAudio {
-    height: 14.6cqw;
-  }
-
-  .trackV1 .thumb {
-    height: 8.4cqw;
-  }
-
-  .trackV2 .thumb {
-    height: 6.6cqw;
+    height: 9.2cqw;
   }
 
   .tick {

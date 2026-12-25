@@ -1,5 +1,3 @@
-import Image from "next/image";
-
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
@@ -11,22 +9,16 @@ const shots = [
     id: "plan",
     index: "01",
     label: "Plan",
-    src: "/assets/scenes/ai-still-tree.webp",
-    position: "50% 52%",
   },
   {
     id: "visualize",
     index: "02",
     label: "Visualize",
-    src: "/assets/scenes/film-still-mountain.webp",
-    position: "50% 56%",
   },
   {
     id: "realize",
     index: "03",
     label: "Realize",
-    src: "/assets/scenes/ai-still-city.webp",
-    position: "50% 54%",
   },
 ] as const;
 
@@ -47,7 +39,7 @@ const IDLE_DOT_ALPHA = 0.24;
 const ACTIVE_DOT_SCALE = 1.25;
 
 const ariaLabel =
-  "AI filmmaking storyboard illustration: a dark cinema monitor holds a 2.39:1 viewfinder with corner brackets, a faint rule-of-thirds grid, a centre reticle and a 2.39 : 1 ratio mark. A render scan sweeps three storyboard shots in sequence — 01 Plan, 02 Visualize, 03 Realize — turning each dim monochrome sketch in the three 16:9 storyboard cards into a full-colour frame while its progress segment fills, each card lights up as the active shot and the viewfinder previews it. The HUD stage label advances from 01 Plan to 02 Visualize to 03 Realize; a caption at the foot reads Storyboard / 03 shots beside four outlined tool chips: Runway, Pika, Kling and Sora.";
+  "AI filmmaking storyboard illustration: a dark cinema monitor holds a 2.39:1 viewfinder with corner brackets, a faint rule-of-thirds grid, a centre reticle and a 2.39 : 1 ratio mark. A render scan moves through three monochrome frame studies in sequence — 01 Plan, 02 Visualize, 03 Realize — while each frame's progress segment fills, its card lights up as the active shot, and the HUD stage label advances. A caption at the foot reads Storyboard / 03 shots beside four outlined tool chips: Runway, Pika, Kling and Sora.";
 
 export function buildFilmStoryboard(root: HTMLElement): ArtifactScene | null {
   const restoreStyles = captureSceneStyles(root);
@@ -57,7 +49,6 @@ export function buildFilmStoryboard(root: HTMLElement): ArtifactScene | null {
           const ratio = q<HTMLElement>("[data-film-ratio]")[0];
           const vfScan = q<HTMLElement>("[data-film-vf-scan]")[0];
           const vfShots = q<HTMLElement>("[data-film-shot]");
-          const shotImgs = q<HTMLElement>("[data-film-shot] img");
           const hudLabels = q<HTMLElement>("[data-film-hud]");
           const cardRings = q<HTMLElement>("[data-film-card-ring]");
           const cardShades = q<HTMLElement>("[data-film-card-shade]");
@@ -74,7 +65,6 @@ export function buildFilmStoryboard(root: HTMLElement): ArtifactScene | null {
             !ratio ||
             !vfScan ||
             vfShots.length !== count ||
-            shotImgs.length !== count ||
             hudLabels.length !== count ||
             cardRings.length !== count ||
             cardShades.length !== count ||
@@ -204,17 +194,6 @@ export function buildFilmStoryboard(root: HTMLElement): ArtifactScene | null {
                 sweepStart,
               )
               .fromTo(
-                shotImgs[index],
-                { scale: 1.06 },
-                {
-                  scale: 1,
-                  duration: SWEEP_DURATION,
-                  ease: SWEEP_EASE,
-                  transformOrigin: "50% 50%",
-                },
-                sweepStart,
-              )
-              .fromTo(
                 vfScan,
                 { left: "0%", autoAlpha: 0 },
                 {
@@ -323,14 +302,6 @@ export function FilmStoryboard() {
                 className={styles.shot}
                 data-film-shot={shot.id}
               >
-                <Image
-                  src={shot.src}
-                  alt=""
-                  fill
-                  sizes="(max-width: 899px) 92vw, 46vw"
-                  className={styles.shotImg}
-                  style={{ objectPosition: shot.position }}
-                />
               </div>
             ))}
 
@@ -424,27 +395,11 @@ export function FilmStoryboard() {
             >
               <div className={styles.cardFrame}>
                 <div className={styles.cardSketch}>
-                  <Image
-                    src={shot.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 899px) 30vw, 16vw"
-                    className={styles.cardSketchImg}
-                    style={{ objectPosition: shot.position }}
-                  />
                 </div>
                 <div
                   className={styles.cardRender}
                   data-film-card-render={shot.id}
                 >
-                  <Image
-                    src={shot.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 899px) 30vw, 16vw"
-                    className={styles.cardRenderImg}
-                    style={{ objectPosition: shot.position }}
-                  />
                 </div>
                 <span
                   className={styles.cardScan}

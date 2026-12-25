@@ -42,23 +42,10 @@ export function Hero() {
 
         const heading = root.querySelector<HTMLElement>("[data-hero-heading]");
         const ring = root.querySelector<HTMLElement>("[data-badge-ring]");
-        const track = root.querySelector<HTMLElement>("[data-marquee-track]");
 
-        // One pinned scrub stage for the Hero: scrolling down plays the
-        // heading focus pull, badge turn and marquee glide forward; scrolling
-        // up reverses them. Reduced motion / no-JS render the static frame.
-        const timeline = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: {
-            trigger: root,
-            start: "top top",
-            end: () => `+=${Math.round(window.innerHeight * 0.8)}`,
-            scrub: true,
-            pin: true,
-            anticipatePin: 0,
-            invalidateOnRefresh: true,
-          },
-        });
+        // Hero focus starts on load. The badge and marquee run independently
+        // of page scroll so the Hero remains lively while the visitor pauses.
+        const timeline = gsap.timeline();
 
         const headingCleanup = heading
           ? addHeadingScrub(timeline, heading, {
@@ -71,24 +58,13 @@ export function Hero() {
             })
           : undefined;
 
-        const span = Math.max(timeline.duration(), 1);
-
         if (ring) {
-          timeline.fromTo(
-            ring,
-            { rotation: 0 },
-            { rotation: 180, duration: span, ease: "none" },
-            0,
-          );
-        }
-
-        if (track) {
-          timeline.fromTo(
-            track,
-            { xPercent: 0 },
-            { xPercent: -50, duration: span, ease: "none" },
-            0,
-          );
+          gsap.to(ring, {
+            rotation: 360,
+            duration: 36,
+            ease: "none",
+            repeat: -1,
+          });
         }
 
         return () => {
@@ -107,7 +83,6 @@ export function Hero() {
       id="hero"
       className={styles.hero}
       aria-labelledby="hero-title"
-      data-hero-pin
     >
       <div className={cn("container", styles.inner)}>
         <div className={styles.copy}>

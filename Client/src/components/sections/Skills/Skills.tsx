@@ -97,12 +97,15 @@ export function Skills() {
           const headerH =
             document.querySelector<HTMLElement>("header")?.offsetHeight ?? 64;
           const nav = root.querySelector<HTMLElement>("nav");
+          const chapterIndicator = nav?.querySelector<HTMLElement>(
+            "[data-chapter-indicator]",
+          );
           const cleanups: Array<() => void> = [];
           const chapters = Array.from(
             root.querySelectorAll<HTMLElement>("[data-skill-scene]"),
           );
 
-          chapters.forEach((chapter) => {
+          chapters.forEach((chapter, index) => {
             const figure = chapter.querySelector<HTMLElement>("figure");
             const heading = chapter.querySelector<HTMLElement>("[data-skill-heading]");
             const builder = builders[chapter.id];
@@ -130,7 +133,15 @@ export function Skills() {
               },
             });
 
-            if (scene) timeline.add(scene.timeline, 0);
+            if (scene) {
+              if (chapter.id === "visual-design") {
+                // The type-tool clicks and Aa stamp play as a self-running
+                // design sequence; the chapter heading keeps its scroll reveal.
+                scene.timeline.play(0);
+              } else {
+                timeline.add(scene.timeline, 0);
+              }
+            }
 
             if (heading) {
               cleanups.push(
@@ -139,6 +150,25 @@ export function Skills() {
                   duration: 0.9,
                 }),
               );
+            }
+
+            if (chapterIndicator) {
+              const duration = Math.max(timeline.duration(), 1);
+              if (index === 0) {
+                timeline.set(chapterIndicator, { xPercent: 0 }, 0);
+              } else {
+                timeline.fromTo(
+                  chapterIndicator,
+                  { xPercent: (index - 1) * 100 },
+                  {
+                    xPercent: index * 100,
+                    duration,
+                    ease: "none",
+                    immediateRender: false,
+                  },
+                  0,
+                );
+              }
             }
           });
 
@@ -192,6 +222,11 @@ export function Skills() {
             const scene = figure && builder ? builder(figure) : null;
             if (!figure || !scene) return;
             if (scene.cleanup) cleanups.push(scene.cleanup);
+
+            if (chapter.id === "visual-design") {
+              scene.timeline.play(0);
+              return;
+            }
 
             const figureTimeline = gsap.timeline({
               defaults: { ease: "none" },
@@ -271,6 +306,11 @@ export function Skills() {
               <span className={styles.chapterLabel}>{chapter.label}</span>
             </a>
           ))}
+          <span
+            className={styles.chapterIndicator}
+            aria-hidden="true"
+            data-chapter-indicator
+          />
         </nav>
 
         {skillChapters.map((chapter, index) => {

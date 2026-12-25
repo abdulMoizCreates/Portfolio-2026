@@ -125,42 +125,6 @@ a.social:focus-visible {
   color: var(--ink-900);
 }
 
-.social:disabled {
-  border-color: rgba(243, 236, 228, 0.12);
-  color: var(--ink-500);
-  cursor: default;
-}
-
-.colNote {
-  max-width: 28ch;
-  margin-top: 0.8rem;
-  color: var(--grey-300);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-/* Film strip -------------------------------------------------------------- */
-
-.filmBand {
-  margin-top: clamp(2.5rem, 5vw, 4rem);
-}
-
-.filmStill {
-  position: relative;
-  flex: none;
-  width: clamp(12rem, 24vw, 22rem);
-  aspect-ratio: 3 / 2;
-  margin: 0 clamp(0.75rem, 1.4vw, 1.25rem) 0 0;
-  overflow: hidden;
-  border-radius: var(--radius-media);
-  background: var(--ink-800);
-}
-
-.filmImage {
-  object-fit: cover;
-  filter: saturate(0.62) sepia(0.08) contrast(1.04) brightness(0.82);
-}
-
 /* Bottom bar -------------------------------------------------------------- */
 
 .bottom {
@@ -257,11 +221,5 @@ a.social:focus-visible {
     width: 100%;
     justify-content: space-between;
     gap: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .filmStill {
-    width: clamp(10rem, 34vw, 18rem);
   }
 }

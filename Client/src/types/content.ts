@@ -53,14 +53,13 @@ export type Project = {
   // its card with an honest, shorter meta line.
   year?: string;
   role?: string;
-  href: string | null;
+  href: string;
   cover: string;
   alt: string;
-  status: "published" | "pending";
 };
 
 export type SocialLink = {
   label: string;
-  href: string | null;
+  href: string;
   icon: "github" | "youtube" | "linkedin" | "instagram";
 };

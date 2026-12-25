@@ -1,28 +1,18 @@
-import Image from "next/image";
-
 import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 import { captureSceneStyles, type ArtifactScene } from "./scene";
 import styles from "./VideoTimeline.module.css";
 
-const SCENES = {
-  street: "/assets/scenes/contact-film-02.webp",
-  skyline: "/assets/scenes/contact-film-01.webp",
-  dusk: "/assets/scenes/contact-film-03.webp",
-  mountain: "/assets/scenes/film-still-mountain.webp",
-  ridges: "/assets/scenes/film-still-desert.webp",
-} as const;
-
 const v1Clips = [
-  { id: "v1c1", left: "0%", width: "33%", thumbs: [SCENES.street, SCENES.skyline] },
-  { id: "v1c2", left: "36%", width: "27%", thumbs: [SCENES.mountain, SCENES.ridges] },
-  { id: "v1c3", left: "66%", width: "30%", thumbs: [SCENES.dusk, SCENES.skyline] },
+  { id: "v1c1", left: "0%", width: "33%" },
+  { id: "v1c2", left: "36%", width: "27%" },
+  { id: "v1c3", left: "66%", width: "30%" },
 ] as const;
 
 const v2Clips = [
-  { id: "v2b1", left: "36%", width: "19%", thumb: SCENES.ridges },
-  { id: "v2b2", left: "59%", width: "20%", thumb: SCENES.mountain },
+  { id: "v2b1", left: "36%", width: "19%" },
+  { id: "v2b2", left: "59%", width: "20%" },
 ] as const;
 
 const v3Clips = [
@@ -90,7 +80,7 @@ const audioClips = [
 ] as const;
 
 const ariaLabel =
-  "Monochrome video-editing timeline illustration: a cream editing sheet holds a 24-second time ruler, three video tracks and an audio track. V1 carries three dark footage clips with small muted cinematic thumbnails; V2 holds two B-roll clips that touch, then split as the first trims to a dashed alignment guide; V3 holds slim title and motion-graphics bars; A1 holds two audio clips whose waveforms draw in from the left. A vertical playhead with a rounded tab sweeps across the sequence while the timecode advances, beside monochrome transport controls and a caption reading Timeline / 24 fps.";
+  "Monochrome video-editing timeline illustration inspired by a compressed editing workspace: a cream editing sheet holds a 24-second time ruler, three compact video tracks shown as clean clip strips without thumbnails, and an audio track. V1 carries three footage strips; V2 holds two strips that touch, then split as the first trims to a dashed alignment guide; V3 holds slim title and motion-graphics bars; A1 holds two audio clips whose waveforms draw in from the left. A vertical playhead with a rounded tab sweeps across the sequence while the timecode advances, beside monochrome transport controls and a caption reading Timeline / 24 fps.";
 
 export function buildVideoTimeline(root: HTMLElement): ArtifactScene | null {
   const restoreStyles = captureSceneStyles(root);
@@ -104,13 +94,6 @@ export function buildVideoTimeline(root: HTMLElement): ArtifactScene | null {
           const v3Clips = q<HTMLElement>('[data-timeline-track="v3"]');
           const audioClips = q<HTMLElement>("[data-timeline-audio]");
           const waves = q<HTMLElement>("[data-timeline-wave-reveal]");
-          const thumbs = q<HTMLElement>("[data-timeline-thumb]");
-          const v1Thumbs = q<HTMLElement>(
-            '[data-timeline-track="v1"] [data-timeline-thumb]',
-          );
-          const v2Thumbs = q<HTMLElement>(
-            '[data-timeline-track="v2"] [data-timeline-thumb]',
-          );
           const markers = q<HTMLElement>("[data-timeline-marker]");
           const trimHandles = q<HTMLElement>("[data-timeline-trim-handle]");
           const guide = q<HTMLElement>("[data-timeline-guide]")[0];
@@ -126,10 +109,7 @@ export function buildVideoTimeline(root: HTMLElement): ArtifactScene | null {
             !guide ||
             !b1 ||
             !b2 ||
-            !markerSplit ||
-            !v1Thumbs.length ||
-            !v2Thumbs.length ||
-            !thumbs.length
+            !markerSplit
           ) {
             restoreStyles();
             return null;
@@ -197,19 +177,6 @@ export function buildVideoTimeline(root: HTMLElement): ArtifactScene | null {
               0.14 + index * 0.07,
             );
           });
-          timeline.fromTo(
-            v1Thumbs,
-            { autoAlpha: 0, scale: 1.12 },
-            {
-              autoAlpha: 1,
-              scale: 1,
-              duration: 0.16,
-              stagger: 0.045,
-              ease: "power2.out",
-            },
-            0.22,
-          );
-
           /* Ruler markers land on the V1 cut points */
           const markerEdit = markers.find(
             (marker) => marker.dataset.timelineMarker === "edit",
@@ -267,18 +234,6 @@ export function buildVideoTimeline(root: HTMLElement): ArtifactScene | null {
                 ease: "power2.out",
               },
               0.72,
-            )
-            .fromTo(
-              v2Thumbs,
-              { autoAlpha: 0, scale: 1.12 },
-              {
-                autoAlpha: 1,
-                scale: 1,
-                duration: 0.16,
-                stagger: 0.06,
-                ease: "power2.out",
-              },
-              0.84,
             );
 
           /* 0.94 — V3 title and motion-graphics bars */
@@ -492,23 +447,6 @@ export function VideoTimeline() {
                       data-timeline-clip={clip.id}
                       data-timeline-track="v1"
                     >
-                      <div className={styles.thumbs}>
-                        {clip.thumbs.map((src, index) => (
-                          <span
-                            key={`${clip.id}-${index}`}
-                            className={styles.thumb}
-                            data-timeline-thumb
-                          >
-                            <Image
-                              src={src}
-                              alt=""
-                              fill
-                              sizes="(max-width: 899px) 14vw, 8vw"
-                              className={styles.thumbImg}
-                            />
-                          </span>
-                        ))}
-                      </div>
                     </div>
                   ))}
                 </div>
@@ -550,17 +488,6 @@ export function VideoTimeline() {
                         styles.clipMid,
                       )}
                     >
-                      <div className={styles.thumbs}>
-                        <span className={styles.thumb} data-timeline-thumb>
-                          <Image
-                            src={v2Clips[0].thumb}
-                            alt=""
-                            fill
-                            sizes="(max-width: 899px) 12vw, 7vw"
-                            className={styles.thumbImg}
-                          />
-                        </span>
-                      </div>
                     </div>
                     <span
                       className={cn(styles.trimHandle, styles.trimLeft)}
@@ -581,17 +508,6 @@ export function VideoTimeline() {
                     data-timeline-clip={v2Clips[1].id}
                     data-timeline-track="v2"
                   >
-                    <div className={styles.thumbs}>
-                      <span className={styles.thumb} data-timeline-thumb>
-                        <Image
-                          src={v2Clips[1].thumb}
-                          alt=""
-                          fill
-                          sizes="(max-width: 899px) 12vw, 7vw"
-                          className={styles.thumbImg}
-                        />
-                      </span>
-                    </div>
                   </div>
                 </div>
               </div>

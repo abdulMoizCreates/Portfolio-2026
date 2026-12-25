@@ -14,6 +14,18 @@
   width: max-content;
   transform: translateX(0);
   will-change: transform;
+  animation: marquee-travel var(--marquee-duration, 34s) linear infinite;
+  animation-direction: normal;
+}
+
+.marquee[data-offscreen="true"] .track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-travel {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .group {
@@ -31,12 +43,7 @@
   color: var(--cream-100);
 }
 
-.film {
-  background: transparent;
-  color: var(--cream-100);
-}
-
-/* Reduced motion: one complete, static set instead of a scrubbed track ----- */
+/* Reduced motion: one complete, static set instead of an animated track. */
 
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .viewport {
@@ -44,6 +51,7 @@
   }
 
   .track {
+    animation: none;
     width: auto;
     flex-wrap: wrap;
     will-change: auto;

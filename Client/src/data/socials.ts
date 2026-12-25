@@ -1,9 +1,6 @@
 import type { SocialLink } from "@/types/content";
 
-// Owner-confirmed profile URLs (Instagram handle supplied 25 Dec 2026).
-// Entries whose URL is not yet confirmed should use `href: null`; Contact
-// renders those as visibly disabled "link coming soon" controls instead of
-// shipping a dead link, and only shows the pending note when one exists.
+// Owner-confirmed profile URLs, including Instagram, supplied 25 Dec 2026.
 export const socials: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/abdulMoizCreates", icon: "github" },
   { label: "YouTube", href: "https://www.youtube.com/@abdulMoizCreates", icon: "youtube" },

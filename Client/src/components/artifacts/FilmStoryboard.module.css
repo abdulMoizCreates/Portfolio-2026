@@ -82,12 +82,10 @@
   inset: 0;
   overflow: hidden;
   clip-path: inset(0% 0% 0% 0%);
-}
-
-.shotImg {
-  object-fit: cover;
-  filter: saturate(0.92) sepia(0.05) contrast(1.04) brightness(0.97);
-  transform: scale(1);
+  background:
+    radial-gradient(ellipse at 68% 67%, rgba(248, 243, 236, 0.15) 0 14%, transparent 15%),
+    linear-gradient(164deg, transparent 48%, rgba(248, 243, 236, 0.18) 48.3%, transparent 49%),
+    linear-gradient(180deg, var(--ink-800), var(--ink-950));
 }
 
 /* Scan beam (viewfinder + storyboard cards) --------------------------------- */
@@ -448,23 +446,23 @@
   content: "";
 }
 
-.cardSketchImg {
-  object-fit: cover;
-  filter: grayscale(1) brightness(0.56) contrast(0.7);
-  opacity: 0.92;
-}
-
 .cardRender {
   position: absolute;
   z-index: 1;
   inset: 0;
   overflow: hidden;
   clip-path: inset(0% 0% 0% 0%);
+  background: radial-gradient(ellipse at 67% 64%, rgba(248, 243, 236, 0.2) 0 14%, transparent 15%);
 }
 
-.cardRenderImg {
-  object-fit: cover;
-  filter: saturate(0.94) contrast(1.03) brightness(0.98);
+.cardRender::after {
+  position: absolute;
+  top: 58%;
+  right: 10%;
+  left: 10%;
+  height: 1px;
+  background: rgba(248, 243, 236, 0.38);
+  content: "";
 }
 
 .cardScan {
