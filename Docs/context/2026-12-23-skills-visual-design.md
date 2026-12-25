@@ -1,5 +1,7 @@
 # Conversation Context — Skills Visual Design Specimen (23 Dec 2026)
 
+> **Superseded 24 Dec 2026 by [`2026-12-24-skills-motion-design-isolation.md`](./2026-12-24-skills-motion-design-isolation.md).** The flat specimen board + single-glyph kerning scrub documented below was replaced the next day by the code-built motion-design workspace illustration (one scrubbed scene timeline) and one-per-screen chapter isolation. Keep this file as historical record only.
+
 > **Follow-up to [`2026-12-23-skills-dev-terminal.md`](./2026-12-23-skills-dev-terminal.md).** Second Skills placeholder replacement: Visual Design only, per owner request “now move on to the design subsection”. Video Editing and AI Filmmaking plates remain untouched pending owner direction.
 
 ## 1. Objective

@@ -24,8 +24,8 @@ Known, approved deviations:
 - The references use placeholder brand details (`PEHNAVA`, `Munshi AI`, etc.). Do not present placeholder names as real projects or clients without owner confirmation.
 - Reference chapter numbering is inconsistent (`01/04`, `03/04`, `04/04`, `05/06`). Normalise skill chapters to `01–04` unless the owner says otherwise.
 - Reference navigation includes `Journal` but no journal content exists. Do not ship dead links.
-- Reference buttons are dark pills; current direction uses **outlined, softly rounded controls** (10px radius, transparent fill, ink hairline border, oxblood-tint hover).
-- Reference glass cards / chrome rings / tilted code windows are replaced by straight seated artifacts (`DevTerminal`, `DesignSpecimen`); glass is limited to the scrolled header bar and static viewport edge blur.
+- Reference buttons are dark pills; current direction uses **outlined, softly rounded controls** (10px radius, transparent fill, ink hairline border) that fill solid `oxblood-800` with `cream-50` text/icon on hover.
+- Reference glass cards / chrome rings / tilted code windows / Photoshop panels are replaced by straight seated artifacts (`DevTerminal`, monochrome `DesignSpecimen` motion-design workspace illustration built from CSS + decorative inline SVG); glass is limited to the scrolled header bar and static viewport edge blur.
 
 ## Reference map
 
@@ -36,7 +36,7 @@ Known, approved deviations:
 | `about-section.png` | About | Editorial split, glass monoliths, code terminal, interests rail, stats, 01/02 | Implemented as Tool Orbit (owner brain + 14 monochrome logo medallions); no monoliths |
 | `Developement-subsection.png` | Skill 01 Development | Copy left, code editor, glass slabs, React tile, stack bar, feature row | Implemented as straight `DevTerminal` (warm-ink window, verified stack transcript typed on scroll); no glass/React tiles/chrome ring |
 | `Web-developement-subsection.png` | Skill 01 detail / alternate | Browser mockup, chrome ring, stack bar, terminal card, feature row | Use only if it strengthens Development; do not create a fifth category unless approved |
-| `Visual-design-subsection.png` | Skill 02 Visual Design | Aa poster, Photoshop panel, glass identity card, palette strip, chrome ring, pager | Implemented as straight code-built `DesignSpecimen` (Inter + Instrument Serif `Aa` poster, `ink-950` AM identity card, five site-token swatches, desktop + phone wireframe; single serif glyph kerning scrub); no Playfair, glass, chrome ring or PEHNAVA |
+| `Visual-design-subsection.png` + owner motion-design vector references (conversation attachments, 24 Dec 2026; superseded by owner monochrome-only direction same day) | Skill 02 Visual Design | Aa poster, Photoshop panel, glass identity card, palette strip, chrome ring, pager; owner references add selection bounding box with square handles, pen nib, bezier curve with anchor/handle nodes, large cursor arrow, vertical tool rail (pointer/nib/T/square), stacked layers, rounded palette strips, landscape image placeholder, four-point sparkle, faint circular backdrop/construction lines | Rejected as too scattered/multi-colour; reconstructed as the restrained **monochrome** `DesignSpecimen` workspace (cream/ink/grey only; no oxblood/sand): dot-grid `cream-300` mat, `cream-50` tool rail with `ink-950` active-tool circle, dark artboard with sheen + hairline ring holding Inter `A` + Instrument Serif italic `a` in a cream hairline selection box with four cream handles, `cream-50` inspector with easing graph card (handles, curve, anchors, control circles, pen nib), three layer rows, four monochrome tone swatches, `● Inter / Instrument Serif` caption and outlined pointer cursor; one scrubbed scroll-parallel cursor narrative (pointer drags artboard → clicks `T` → stamps `Aa` → clicks layer row; pen draws graph); CSS + decorative inline SVG only; no Playfair, glass, chrome ring, raster image, sparkle, image placeholder, identity card or PEHNAVA; all other marks decorative |
 | `Video-editing-subsection.png` | Skill 03 Video Editing | Film strip, edit bay, camera, Adobe tool tiles, feature row, pager | Currently provisional straight graded colour plate (`film-still-desert.webp`) with parallax/spotlight; await owner graphics/licence |
 | `AI Filmmaking_ Cinematic Storytelling.png` | Skill 04 AI Filmmaking | Camera rig, cinematic still, prompt panel, AI tool chips, grade panel, pager | Currently provisional straight graded colour plate (`ai-still-tree.webp`) with parallax/spotlight; await owner graphics/licence |
 | `Minimalist Portfolio Projects Showcase.png` | Projects | Sticky title block, filters, oxblood strip, arcs, dark cards, progress | **Straight cards in a flat grid; no tilt/overlap/rail**; real projects pending owner |
@@ -105,7 +105,7 @@ Once static fidelity is approved, add motion following `.agents/skills/motion-en
 - [ ] Header height, gutters, and column proportions are within a reasonable tolerance.
 - [ ] The focal artifact cluster occupies the same relative area.
 - [ ] Accent rules and dots land on the same grid lines.
-- [ ] Buttons are outlined, softly rounded controls (10px radius, transparent fill, ink hairline border, real arrow icon), not solid dark pills.
+- [ ] Buttons are outlined, softly rounded controls (10px radius, transparent fill, ink hairline border, real arrow icon; hover fills solid `oxblood-800` with `cream-50` text/icon), not solid dark pills.
 - [ ] Background is cream, not white or grey.
 - [ ] Shadows are soft and directional; artifacts stay matte/solid (glass only on the scrolled header bar and static viewport edge blur).
 - [ ] Every artifact is code/SVG/licensed asset — no screenshot crops.

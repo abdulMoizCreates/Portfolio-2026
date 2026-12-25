@@ -131,8 +131,8 @@
 
 .menuButton:hover {
   border-color: var(--oxblood-800);
-  background: color-mix(in srgb, var(--oxblood-800) 7%, transparent);
-  color: var(--oxblood-800);
+  background: var(--oxblood-800);
+  color: var(--cream-50);
 }
 
 @media (prefers-reduced-transparency: reduce) {

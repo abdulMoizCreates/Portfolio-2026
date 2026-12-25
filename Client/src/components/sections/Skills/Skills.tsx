@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } f
 
 import { DesignSpecimen } from "@/components/artifacts/DesignSpecimen";
 import { DevTerminal } from "@/components/artifacts/DevTerminal";
+import { VideoTimeline } from "@/components/artifacts/VideoTimeline";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { skillChapters } from "@/data/skills";
 import type { SkillChapter } from "@/types/content";
@@ -15,10 +16,6 @@ import { cn } from "@/lib/cn";
 import styles from "./Skills.module.css";
 
 const plates: Partial<Record<SkillChapter["id"], { src: string; alt: string }>> = {
-  "video-editing": {
-    src: "/assets/scenes/film-still-desert.webp",
-    alt: "Layered mountain ridges fading into a peach sunrise haze",
-  },
   "ai-filmmaking": {
     src: "/assets/scenes/ai-still-tree.webp",
     alt: "A sunlit path through a dense green forest",
@@ -217,6 +214,8 @@ export function Skills() {
                 <DevTerminal />
               ) : chapter.id === "visual-design" ? (
                 <DesignSpecimen />
+              ) : chapter.id === "video-editing" ? (
+                <VideoTimeline />
               ) : plate ? (
                 <figure className={styles.plate} onPointerMove={handleSpotlight}>
                   <Image

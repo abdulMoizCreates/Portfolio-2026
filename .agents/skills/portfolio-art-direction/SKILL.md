@@ -19,7 +19,7 @@ The references in `Docs/UI-images/` are the visual source of truth. This skill e
 
 ## North star
 
-The portfolio is an **editorial film about a creative technologist**, not a developer résumé. It should feel like a printed warm-paper magazine that learned to move: cream paper, charcoal ink, oxblood accents, oversized mixed typography, straight seated artifacts (warm-ink terminal, cream specimen board), colour photography, and a single curved ink horizon.
+The portfolio is an **editorial film about a creative technologist**, not a developer résumé. It should feel like a printed warm-paper magazine that learned to move: cream paper, charcoal ink, oxblood accents, oversized mixed typography, straight seated artifacts (warm-ink terminal, cream motion-design workspace illustration), colour photography, and a single curved ink horizon.
 
 Three qualities must coexist:
 
@@ -33,7 +33,7 @@ Three qualities must coexist:
 
 - Primary: **Inter** for navigation, labels, body copy, and the large grotesque display words.
 - Secondary: **Instrument Serif (italic)** for expressive headline fragments only.
-- Never introduce a third display family. System monospace is permitted only inside the code/terminal artifact (`DevTerminal`); the `DesignSpecimen` uses Inter + Instrument Serif only.
+- Never introduce a third display family. System monospace is permitted only inside the code/terminal artifact (`DevTerminal`); the `DesignSpecimen` workspace illustration uses Inter + Instrument Serif only plus decorative inline SVG marks in ink/cream.
 - Display sans is tight and heavy: approximately `letter-spacing: -0.06em`, `line-height: 0.86–0.9`.
 - Serif italic is large, low-contrast in usage, and never used for body copy.
 - No micro-labels, overlines, counters or uppercase captions; navigation and buttons are sentence case. Functional numerals appear only in the Skills chapter index (Instrument Serif italic 01–04).
@@ -67,7 +67,7 @@ Visual consistency comes from type, palette, and grid — not from repeating the
 | Hero | Asymmetric split: serif “I am” + two-line name + intro + outlined CTA left, full-colour cutout portrait right; symmetric stack on mobile | Single `ink-950` curved horizon rising from lower-left to right behind the portrait's lower-right covering its whole bottom fade and flowing into the ink disciplines marquee; rotating badge at portrait bottom-left | Glass cards, orbs/keylines, pointer parallax, other sections' artifacts |
 | About | Split spread: serif lead + two-line mixed headline + body + 3-stat row left; Tool Orbit right | Owner-supplied warm-ink halftone brain (tone-aware screen baked into the WebP) inside one hairline circle, orbited by 14 upright monochrome tool-logo medallions on an 88s clockwise CSS track | Hero portrait/curve, glass plates |
 | Skills — Web Development | Copy + straight seated artifact (figure left on desktop via even-chapter alternation) | Rounded `ink-950` `DevTerminal` window; truthful 141-character stack transcript typed on scroll with inline caret (system monospace only here) | Glass slabs, tilted code windows, other chapters' media |
-| Skills — Visual Design | Copy left, artifact right on desktop (third chapter, odd child) | Rounded `cream-300` `DesignSpecimen` board: `cream-50` `Aa` poster over an `oxblood-800` back card, `ink-950` AM identity card, five site-token palette swatches, desktop + phone wireframe strip; single serif `a` kerning scrub | Images, glass identity cards, chrome rings, Playfair, PEHNAVA |
+| Skills — Visual Design | Copy left, artifact right on desktop (third chapter, odd child) | Rounded `cream-300` **monochrome** `DesignSpecimen` motion-design workspace illustration (cream/ink/grey tokens only — no oxblood/sand accents): quiet dot-grid mat + inset hairline; `cream-50` vertical tool rail (pointer/pen/`T`/frame; active tool solid `ink-950` circle with `cream-50` glyph); dark `ink-950` rounded artboard with subtle radial sheen + concentric hairline ring holding oversized Inter 800 `A` + Instrument Serif italic `a` inside a cream hairline selection box with four solid cream square handles; `cream-50` inspector panel with a `cream-100` easing-graph card (grid, handle lines, `M8 53 C24 53 32 11 92 11` curve, ink anchor squares, cream/ink control circles, four-part pen nib parked at the endpoint), three layer rows (active `ink-950`/cream bars) and a pill tone tray of four monochrome swatches (`#121010`, `#3A3632`, `#8A827A`, `#E4DAD0`); bottom-left `● Inter / Instrument Serif` caption; macOS-style pointer cursor (`ink-950` fill, `cream-50` outline, `17×24` viewBox); one scrubbed scroll-parallel cursor narrative builds it (pointer drags artboard open → clicks `T` → stamps `Aa` → locks selection → clicks layer row → layers/tones; pen draws graph handles, controls, curve and end anchor) | Raster image, canvas, monospace, oxblood/sand accents inside the specimen, sparkle, image placeholder, AM identity card, glass cards, chrome rings, Playfair, PEHNAVA, scattered multi-colour collage |
 | Skills — Video Editing | Copy left / straight plate right on desktop | Straight landscape colour plate (`film-still-desert.webp`) with scrubbed parallax, pointer spotlight and hover colour warmth | Typographic artifacts, film-strip UI |
 | Skills — AI Filmmaking | Copy left / straight plate right on desktop (fifth chapter, odd child) | Straight landscape colour plate (`ai-still-tree.webp`) with scrubbed parallax, pointer spotlight and hover colour warmth | Camera rigs, prompt chips, grade panels |
 | Projects | Intro stack + flat grid of straight landscape cards | 16:10 covers, serif index numerals, pointer spotlight + gentle zoom/warmth; one honest pending-links note | Tilted/overlapping cards, horizontal rail |
@@ -96,7 +96,7 @@ Do not shrink the desktop composition. Recompose:
 
 - **Desktop (≥ 900px):** split spreads; Skills chapters alternate copy/artifact sides via DOM order; header shows full nav + outlined Contact button.
 - **Tablet (640–899px):** Skills stack copy then artifact (board 4:3, terminal 16:10); projects 2 columns (third full width); header collapses to monogram + circular menu trigger.
-- **Mobile (< 640px):** single column; Hero stacks name/copy → portrait with marquee below; Skills board becomes auto-height (16:10 poster, side-by-side identity + palette row with hex labels hidden, desktop + phone wireframe row); terminal auto height; projects 1 column; Contact columns stack, badge hidden.
+- **Mobile (< 640px):** single column; Hero stacks name/copy → portrait with marquee below; Skills `DesignSpecimen` becomes a square 1:1 frame (`--design-panel-h: 58cqw`) with the tool rail, artboard and inspector raised to `top: 14.5cqw` (left 4.5 / 13 / 64.3cqw), caption at `bottom: 4.8cqw` and cursor rest at `top: 57.6cqw / left: 55.5cqw` (zero overlaps at 320px); terminal auto height; projects 1 column; Contact columns stack, badge hidden.
 - All display type uses `clamp()`; never set a fixed desktop pixel size that overflows at 320–360px.
 - Hide purely atmospheric elements when they cause clutter; keep structural linework only if it aids hierarchy.
 

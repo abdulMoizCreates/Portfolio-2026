@@ -1,0 +1,692 @@
+.timeline {
+  --clip-radius: clamp(5px, 0.95cqw, 9px);
+  --label-w: 7.2cqw;
+  --label-gap: 1.7cqw;
+  --ruler-h: 4.2cqw;
+  --ruler-gap: 1.4cqw;
+  --track-gap: 1.5cqw;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: var(--cream-300);
+  box-shadow: 0 24px 60px rgba(23, 20, 18, 0.1);
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage::after {
+  position: absolute;
+  z-index: 30;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(23, 20, 18, 0.06);
+  content: "";
+  pointer-events: none;
+}
+
+/* Caption & transport ------------------------------------------------------ */
+
+.caption {
+  position: absolute;
+  z-index: 8;
+  bottom: 3.4cqw;
+  left: 5.2cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.3rem, 0.55cqw, 0.5rem);
+  margin: 0;
+  color: var(--ink-500);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.62rem, 1.15cqw, 0.76rem);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.captionDot {
+  width: clamp(4px, 0.5cqw, 6px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink-900);
+}
+
+.transport {
+  position: absolute;
+  z-index: 8;
+  right: 5.2cqw;
+  bottom: 1.7cqw;
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.18rem, 0.55cqw, 0.45rem);
+  border-radius: var(--radius-pill);
+  background: var(--cream-50);
+  box-shadow:
+    inset 0 0 0 1px rgba(23, 20, 18, 0.055),
+    0 0.9cqw 2cqw rgba(23, 20, 18, 0.13),
+    0 0.2cqw 0.5cqw rgba(23, 20, 18, 0.06);
+  padding: clamp(0.24rem, 0.55cqw, 0.4rem) clamp(0.3rem, 0.7cqw, 0.5rem);
+}
+
+.transportGlyph {
+  display: grid;
+  width: clamp(0.9rem, 2.1cqw, 1.3rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-500);
+}
+
+.transportGlyph svg {
+  width: 62%;
+  height: 62%;
+}
+
+.transportPlay {
+  width: clamp(1.5rem, 3.2cqw, 2.1rem);
+  background: var(--ink-950);
+  color: var(--cream-50);
+}
+
+.transportPlay svg {
+  width: 50%;
+  height: 50%;
+}
+
+/* Sheet -------------------------------------------------------------------- */
+
+.sheet {
+  position: absolute;
+  z-index: 2;
+  top: 6.4cqw;
+  right: 4.6cqw;
+  left: 4.6cqw;
+  display: flex;
+  flex-direction: column;
+  border-radius: clamp(10px, 1.5cqw, 18px);
+  background: var(--cream-50);
+  box-shadow:
+    inset 0 0 0 1px rgba(23, 20, 18, 0.045),
+    0 2.2cqw 4.6cqw rgba(23, 20, 18, 0.13),
+    0 0.35cqw 0.9cqw rgba(23, 20, 18, 0.06);
+  padding: 3.6cqw 4cqw 4cqw;
+}
+
+.sheetHeader {
+  display: flex;
+  height: 4.8cqw;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.2cqw;
+}
+
+.sheetTitle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: clamp(0.3rem, 0.7cqw, 0.55rem);
+  min-width: 0;
+}
+
+.sheetTitleSerif {
+  color: var(--ink-900);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(1rem, 0.8rem + 0.8cqw, 1.42rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sheetTitleNum {
+  color: var(--ink-500);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.62rem, 0.52rem + 0.45cqw, 0.8rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+}
+
+.timecode {
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--cream-100);
+  box-shadow: inset 0 0 0 1px rgba(23, 20, 18, 0.05);
+  padding: clamp(0.24rem, 0.6cqw, 0.42rem) clamp(0.45rem, 1.05cqw, 0.72rem);
+  color: var(--ink-700);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.6rem, 0.5rem + 0.55cqw, 0.78rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Timeline area & ruler ---------------------------------------------------- */
+
+.timelineArea {
+  position: relative;
+}
+
+.rulerRow {
+  display: grid;
+  height: var(--ruler-h);
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  column-gap: var(--label-gap);
+  margin-bottom: var(--ruler-gap);
+}
+
+.rulerLane {
+  position: relative;
+  height: 100%;
+}
+
+.rulerLane::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(23, 20, 18, 0.12);
+  content: "";
+}
+
+.tick {
+  position: absolute;
+  bottom: 0;
+  width: 1px;
+  height: 0.85cqw;
+  background: rgba(23, 20, 18, 0.24);
+  transform-origin: 50% 100%;
+}
+
+.tickMajor {
+  height: 1.65cqw;
+  background: rgba(23, 20, 18, 0.42);
+}
+
+.rulerLabel {
+  position: absolute;
+  top: 0;
+  color: var(--ink-500);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.56rem, 0.47rem + 0.5cqw, 0.72rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rulerLabel[data-timeline-align="mid"] {
+  transform: translateX(-50%);
+}
+
+.rulerLabel[data-timeline-align="end"] {
+  transform: translateX(-100%);
+}
+
+.marker {
+  --marker-size: clamp(7px, 1.7cqw, 11px);
+  position: absolute;
+  bottom: calc(var(--marker-size) * -0.5 + 1px);
+  z-index: 3;
+  display: grid;
+  width: var(--marker-size);
+  height: var(--marker-size);
+  margin-left: calc(var(--marker-size) * -0.5);
+  place-items: center;
+}
+
+.markerShape {
+  width: 58%;
+  height: 58%;
+  border-radius: 16%;
+  background: var(--ink-900);
+  box-shadow: 0 0 0 0.32cqw var(--cream-50);
+  transform: rotate(45deg);
+}
+
+/* Tracks ------------------------------------------------------------------- */
+
+.tracks {
+  display: flex;
+  flex-direction: column;
+  gap: var(--track-gap);
+}
+
+.trackRow {
+  display: grid;
+  grid-template-columns: var(--label-w) minmax(0, 1fr);
+  column-gap: var(--label-gap);
+  align-items: stretch;
+}
+
+.trackV1 {
+  height: 12.2cqw;
+}
+
+.trackV2 {
+  height: 9.8cqw;
+}
+
+.trackV3 {
+  height: 4.8cqw;
+}
+
+.trackAudio {
+  height: 12cqw;
+}
+
+.trackLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(2px, 0.5cqw, 0.42rem);
+  color: var(--ink-500);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.54rem, 0.45rem + 0.5cqw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.trackIcon {
+  width: clamp(9px, 1.45cqw, 12px);
+  height: auto;
+  flex: none;
+}
+
+.lane {
+  position: relative;
+  min-width: 0;
+  border-radius: clamp(5px, 1.05cqw, 11px);
+  background: rgba(23, 20, 18, 0.038);
+}
+
+/* Clip surfaces ------------------------------------------------------------ */
+
+.clipSurface {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-radius: var(--clip-radius);
+}
+
+.clipAbs {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+.clipFill {
+  position: absolute;
+  inset: 0;
+}
+
+.clipDark {
+  background: var(--ink-950);
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 236, 0.08);
+}
+
+.clipMid {
+  background: var(--ink-700);
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 236, 0.09);
+}
+
+.clipShell {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+
+/* Footage thumbnails ------------------------------------------------------- */
+
+.thumbs {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  gap: clamp(3px, 0.7cqw, 7px);
+  overflow: hidden;
+  padding: 0 clamp(5px, 1.1cqw, 12px);
+}
+
+.thumb {
+  position: relative;
+  display: block;
+  height: 6.7cqw;
+  flex: none;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: clamp(3px, 0.5cqw, 6px);
+  background: var(--ink-800);
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 236, 0.1);
+}
+
+.trackV2 .thumb {
+  height: 5.3cqw;
+}
+
+.thumbImg {
+  object-fit: cover;
+  filter: saturate(0.78) sepia(0.06) contrast(1.03) brightness(0.96);
+}
+
+/* Trim handles ------------------------------------------------------------- */
+
+.trimHandle {
+  --trim-w: clamp(3px, 0.55cqw, 6px);
+  position: absolute;
+  z-index: 3;
+  top: 27%;
+  bottom: 27%;
+  width: var(--trim-w);
+  border-radius: var(--radius-pill);
+  background: var(--cream-50);
+  box-shadow:
+    0 0 0 1px rgba(23, 20, 18, 0.16),
+    0 0.25cqw 0.6cqw rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.trimLeft {
+  left: calc(var(--trim-w) * -0.5);
+}
+
+.trimRight {
+  right: calc(var(--trim-w) * -0.5);
+}
+
+/* Motion-graphics bars ----------------------------------------------------- */
+
+.graphicBar {
+  padding: 0 clamp(5px, 1.05cqw, 11px);
+}
+
+.graphicDeep {
+  color: var(--cream-50);
+  background: var(--ink-950);
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 236, 0.07);
+}
+
+.graphicLight {
+  color: var(--ink-900);
+  background: var(--cream-100);
+  box-shadow: inset 0 0 0 1px rgba(23, 20, 18, 0.08);
+}
+
+.graphicMid {
+  background: var(--ink-600);
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 236, 0.06);
+}
+
+.graphicTitle {
+  display: inline-flex;
+  width: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: clamp(3px, 0.6cqw, 6px);
+}
+
+.graphicLetter {
+  flex: none;
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.54rem, 0.46rem + 0.42cqw, 0.74rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.graphicRule {
+  display: block;
+  width: 100%;
+  max-width: 62%;
+  height: clamp(2px, 0.32cqw, 3px);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--cream-50) 62%, transparent);
+}
+
+.graphicLower {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  gap: clamp(3px, 0.65cqw, 7px);
+}
+
+.graphicDot {
+  width: clamp(5px, 0.95cqw, 9px);
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink-900);
+}
+
+.graphicStack {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: clamp(2px, 0.35cqw, 3.5px);
+}
+
+.graphicRuleShort {
+  display: block;
+  width: 68%;
+  height: clamp(2px, 0.32cqw, 3px);
+  border-radius: var(--radius-pill);
+  background: rgba(23, 20, 18, 0.72);
+}
+
+.graphicRuleTiny {
+  display: block;
+  width: 42%;
+  height: clamp(2px, 0.32cqw, 3px);
+  border-radius: var(--radius-pill);
+  background: rgba(23, 20, 18, 0.32);
+}
+
+/* Audio -------------------------------------------------------------------- */
+
+.audioClip {
+  background: var(--cream-100);
+  box-shadow: inset 0 0 0 1px rgba(23, 20, 18, 0.075);
+}
+
+.waveReveal {
+  position: absolute;
+  inset: clamp(4px, 0.8cqw, 9px) clamp(5px, 1.05cqw, 11px);
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.waveForm {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.waveForm path {
+  fill: none;
+  stroke: var(--ink-900);
+  stroke-linecap: round;
+  stroke-width: clamp(1.4px, 0.34cqw, 2.1px);
+  vector-effect: non-scaling-stroke;
+}
+
+/* Alignment guide ---------------------------------------------------------- */
+
+.guideLayer {
+  position: absolute;
+  z-index: 4;
+  top: calc(var(--ruler-h) + var(--ruler-gap));
+  right: 0;
+  bottom: 0;
+  left: calc(var(--label-w) + var(--label-gap));
+  pointer-events: none;
+}
+
+.alignGuide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed rgba(23, 20, 18, 0.45);
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Playhead ----------------------------------------------------------------- */
+
+.playheadTrack {
+  position: absolute;
+  z-index: 8;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: calc(var(--label-w) + var(--label-gap));
+  pointer-events: none;
+}
+
+.playheadLine {
+  position: absolute;
+  top: 2.2cqw;
+  bottom: 0;
+  left: 100%;
+  width: clamp(1.5px, 0.22cqw, 2.2px);
+  border-radius: var(--radius-pill);
+  background: var(--ink-950);
+  box-shadow: 0 0 0 0.3cqw rgba(248, 243, 236, 0.82);
+  transform: translateX(-50%);
+}
+
+.playheadHead {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: clamp(11px, 2.5cqw, 17px);
+  color: var(--ink-950);
+  filter: drop-shadow(0 0.35cqw 0.6cqw rgba(23, 20, 18, 0.28));
+  transform: translateX(-50%);
+}
+
+.playheadHead svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.playheadHead path {
+  stroke: var(--cream-50);
+  stroke-width: 1.1px;
+  paint-order: stroke fill;
+  vector-effect: non-scaling-stroke;
+}
+
+.playheadDot {
+  position: absolute;
+  bottom: 0;
+  left: 100%;
+  width: clamp(5px, 0.9cqw, 8px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ink-950);
+  box-shadow: 0 0 0 0.24cqw var(--cream-50);
+  transform: translate(-50%, 40%);
+}
+
+/* Responsive --------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  .timeline {
+    aspect-ratio: 4 / 3;
+  }
+
+  .sheet {
+    top: 4.2cqw;
+  }
+
+  .caption {
+    bottom: 2.4cqw;
+  }
+
+  .transport {
+    bottom: 1.3cqw;
+  }
+}
+
+@media (max-width: 639px) {
+  .timeline {
+    --label-w: 8.4cqw;
+    --label-gap: 2cqw;
+    --ruler-h: 6cqw;
+    --ruler-gap: 1.8cqw;
+    --track-gap: 1.8cqw;
+    aspect-ratio: 1 / 1;
+  }
+
+  .sheet {
+    top: 6.2cqw;
+    border-radius: clamp(12px, 2.4cqw, 18px);
+    padding: 4.2cqw 4.4cqw 4.6cqw;
+  }
+
+  .sheetHeader {
+    height: 5.4cqw;
+    margin-bottom: 2.6cqw;
+  }
+
+  .trackV1 {
+    height: 15cqw;
+  }
+
+  .trackV2 {
+    height: 12cqw;
+  }
+
+  .trackV3 {
+    height: 6.4cqw;
+  }
+
+  .trackAudio {
+    height: 14.6cqw;
+  }
+
+  .trackV1 .thumb {
+    height: 8.4cqw;
+  }
+
+  .trackV2 .thumb {
+    height: 6.6cqw;
+  }
+
+  .tick {
+    height: 1.5cqw;
+  }
+
+  .tickMajor {
+    height: 2.8cqw;
+  }
+
+  .playheadLine {
+    top: 3.4cqw;
+  }
+
+  .caption {
+    bottom: 3.6cqw;
+  }
+
+  .transport {
+    bottom: 2.4cqw;
+  }
+}

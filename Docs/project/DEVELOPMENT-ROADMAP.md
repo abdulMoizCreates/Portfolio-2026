@@ -1,6 +1,6 @@
 # Development Roadmap — Portfolio 2026
 
-**Status:** Editorial implementation and creative/motion pass complete across Hero, About, Skills, Projects and Contact; About redesigned to the owner-directed halftone brain + tool orbit (22 December 2026); Skills Web Development placeholder replaced with the code-built scroll-typing `DevTerminal` and Visual Design placeholder replaced with the code-built `DesignSpecimen` type/palette/wireframe board (23 December 2026); responsive/keyboard/reduced-motion/motion QA verified. Remaining blockers are owner-supplied content (project links, contact email, social URLs, location/timezone, confirmed timeline/stats, project names, extra “Others” tool names, remaining Video Editing + AI Filmmaking Skills graphics/direction) plus launch hardening (Lighthouse/axe, zoom/reflow, favicon/OG).  
+**Status:** Editorial implementation and creative/motion pass complete across Hero, About, Skills, Projects and Contact; About redesigned to the owner-directed halftone brain + tool orbit (22 December 2026); Skills Web Development placeholder replaced with the code-built scroll-typing `DevTerminal` and Visual Design placeholder replaced with the code-built monochrome, cursor-narrated `DesignSpecimen` motion-design workspace illustration (24 December 2026; reconstructed monochrome-only same day after owner direction), with every Skills chapter given one scroll-driven motion idea and isolated one-per-screen chapter spacing, and all site buttons converted to solid oxblood hover fills; responsive/keyboard/reduced-motion/motion QA verified. Remaining blockers are owner-supplied content (project links, contact email, social URLs, location/timezone, confirmed timeline/stats, project names, extra “Others” tool names, remaining Video Editing + AI Filmmaking Skills graphics/direction) plus launch hardening (Lighthouse/axe, zoom/reflow, favicon/OG).  
 **Rule:** Finish and verify one phase before starting the next. Never accumulate broken states.
 
 ---
@@ -108,27 +108,28 @@
 
 ## Phase 6 — Skills (four chapters)
 
-**Status: Complete (Dev terminal + Design specimen built; Video Editing + AI Filmmaking plates remain pending owner graphics/direction)**
+**Status: Complete (Dev terminal + Design motion-design workspace built; chapter isolation + scroll-driven motion across all four chapters; Video Editing + AI Filmmaking plates remain pending owner graphics/direction)**
 
 - [x] Four alternating chapters (Web Development, Visual Design, Video Editing, AI Filmmaking) built from `src/data/skills.ts`.
-- [x] Four-column chapter index: sticky below header at ≥ 900px with cream backdrop; static in-flow row on mobile.
-- [x] Active chapter scroll-spy (rAF scroll listener) + `aria-current="location"` + oxblood underline; anchor scrolling honours `scroll-margin-top` beneath header and sticky index.
+- [x] Four-column chapter index: sticky below header at ≥ 900px with cream backdrop across gutters and a `box-shadow: 0 calc(-1 * var(--header-h)) 0 0 var(--cream-200)` band covering the header-height strip above the index; static in-flow row on mobile (2 columns ≤ 639px).
+- [x] Chapter isolation: desktop ≥ 900px each chapter `min-height: calc(100svh - var(--header-h) - 7rem)` with vertically centred content and `scroll-margin-top: calc(var(--header-h) + 5.65rem)`; stacked ≤ 899px `row-gap: clamp(2rem, 5vw, 2.75rem)`, `padding-top: clamp(3.25rem, 10vw, 5rem)`, `padding-bottom: clamp(5.5rem, 12vw, 6.5rem)` (first top / last bottom reset), `scroll-margin-top: calc(var(--header-h) + 1.25rem)`, so every anchor lands with only the target chapter visible.
+- [x] Active chapter scroll-spy (rAF scroll listener, 42% line) + `aria-current="location"` + oxblood underline; anchor scrolling via Lenis honours `scroll-margin-top`.
 - [x] Heading-only blur reveal per chapter; body/capability rows render immediately.
 - [x] Web Development placeholder plate replaced with code-built `DevTerminal` (owner request): rounded `ink-950` terminal (`figure role="img"` + descriptive `aria-label`), truthful verified stack only (Frontend / Backend / API & Systems), 141 system-monospace chars typed on scroll (`scrub: 0.35`) with an inline caret tracking the active char; complete static transcript without caret under reduced motion and no-JS; no manual controls.
-- [x] Visual Design placeholder plate replaced with code-built `DesignSpecimen` (owner follow-up “now move on to the design subsection”): straight rounded `cream-300` specimen board (`figure role="img"` + descriptive `aria-label`) holding an oversized `Aa` type poster (Inter 800 + Instrument Serif italic, `cream-50` card over `oxblood-800` back card, crop marks, caption “Inter / Instrument Serif”), `ink-950` identity card (`AmMonogram`, Abdul Moiz, Creative Technologist), `cream-50` palette card of five real site tokens (ink, grey, sand, cream, oxblood), and desktop + phone UI wireframe strip; one scrubbed ScrollTrigger timeline kerns the serif `a` (`xPercent 45 → 0`, `scrub: 0.35`) into its final overlap against the Inter `A` and reverses on scroll back; all other pieces static; statically kerned under reduced motion/no-JS; no image, SVG, canvas, monospace or new font.
+- [x] Visual Design placeholder plate rebuilt (owner reference direction) as a code-built **monochrome** motion-design workspace (`DesignSpecimen`), reconstructed 24 Dec 2026 to remove the rejected scattered/multi-colour collage: rounded `cream-300` frame (`figure role="img"` + descriptive `aria-label`, quiet dot-grid mat + 1px inner inset hairline) holding a `cream-50` vertical tool rail (pointer/pen/`T`/frame; active tool solid `ink-950` circle with `cream-50` glyph), a dark `ink-950` rounded artboard (radial sheen, concentric hairline ring, separate shadow layer) with oversized Inter 800 `A` (`cream-50`) + Instrument Serif italic `a` (`cream-200`) inside a cream hairline selection box with four solid cream square handles, and a `cream-50` inspector panel (same height as the artboard) with a `cream-100` easing-graph card (`M8 53 C24 53 32 11 92 11`; 0.7px/48% ink handle lines, ink anchor squares, cream/ink control circles, four-part cream/ink pen nib parked at `translate(92 11)`), three stacked layer rows (active first row `ink-950` with cream bars; inactive `cream-100`/ink), a pill tone tray of four monochrome swatches (`#121010`, `#3A3632`, `#8A827A`, `#E4DAD0`), and the bottom-left `● Inter / Instrument Serif` caption. Cream/ink/grey tokens only (no oxblood, sand, sparkle, image placeholder, identity card or landscape); no raster image, canvas, monospace or new font (decorative inline SVG + CSS only). One scrubbed ScrollTrigger timeline (`scrub: 0.4`, total 1.60s) runs a scroll-parallel cursor narrative: pointer drags the artboard clip-path open → clicks the type tool (highlight swaps) → clicks stamp points (`A` then serif `a`, selection box + handles lock on) → clicks the first layer row (layers unfold, tone dots pop, tool returns to pointer, pointer returns to rest); in parallel the pen cursor enters the graph, draws both handle lines, pops the control points, draws the easing curve while riding its tip, and places the end anchor. Reverses on scroll back; statically complete under reduced motion/no-JS with zero inline animation styles; zero focusable children.
 - [x] One straight landscape plate per remaining photographic chapter (Video Editing, AI Filmmaking) with scrubbed parallax + pointer spotlight + hover colour warmth; `visual-lily.webp` and `ai-still-city.webp` remain unreferenced in `public/assets/scenes/`.
-- [x] Reduced motion: static plates/index, no split chars, terminal fully typed without caret, specimen pair statically kerned.
-- [x] No WebGL canvas, chrome ring, glass slabs, floating tiles or tilted/floating code windows in the current direction (the terminal is straight, rounded and seated in the normal Skills grid; the specimen board is straight and seated).
-- [x] QA (23 Dec 2026): `DesignSpecimen` 1553 passed / 0 failed across 12 viewports (320–2560) + reduced-motion/no-JS states, 38 / 0 dynamic wheel/resize/reduced-motion tests; `DevTerminal` regression 1183 / 0 (updated for two remaining plates) + 26 / 0 dynamic; `qa-no-toggle` ALL PASSED, header QA 256 / 0, atmosphere QA 1010 / 0 on the production build.
+- [x] Reduced motion: static plates/index, no split chars, terminal fully typed without caret, `DesignSpecimen` timeline skipped so the full final monochrome workspace renders statically with zero inline animation styles (no inline dasharray/dashoffset/transform/opacity; pen keeps only its static `transform="translate(92 11)"`).
+- [x] No WebGL canvas, chrome ring, glass slabs, floating tiles or tilted/floating code windows in the current direction (the terminal is straight, rounded and seated in the normal Skills grid; the workspace illustration sits straight in its rounded frame).
+- [x] QA (24 Dec 2026): monochrome `DesignSpecimen` static suite **1928 passed / 0 failed** (13 viewports 320–2560 + 6 reduced-motion + 4 no-JS states) and dynamic suite **168 passed / 0 failed** (Lenis wheel down/up scrub, phase narrative for drag/clip, tool swap, `Aa` stamps, selection/handles, layer click/unfold, pen handles/controls/curve/end anchor, resize 1440→1180→390→1440, runtime reduced-motion toggle/restore with clean pen inline style, zero console errors); `qa-skills-isolation` **1762 passed / 0 failed** (desktop 6 viewports + stacked 7 viewports + reduced motion, anchor landings, active nav, only-active-chapter visibility); `DevTerminal` regression 1183 / 0 + dynamic 26 / 0; `qa-no-toggle` ALL PASSED (solid `oxblood-800` button/menu-button hover and solid `cream-100` Contact social/to-top hover); header QA 256 / 0; atmosphere QA 1010 / 0 on the production build.
 
 **Remaining work**
 
-- Owner review of the Web Development `DevTerminal` and Visual Design `DesignSpecimen`; do not start Video Editing or AI Filmmaking replacements until the owner directs the next one (owner-supplied graphics/direction).
+- Owner review of the Web Development `DevTerminal` and the monochrome cursor-narrated Visual Design `DesignSpecimen` workspace; do not start Video Editing or AI Filmmaking replacements until the owner directs the next one (owner-supplied graphics/direction).
 
 **Acceptance criteria**
 
-- Each chapter is distinct via alternating composition and copy; anchor navigation lands below the sticky index.
-- Page remains performant; all four chapters usable at 360–1672px and keyboard navigable.
+- Each chapter is distinct via alternating composition and copy; anchor navigation lands on an isolated, fully visible chapter below the sticky index (desktop) or below the header with previous chapter content out of view (stacked).
+- Page remains performant; all four chapters usable at 320–2560px and keyboard navigable.
 - No fifth chapter added.
 
 **Blockers**
@@ -201,7 +202,7 @@
 
 - [x] Replace repetitive per-element entrances with heading-only SplitText blur-focus reveal (`blurRevealHeading`).
 - [x] Remove copy/button/card/stat/plate entrance tweens and clip-path wipes; keep content readable immediately.
-- [x] Add global scroll progress bar, Hero marquee/magnetic CTA, About parallax/counters, Skills sticky index/spotlight, Projects spotlight, Contact film marquee/badges; remove awkward Hero pointer parallax. (Skills Web Development `DevTerminal` scrubbed typing and Visual Design `DesignSpecimen` serif-glyph kerning scrub added 23 Dec 2026.)
+- [x] Add global scroll progress bar, Hero marquee/magnetic CTA, About parallax/counters, Skills sticky index/spotlight, Projects spotlight, Contact film marquee/badges; remove awkward Hero pointer parallax. (Skills Web Development `DevTerminal` scrubbed typing and Visual Design monochrome cursor-narrated `DesignSpecimen` workspace timeline added 23–24 Dec 2026; all four Skills chapters carry one scroll-driven motion idea, with isolated one-per-screen chapter spacing added 24 Dec 2026.)
 - [x] Typography refinement: replace Playfair with Instrument Serif italic; enlarge Inter emphasis words per section so sans > serif; larger card titles/stat values.
 - [x] `prefers-reduced-motion` final states everywhere; marquee offscreen pause; badge static.
 - [x] Cleanup verified: splits reverted, triggers scoped, listeners/observers disposed, no leftover inline filter/transform/opacity on heading chars.
@@ -232,7 +233,7 @@ Verified 18 December 2026:
 - [x] Marquees: offscreen pause works; reduced motion static with no manual controls.
 - [x] No dead links; disabled controls skipped in tab order; all buttons named; all images have alt attributes.
 - [x] Interactive circular controls are 44×44px (menu trigger, socials, back-to-top).
-- [x] Tested at 390, 768, 1440, 1672 with visual review of screenshots; Skills `DesignSpecimen` visual review at 1440/1024/768/390/320 + reduced-motion/no-JS captures (23 Dec 2026).
+- [x] Tested at 390, 768, 1440, 1672 with visual review of screenshots; Skills monochrome `DesignSpecimen` workspace visual review across 320–2560 + scroll-phase narrative captures (artboard drag, tool click, `Aa` stamps, selection, layers, pen curve) + final/reduced-motion/no-JS captures, solid `.btn`/header menu-button/Contact social/to-top hover states, and Skills chapter isolation screenshots (24 Dec 2026).
 
 Remaining launch-hardening checks:
 
@@ -272,7 +273,7 @@ Remaining launch-hardening checks:
 3 Foundation            ✔ complete
 4 Hero                  ✔ complete
 5 About                 ✔ complete (content confirmation pending)
-6 Skills (4 chapters)   ✔ complete for current direction (Dev terminal + Design specimen built; Video Editing/AI Filmmaking plates await owner direction)
+6 Skills (4 chapters)   ✔ complete for current direction (Dev terminal + monochrome Design workspace + isolated chapters built; Video Editing/AI Filmmaking plates await owner direction)
 7 Projects              ✔ implemented — links/final content pending owner
 8 Experience            ○ optional / blocked on content (omitted)
 9 Contact / Footer      ✔ implemented — email/socials pending owner
