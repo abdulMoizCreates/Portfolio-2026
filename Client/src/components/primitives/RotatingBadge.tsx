@@ -19,7 +19,12 @@ export function RotatingBadge({ text, className, tone = "light" }: RotatingBadge
       className={cn(styles.badge, tone === "dark" && styles.dark, className)}
       aria-hidden="true"
     >
-      <svg className={styles.ring} viewBox="0 0 120 120" focusable="false">
+      <svg
+        className={styles.ring}
+        viewBox="0 0 120 120"
+        focusable="false"
+        data-badge-ring
+      >
         <defs>
           <path
             id={pathId}

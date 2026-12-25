@@ -1,33 +1,34 @@
 import { gsap, SplitText } from "@/lib/gsap";
 
-type HeadingRevealOptions = {
-  scrollTrigger?: {
-    trigger?: Element;
-    start?: string;
-    once?: boolean;
-  };
-  delay?: number;
+export type HeadingScrubOptions = {
+  /** Timeline position (seconds) where the heading focus pull starts. */
+  at?: number;
   stagger?: number;
   duration?: number;
   y?: number;
   blur?: number;
+  /** Starting opacity so a pinned stage's first frame still reads as type. */
+  opacityFrom?: number;
 };
 
 /**
- * Heading-only editorial reveal: letters start soft, slightly low and
- * transparent, then rise into place and sharpen. Never used on body copy.
+ * Heading-only editorial focus pull, added to a scrubbed timeline (normally a
+ * pinned ScrollTrigger). Letters start soft, slightly low and translucent,
+ * then sharpen into place as the timeline advances. Never used on body copy.
+ * Returns a cleanup that reverts the SplitText DOM changes.
  */
-export function blurRevealHeading(
+export function addHeadingScrub(
+  timeline: gsap.core.Timeline,
   element: HTMLElement,
-  options: HeadingRevealOptions = {},
+  options: HeadingScrubOptions = {},
 ) {
   const {
-    scrollTrigger,
-    delay = 0,
+    at = 0,
     stagger = 0.014,
     duration = 0.8,
     y = 20,
     blur = 9,
+    opacityFrom = 0,
   } = options;
 
   const split = SplitText.create(element, {
@@ -40,12 +41,11 @@ export function blurRevealHeading(
   });
 
   const chars = split.chars;
-  let tween: gsap.core.Tween | undefined;
 
   if (chars.length) {
-    tween = gsap.fromTo(
+    timeline.fromTo(
       chars,
-      { opacity: 0, y, filter: `blur(${blur}px)` },
+      { opacity: opacityFrom, y, filter: `blur(${blur}px)` },
       {
         opacity: 1,
         y: 0,
@@ -53,21 +53,48 @@ export function blurRevealHeading(
         duration,
         ease: "power3.out",
         stagger,
-        delay,
-        clearProps: "filter,transform,opacity",
-        scrollTrigger: scrollTrigger
-          ? {
-              trigger: scrollTrigger.trigger ?? element,
-              start: scrollTrigger.start ?? "top 85%",
-              once: scrollTrigger.once ?? true,
-            }
-          : undefined,
+        immediateRender: true,
       },
+      at,
     );
   }
 
   return () => {
-    tween?.kill();
     split.revert();
   };
+}
+
+export type ScrolledHeadingOptions = HeadingScrubOptions & {
+  trigger?: Element;
+  start?: string;
+  end?: string;
+};
+
+/**
+ * Scroll-scrubbed heading focus pull for stages that are not full-viewport
+ * pins (e.g. stacked mobile layouts): tied 1:1 to scroll progress so it plays
+ * forward on scroll down and reverses on scroll up.
+ */
+export function scrubHeadingOnScroll(
+  element: HTMLElement,
+  options: ScrolledHeadingOptions = {},
+) {
+  const {
+    trigger,
+    start = "top 86%",
+    end = "top 56%",
+    ...headingOptions
+  } = options;
+
+  const timeline = gsap.timeline({
+    defaults: { ease: "none" },
+    scrollTrigger: {
+      trigger: trigger ?? element,
+      start,
+      end,
+      scrub: true,
+    },
+  });
+
+  return addHeadingScrub(timeline, element, { ...headingOptions, at: 0 });
 }

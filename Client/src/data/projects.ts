@@ -1,23 +1,21 @@
 import type { Project } from "@/types/content";
 
-// Names and summaries come from the approved projects reference. Links and
-// case-study pages remain pending, so the cards intentionally do not ship a
-// dead destination.
+// Project names, live URLs and 16:10 cover screenshots were supplied or
+// approved by the owner on 25 Dec 2026. Feasto's year/role stay unset until
+// confirmed, so its card renders without a meta line.
 export const projects: Project[] = [
   {
-    slug: "munshi-ai",
+    slug: "feasto",
     index: "01 / 03",
-    title: "Munshi AI",
-    subtitle: "Smart Khata for Modern General Stores",
+    title: "Feasto",
+    subtitle: "Food Ordering Website",
     category: "web-apps",
     categoryLabel: "Web Apps",
     summary:
-      "A smart ledger concept for modern general stores, pairing everyday bookkeeping with a clear, friendly interface.",
-    year: "2025",
-    role: "Product design & development",
-    href: null,
-    cover: "/assets/projects/munshi-ai-cover.webp",
-    alt: "Warmly lit general store interior with shelves of goods",
+      "A food ordering website for burgers, chicken, pizza and fries — with a browsable menu, offers and a cart for everyday cravings.",
+    href: "https://feasto-murex.vercel.app/",
+    cover: "/assets/projects/feasto-cover.webp",
+    alt: "Feasto food ordering website homepage with a stacked burger hero image and menu, offers and cart navigation",
     status: "published",
   },
   {
@@ -28,28 +26,28 @@ export const projects: Project[] = [
     category: "web-apps",
     categoryLabel: "Web Apps",
     summary:
-      "A focused restaurant management system concept for menus, orders and the daily rhythm of a service team.",
+      "A simple, reliable restaurant management system for everyday service — orders and billing, kitchen display, table management and sales reports in one place.",
     year: "2025",
     role: "Interface design & development",
-    href: null,
-    cover: "/assets/projects/rms-cover.webp",
-    alt: "Plated dish on a restaurant table in warm low light",
+    href: "https://rms-chi-three.vercel.app/",
+    cover: "/assets/projects/rms-home-cover.webp",
+    alt: "RMS restaurant management website homepage with a plated dish hero photograph and restaurant navigation",
     status: "published",
   },
   {
     slug: "hcm-lite",
     index: "03 / 03",
-    title: "HCM-Lite",
-    subtitle: "HR Management System",
+    title: "HCM Lite",
+    subtitle: "Human Capital Management",
     category: "web-apps",
     categoryLabel: "Web Apps",
     summary:
-      "A lightweight human-capital workspace concept for people teams who need clarity without the enterprise weight.",
+      "Human capital management where attendance, leave and payroll agree with each other — one record for every day and one calculation for every payslip.",
     year: "2025",
     role: "Product design & frontend",
-    href: null,
-    cover: "/assets/projects/hcm-lite-cover.webp",
-    alt: "Modern office interior with desks and tall windows",
+    href: "https://hcm-lite.vercel.app/",
+    cover: "/assets/projects/hcm-lite-home-cover.webp",
+    alt: "HCM Lite human capital management website homepage with its attendance, leave and payroll headline",
     status: "published",
   },
 ];

@@ -1,11 +1,9 @@
-"use client";
-
 import Image from "next/image";
-import { useRef } from "react";
 
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
+import { captureSceneStyles, type ArtifactScene } from "./scene";
 import styles from "./VideoTimeline.module.css";
 
 const SCENES = {
@@ -56,7 +54,6 @@ const TIME_TOTAL = 24;
 const TIME_FRAME_RATE = 24;
 const PLAY_START = 0.08;
 const PLAY_DURATION = 2.24;
-const TIMELINE_TOTAL = 2.5;
 
 function waveformGeometry(count: number, seed: number) {
   const step = 6;
@@ -95,28 +92,9 @@ const audioClips = [
 const ariaLabel =
   "Monochrome video-editing timeline illustration: a cream editing sheet holds a 24-second time ruler, three video tracks and an audio track. V1 carries three dark footage clips with small muted cinematic thumbnails; V2 holds two B-roll clips that touch, then split as the first trims to a dashed alignment guide; V3 holds slim title and motion-graphics bars; A1 holds two audio clips whose waveforms draw in from the left. A vertical playhead with a rounded tab sweeps across the sequence while the timecode advances, beside monochrome transport controls and a caption reading Timeline / 24 fps.";
 
-export function VideoTimeline() {
-  const rootRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const root = rootRef.current;
-      if (!root) return;
-
-      const mm = gsap.matchMedia();
-
-      mm.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          desktop: "(min-width: 900px)",
-          tablet: "(min-width: 640px) and (max-width: 899.98px)",
-          mobile: "(max-width: 639.98px)",
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return;
-
-          const isDesktop = Boolean(context.conditions?.desktop);
-          const q = gsap.utils.selector(root);
+export function buildVideoTimeline(root: HTMLElement): ArtifactScene | null {
+  const restoreStyles = captureSceneStyles(root);
+  const q = gsap.utils.selector(root);
 
           const timecode = q<HTMLElement>("[data-timeline-timecode]")[0];
           const playhead = q<HTMLElement>("[data-timeline-playhead]")[0];
@@ -153,7 +131,8 @@ export function VideoTimeline() {
             !v2Thumbs.length ||
             !thumbs.length
           ) {
-            return;
+            restoreStyles();
+            return null;
           }
 
           const baseTimecode = timecode.textContent ?? "00:00:24:00";
@@ -171,25 +150,7 @@ export function VideoTimeline() {
             timecode.textContent = `00:00:${String(seconds).padStart(2, "0")}:${String(frames).padStart(2, "0")}`;
           };
 
-          let active = true;
-
-          const timeline = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: root,
-              start: isDesktop ? "top 88%" : "top 92%",
-              end: isDesktop ? "top 40%" : "top 56%",
-              scrub: 0.4,
-              onRefresh: (self) => {
-                /* Keep the timecode honest when the timeline mounts already
-                   scrolled past (scrubbed callbacks are suppressed then). */
-                if (!active) return;
-                const duration = self.animation?.duration() ?? TIMELINE_TOTAL;
-                syncTimecode(self.progress * duration);
-              },
-            },
-            onUpdate: () => syncTimecode(timeline.time()),
-          });
+          const timeline = gsap.timeline({ defaults: { ease: "none" } });
 
           /* 0.00 — ruler draws in and the playhead begins its sweep */
           timeline
@@ -419,21 +380,19 @@ export function VideoTimeline() {
             )
             .to({}, { duration: 0.24 }, 2.26);
 
-          return () => {
-            active = false;
-            timecode.textContent = baseTimecode;
-          };
-        },
-      );
-
-      return () => mm.revert();
+  return {
+    timeline,
+    sync: (time) => syncTimecode(time),
+    cleanup: () => {
+      restoreStyles();
+      timecode.textContent = baseTimecode;
     },
-    { scope: rootRef },
-  );
+  };
+}
 
+export function VideoTimeline() {
   return (
     <figure
-      ref={rootRef}
       className={styles.timeline}
       role="img"
       aria-label={ariaLabel}

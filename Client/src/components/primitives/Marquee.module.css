@@ -12,28 +12,14 @@
 .track {
   display: flex;
   width: max-content;
-  animation: marqueeScroll var(--marquee-duration, 34s) linear infinite;
+  transform: translateX(0);
   will-change: transform;
-}
-
-.marquee[data-reverse="true"] .track {
-  animation-direction: reverse;
-}
-
-.marquee[data-offscreen="true"] .track {
-  animation-play-state: paused;
 }
 
 .group {
   display: flex;
   flex: none;
   align-items: center;
-}
-
-@keyframes marqueeScroll {
-  to {
-    transform: translateX(-50%);
-  }
 }
 
 /* Variants ----------------------------------------------------------------- */
@@ -50,9 +36,9 @@
   color: var(--cream-100);
 }
 
-/* Reduced motion: show a complete, static set instead of a moving loop ------ */
+/* Reduced motion: one complete, static set instead of a scrubbed track ----- */
 
-@media (prefers-reduced-motion: reduce) {
+@media (prefers-reduced-motion: reduce), (scripting: none) {
   .viewport {
     overflow: visible;
   }
@@ -60,7 +46,6 @@
   .track {
     width: auto;
     flex-wrap: wrap;
-    animation: none;
     will-change: auto;
   }
 

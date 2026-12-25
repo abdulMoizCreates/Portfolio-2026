@@ -50,6 +50,10 @@
   gap: clamp(1.5rem, 2.4vw, 2.5rem);
 }
 
+.cardSlot {
+  min-width: 0;
+}
+
 .card {
   min-width: 0;
 }
@@ -63,37 +67,8 @@
   box-shadow: 0 20px 52px rgba(23, 20, 18, 0.09);
 }
 
-.cardMedia::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: radial-gradient(
-    20rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(248, 243, 236, 0.3),
-    transparent 60%
-  );
-  content: "";
-  mix-blend-mode: soft-light;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 420ms ease;
-}
-
-.cardMedia:hover::after {
-  opacity: 1;
-}
-
 .cardImage {
   object-fit: cover;
-  filter: saturate(0.74) sepia(0.08) contrast(1.03) brightness(0.95);
-  transition:
-    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
-    filter 500ms ease;
-}
-
-.cardMedia:hover .cardImage {
-  transform: scale(1.05);
-  filter: saturate(0.95) sepia(0.03) contrast(1.02) brightness(0.99);
 }
 
 .cardBody {
@@ -123,27 +98,18 @@
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
-  transition: color 240ms ease;
-}
-
-.card:hover .cardIndex {
-  color: var(--oxblood-800);
 }
 
 .cardLink {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 2px;
-  transition:
-    color 220ms ease,
-    background-size 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  color: inherit;
 }
 
 .cardLink:hover,
 .cardLink:focus-visible {
   color: var(--oxblood-800);
-  background-size: 100% 2px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
 }
 
 .cardSubtitle {
@@ -203,11 +169,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .card:nth-child(3) {
+  .grid > :nth-child(3) {
     grid-column: 1 / -1;
   }
 
-  .card:nth-child(3) .cardMedia {
+  .grid > :nth-child(3) .cardMedia {
     aspect-ratio: 16 / 8;
   }
 
@@ -230,11 +196,11 @@
     gap: 2.5rem;
   }
 
-  .card:nth-child(3) {
+  .grid > :nth-child(3) {
     grid-column: auto;
   }
 
-  .card:nth-child(3) .cardMedia,
+  .grid > :nth-child(3) .cardMedia,
   .cardMedia {
     aspect-ratio: 16 / 10;
   }

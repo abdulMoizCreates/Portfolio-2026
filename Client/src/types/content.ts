@@ -49,8 +49,10 @@ export type Project = {
   category: "web-apps" | "design";
   categoryLabel: string;
   summary: string;
-  year: string;
-  role: string;
+  // Optional so a project without owner-confirmed dates/roles can still ship
+  // its card with an honest, shorter meta line.
+  year?: string;
+  role?: string;
   href: string | null;
   cover: string;
   alt: string;
@@ -60,5 +62,5 @@ export type Project = {
 export type SocialLink = {
   label: string;
   href: string | null;
-  icon: "github" | "youtube" | "linkedin" | "x";
+  icon: "github" | "youtube" | "linkedin" | "instagram";
 };

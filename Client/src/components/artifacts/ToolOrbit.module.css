@@ -1,5 +1,4 @@
 .orbit {
-  --orbit-duration: 88s;
   --orbit-inset: 12%;
   --token-size: 2.5rem;
   position: relative;
@@ -45,7 +44,6 @@
   position: absolute;
   z-index: 2;
   inset: var(--orbit-inset);
-  animation: orbitSpin var(--orbit-duration) linear infinite;
   transform-origin: 50% 50%;
   will-change: transform;
 }
@@ -63,12 +61,14 @@
   display: grid;
   width: var(--token-size);
   height: var(--token-size);
+  margin-top: calc(var(--token-size) / -2);
+  margin-left: calc(var(--token-size) / -2);
   place-items: center;
   border-radius: 50%;
   background: var(--cream-200);
   color: var(--ink-900);
-  transform: translate(-50%, -50%) rotate(var(--counter-start));
-  animation: tokenCounterSpin var(--orbit-duration) linear infinite;
+  transform: rotate(var(--counter-start));
+  transform-origin: 50% 50%;
   will-change: transform;
 }
 
@@ -78,29 +78,6 @@
   height: 58%;
   overflow: visible;
   fill: currentColor;
-}
-
-@keyframes orbitSpin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes tokenCounterSpin {
-  from {
-    transform: translate(-50%, -50%) rotate(var(--counter-start));
-  }
-
-  to {
-    transform: translate(-50%, -50%) rotate(var(--counter-end));
-  }
-}
-
-/* Offscreen pause ----------------------------------------------------------- */
-
-.orbit[data-offscreen="true"] .track,
-.orbit[data-offscreen="true"] .token {
-  animation-play-state: paused;
 }
 
 /* Responsive ---------------------------------------------------------------- */
@@ -127,14 +104,5 @@
 
   .brain {
     width: 52%;
-  }
-}
-
-/* Reduced motion: complete, upright static composition ---------------------- */
-
-@media (prefers-reduced-motion: reduce) {
-  .track,
-  .token {
-    animation: none;
   }
 }

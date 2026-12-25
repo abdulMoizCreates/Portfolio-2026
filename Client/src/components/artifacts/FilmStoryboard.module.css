@@ -1,0 +1,683 @@
+.board {
+  --film-inset: 5.2cqw;
+  --film-radius: clamp(8px, 1.25cqw, 14px);
+  --film-card-radius: clamp(6px, 0.95cqw, 11px);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: radial-gradient(
+    118% 88% at 50% 28%,
+    var(--ink-800) 0%,
+    var(--ink-900) 46%,
+    var(--ink-950) 100%
+  );
+  box-shadow: 0 24px 60px rgba(23, 20, 18, 0.14);
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.stage::after {
+  position: absolute;
+  z-index: 40;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 236, 0.08);
+  content: "";
+  pointer-events: none;
+}
+
+/* Viewfinder ---------------------------------------------------------------- */
+
+.viewfinder {
+  position: absolute;
+  z-index: 4;
+  top: 4.6cqw;
+  right: var(--film-inset);
+  left: var(--film-inset);
+  aspect-ratio: 2.39 / 1;
+  border-radius: var(--film-radius);
+  background: var(--ink-900);
+  box-shadow:
+    0 0 0 1px rgba(248, 243, 236, 0.09),
+    0 2.4cqw 4.8cqw rgba(0, 0, 0, 0.45);
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--ink-900);
+}
+
+.empty {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      circle at 50% 46%,
+      rgba(248, 243, 236, 0.06) 0%,
+      transparent 58%
+    ),
+    radial-gradient(
+        circle at center,
+        rgba(248, 243, 236, 0.09) 0.55px,
+        transparent 1px
+      )
+      0 0 / clamp(10px, 2.2cqw, 20px) clamp(10px, 2.2cqw, 20px),
+    var(--ink-900);
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.shotImg {
+  object-fit: cover;
+  filter: saturate(0.92) sepia(0.05) contrast(1.04) brightness(0.97);
+  transform: scale(1);
+}
+
+/* Scan beam (viewfinder + storyboard cards) --------------------------------- */
+
+.vfScan,
+.cardScan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0%;
+  pointer-events: none;
+  transform: translateX(-100%);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.vfScan {
+  z-index: 4;
+  width: clamp(26px, 8.6cqw, 64px);
+  background: linear-gradient(
+    90deg,
+    rgba(248, 243, 236, 0) 0%,
+    rgba(248, 243, 236, 0.16) 48%,
+    rgba(248, 243, 236, 0.5) 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.vfScan::after,
+.cardScan::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: clamp(1.5px, 0.24cqw, 2.2px);
+  border-radius: var(--radius-pill);
+  background: var(--cream-50);
+  content: "";
+  box-shadow: 0 0 1.1cqw rgba(248, 243, 236, 0.9);
+}
+
+/* Viewfinder frame marks ---------------------------------------------------- */
+
+.rules {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ruleV,
+.ruleH {
+  position: absolute;
+  background: rgba(248, 243, 236, 0.22);
+}
+
+.ruleV {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.ruleH {
+  right: 0;
+  left: 0;
+  height: 1px;
+}
+
+.reticle {
+  position: absolute;
+  z-index: 6;
+  top: 50%;
+  left: 50%;
+  width: clamp(26px, 7.6cqw, 46px);
+  color: rgba(248, 243, 236, 0.6);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.reticle svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.reticle circle,
+.reticle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.reticle .reticleDot {
+  fill: currentColor;
+  stroke: none;
+}
+
+.brackets {
+  position: absolute;
+  z-index: 7;
+  inset: clamp(8px, 2.4cqw, 18px);
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+
+.bracket {
+  --bracket-arm: clamp(12px, 2.2cqw, 19px);
+  --bracket-thick: clamp(1.5px, 0.28cqw, 2.4px);
+  position: absolute;
+  width: var(--bracket-arm);
+  height: var(--bracket-arm);
+  color: rgba(248, 243, 236, 0.86);
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.4));
+}
+
+.bracket::before,
+.bracket::after {
+  position: absolute;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  content: "";
+}
+
+.bracketTL {
+  top: 0;
+  left: 0;
+}
+
+.bracketTR {
+  top: 0;
+  right: 0;
+}
+
+.bracketBL {
+  bottom: 0;
+  left: 0;
+}
+
+.bracketBR {
+  right: 0;
+  bottom: 0;
+}
+
+.bracketTL::before,
+.bracketTL::after {
+  top: 0;
+  left: 0;
+}
+
+.bracketTR::before,
+.bracketTR::after {
+  top: 0;
+  right: 0;
+}
+
+.bracketBL::before,
+.bracketBL::after {
+  bottom: 0;
+  left: 0;
+}
+
+.bracketBR::before,
+.bracketBR::after {
+  right: 0;
+  bottom: 0;
+}
+
+.bracketTL::before,
+.bracketTR::before,
+.bracketBL::before,
+.bracketBR::before {
+  width: 100%;
+  height: var(--bracket-thick);
+}
+
+.bracketTL::after,
+.bracketTR::after,
+.bracketBL::after,
+.bracketBR::after {
+  width: var(--bracket-thick);
+  height: 100%;
+}
+
+/* Viewfinder HUD ------------------------------------------------------------- */
+
+.hud {
+  position: absolute;
+  z-index: 8;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(10, 9, 9, 0.56) 0%,
+      rgba(10, 9, 9, 0.18) 17%,
+      transparent 34%
+    ),
+    linear-gradient(to top, rgba(10, 9, 9, 0.38) 0%, transparent 22%);
+  pointer-events: none;
+}
+
+.vfLabel {
+  position: absolute;
+  top: clamp(0.62rem, 3.1cqw, 1.25rem);
+  left: clamp(0.68rem, 5.7cqw, 2.2rem);
+  display: flex;
+  align-items: center;
+  gap: clamp(0.34rem, 0.9cqw, 0.62rem);
+}
+
+.vfDot {
+  width: clamp(5px, 0.64cqw, 8px);
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cream-50);
+  box-shadow: 0 0 0 0.28cqw rgba(248, 243, 236, 0.15);
+}
+
+.hudLabels {
+  display: grid;
+  align-items: center;
+}
+
+.hudStage {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: baseline;
+  gap: clamp(0.26rem, 0.6cqw, 0.45rem);
+  white-space: nowrap;
+}
+
+.hudStage[data-film-hud="plan"],
+.hudStage[data-film-hud="visualize"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hudNum {
+  color: rgba(248, 243, 236, 0.66);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.54rem, 0.92cqw, 0.68rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.hudWord {
+  color: var(--cream-50);
+  font-family: var(--font-editorial), Georgia, serif;
+  font-size: clamp(0.9rem, 1.62cqw, 1.18rem);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.vfRatio {
+  position: absolute;
+  top: clamp(0.72rem, 3.35cqw, 1.34rem);
+  right: clamp(0.72rem, 5.7cqw, 2.2rem);
+  color: rgba(248, 243, 236, 0.74);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.54rem, 0.95cqw, 0.7rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Render progress ----------------------------------------------------------- */
+
+.progress {
+  position: absolute;
+  z-index: 5;
+  top: 44.6cqw;
+  right: var(--film-inset);
+  left: var(--film-inset);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6cqw;
+}
+
+.progressSeg {
+  position: relative;
+  height: clamp(3px, 0.46cqw, 5px);
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: rgba(248, 243, 236, 0.15);
+}
+
+.progressFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--cream-50);
+  transform: scaleX(1);
+  transform-origin: 0% 50%;
+}
+
+/* Storyboard cards ---------------------------------------------------------- */
+
+.cards {
+  position: absolute;
+  z-index: 6;
+  top: 47.7cqw;
+  right: var(--film-inset);
+  left: var(--film-inset);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6cqw;
+}
+
+.card {
+  min-width: 0;
+}
+
+.cardFrame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--film-card-radius);
+  background: var(--ink-900);
+  box-shadow:
+    0 0 0 1px rgba(248, 243, 236, 0.1),
+    0 1.4cqw 2.8cqw rgba(0, 0, 0, 0.34);
+}
+
+.cardSketch {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+.cardSketch::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 0.5px),
+      rgba(248, 243, 236, 0.18) calc(50% - 0.5px),
+      rgba(248, 243, 236, 0.18) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      0deg,
+      transparent calc(50% - 0.5px),
+      rgba(248, 243, 236, 0.18) calc(50% - 0.5px),
+      rgba(248, 243, 236, 0.18) calc(50% + 0.5px),
+      transparent calc(50% + 0.5px)
+    );
+  box-shadow: inset 0 0 0 1px rgba(248, 243, 236, 0.08);
+  content: "";
+}
+
+.cardSketchImg {
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.56) contrast(0.7);
+  opacity: 0.92;
+}
+
+.cardRender {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.cardRenderImg {
+  object-fit: cover;
+  filter: saturate(0.94) contrast(1.03) brightness(0.98);
+}
+
+.cardScan {
+  z-index: 2;
+  width: clamp(14px, 3.4cqw, 26px);
+  background: linear-gradient(
+    90deg,
+    rgba(248, 243, 236, 0) 0%,
+    rgba(248, 243, 236, 0.2) 50%,
+    rgba(248, 243, 236, 0.72) 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.cardShade {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: var(--ink-950);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cardRing {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1.5px var(--cream-50),
+    0 0 1.2cqw rgba(248, 243, 236, 0.18);
+  pointer-events: none;
+}
+
+.card[data-state="idle"] .cardShade {
+  opacity: 0.3;
+}
+
+.card[data-state="idle"] .cardRing {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.cardMeta {
+  display: flex;
+  min-height: clamp(1rem, 2.15cqw, 1.36rem);
+  align-items: center;
+  gap: clamp(0.26rem, 0.6cqw, 0.46rem);
+  margin-top: clamp(0.38rem, 0.86cqw, 0.62rem);
+}
+
+.cardIndex {
+  color: rgba(237, 230, 222, 0.32);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.56rem, 0.98cqw, 0.72rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  line-height: 1;
+}
+
+.cardTitle {
+  color: rgba(237, 230, 222, 0.52);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.68rem, 1.28cqw, 0.86rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.cardDot {
+  display: block;
+  width: clamp(4px, 0.56cqw, 6px);
+  flex: none;
+  aspect-ratio: 1;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--cream-50);
+  opacity: 0.24;
+  transform: scale(1);
+  transform-origin: 50% 50%;
+}
+
+.card[data-state="active"] .cardIndex {
+  color: rgba(237, 230, 222, 0.82);
+}
+
+.card[data-state="active"] .cardTitle {
+  color: var(--cream-50);
+}
+
+.card[data-state="active"] .cardDot {
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* Caption and tool rail ------------------------------------------------------ */
+
+.footer {
+  position: absolute;
+  z-index: 6;
+  right: var(--film-inset);
+  bottom: 3.4cqw;
+  left: var(--film-inset);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.6rem, 1.5cqw, 1.1rem);
+}
+
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.3rem, 0.55cqw, 0.5rem);
+  color: color-mix(in srgb, var(--cream-100) 62%, transparent);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.62rem, 1.15cqw, 0.76rem);
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.captionDot {
+  width: clamp(4px, 0.5cqw, 6px);
+  flex: none;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--cream-50);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.22rem, 0.62cqw, 0.46rem);
+}
+
+.toolChip {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(248, 243, 236, 0.17);
+  border-radius: var(--radius-pill);
+  background: rgba(248, 243, 236, 0.045);
+  padding: clamp(0.18rem, 0.42cqw, 0.34rem) clamp(0.42rem, 0.95cqw, 0.68rem);
+  color: rgba(237, 230, 222, 0.76);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  font-size: clamp(0.6rem, 1.02cqw, 0.74rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* Responsive --------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  .board {
+    aspect-ratio: 4 / 3;
+  }
+
+  .viewfinder {
+    top: 4.2cqw;
+  }
+
+  .progress {
+    top: 44.1cqw;
+  }
+
+  .cards {
+    top: 46.9cqw;
+  }
+}
+
+@media (max-width: 639px) {
+  .board {
+    aspect-ratio: 100 / 92;
+  }
+
+  .viewfinder {
+    top: 6.4cqw;
+  }
+
+  .progress {
+    top: 46.8cqw;
+  }
+
+  .cards {
+    top: 50.4cqw;
+  }
+
+  .cardMeta {
+    min-height: 0;
+    margin-top: 0.8cqw;
+  }
+
+  .footer {
+    top: auto;
+    bottom: 3.6cqw;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2.8cqw;
+  }
+}
+
+@media (min-width: 400px) and (max-width: 479px) {
+  .board {
+    aspect-ratio: 100 / 88;
+  }
+}
+
+@media (min-width: 480px) and (max-width: 639px) {
+  .board {
+    aspect-ratio: 100 / 86;
+  }
+}

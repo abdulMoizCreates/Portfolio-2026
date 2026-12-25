@@ -1,25 +1,40 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 
-import { DesignSpecimen } from "@/components/artifacts/DesignSpecimen";
-import { DevTerminal } from "@/components/artifacts/DevTerminal";
-import { VideoTimeline } from "@/components/artifacts/VideoTimeline";
+import { buildDesignSpecimen, DesignSpecimen } from "@/components/artifacts/DesignSpecimen";
+import { buildDevTerminal, DevTerminal } from "@/components/artifacts/DevTerminal";
+import { buildFilmStoryboard, FilmStoryboard } from "@/components/artifacts/FilmStoryboard";
+import type { ArtifactScene } from "@/components/artifacts/scene";
+import { buildVideoTimeline, VideoTimeline } from "@/components/artifacts/VideoTimeline";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { skillChapters } from "@/data/skills";
-import type { SkillChapter } from "@/types/content";
-import { blurRevealHeading } from "@/lib/blurReveal";
+import { addHeadingScrub } from "@/lib/blurReveal";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
 import styles from "./Skills.module.css";
 
-const plates: Partial<Record<SkillChapter["id"], { src: string; alt: string }>> = {
-  "ai-filmmaking": {
-    src: "/assets/scenes/ai-still-tree.webp",
-    alt: "A sunlit path through a dense green forest",
-  },
+const artifacts: Partial<Record<string, ComponentType>> = {
+  development: DevTerminal,
+  "visual-design": DesignSpecimen,
+  "video-editing": VideoTimeline,
+  "ai-filmmaking": FilmStoryboard,
+};
+
+const builders: Partial<Record<string, (root: HTMLElement) => ArtifactScene | null>> = {
+  development: (root) => buildDevTerminal(root),
+  "visual-design": (root) => buildDesignSpecimen(root),
+  "video-editing": (root) => buildVideoTimeline(root),
+  "ai-filmmaking": (root) => buildFilmStoryboard(root),
+};
+
+const HEADING = {
+  at: 0,
+  stagger: 0.016,
+  y: 18,
+  blur: 8,
+  opacityFrom: 0.34,
 };
 
 export function Skills() {
@@ -67,54 +82,149 @@ export function Skills() {
 
   useGSAP(
     () => {
-      const cleanups: Array<() => void> = [];
       const mm = gsap.matchMedia();
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const headings =
-          scope.current?.querySelectorAll<HTMLElement>("[data-skill-heading]") ?? [];
+      // Desktop: each chapter is one pinned stage under the sticky chapter
+      // index. One scrubbed timeline per chapter drives the heading focus
+      // pull and the artifact scene together, so every frame is tied to the
+      // scroll position (forward down, reverse up).
+      mm.add(
+        "(prefers-reduced-motion: no-preference) and (min-width: 900px)",
+        () => {
+          const root = scope.current;
+          if (!root) return;
 
-        headings.forEach((heading) => {
-          cleanups.push(
-            blurRevealHeading(heading, {
-              scrollTrigger: { trigger: heading, start: "top 85%", once: true },
-              duration: 0.78,
-              stagger: 0.014,
-              y: 20,
-              blur: 9,
-            }),
+          const headerH =
+            document.querySelector<HTMLElement>("header")?.offsetHeight ?? 64;
+          const nav = root.querySelector<HTMLElement>("nav");
+          const cleanups: Array<() => void> = [];
+          const chapters = Array.from(
+            root.querySelectorAll<HTMLElement>("[data-skill-scene]"),
           );
-        });
 
-        const chapters =
-          scope.current?.querySelectorAll<HTMLElement>("[data-skill-scene]") ?? [];
+          chapters.forEach((chapter) => {
+            const figure = chapter.querySelector<HTMLElement>("figure");
+            const heading = chapter.querySelector<HTMLElement>("[data-skill-heading]");
+            const builder = builders[chapter.id];
+            const scene = figure && builder ? builder(figure) : null;
+            if (scene?.cleanup) cleanups.push(scene.cleanup);
 
-        chapters.forEach((chapter) => {
-          const image = chapter.querySelector<HTMLElement>("[data-skill-image]");
-          if (!image) return;
-
-          gsap.fromTo(
-            image,
-            { yPercent: -4, scale: 1.1 },
-            {
-              yPercent: 4,
-              scale: 1.1,
-              ease: "none",
+            const timeline = gsap.timeline({
+              defaults: { ease: "none" },
               scrollTrigger: {
                 trigger: chapter,
-                start: "top bottom",
-                end: "bottom top",
+                start: () => `top ${headerH + 4 + (nav?.offsetHeight ?? 0)}px`,
+                end: () => `+=${Math.round(window.innerHeight * 0.95)}`,
                 scrub: true,
+                pin: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onRefresh: (self) => {
+                  if (!scene?.sync) return;
+                  const duration = self.animation?.duration() ?? timeline.duration();
+                  scene.sync(self.progress * duration);
+                },
+                onUpdate: () => {
+                  scene?.sync?.(timeline.time());
+                },
               },
-            },
-          );
-        });
-      });
+            });
 
-      return () => {
-        mm.revert();
-        cleanups.forEach((cleanup) => cleanup());
-      };
+            if (scene) timeline.add(scene.timeline, 0);
+
+            if (heading) {
+              cleanups.push(
+                addHeadingScrub(timeline, heading, {
+                  ...HEADING,
+                  duration: 0.9,
+                }),
+              );
+            }
+          });
+
+          return () => {
+            cleanups.forEach((cleanup) => cleanup());
+          };
+        },
+      );
+
+      // Stacked layouts: the copy block pins while its heading sharpens, then
+      // the artifact figure pins on its own while the full scene scrubs.
+      mm.add(
+        "(prefers-reduced-motion: no-preference) and (max-width: 899.98px)",
+        () => {
+          const root = scope.current;
+          if (!root) return;
+
+          const cleanups: Array<() => void> = [];
+          const chapters = Array.from(
+            root.querySelectorAll<HTMLElement>("[data-skill-scene]"),
+          );
+
+          chapters.forEach((chapter) => {
+            const copy = chapter.querySelector<HTMLElement>("[data-skill-copy]");
+            const heading = chapter.querySelector<HTMLElement>("[data-skill-heading]");
+            const figure = chapter.querySelector<HTMLElement>("figure");
+            const builder = builders[chapter.id];
+
+            if (copy && heading) {
+              const copyTimeline = gsap.timeline({
+                defaults: { ease: "none" },
+                scrollTrigger: {
+                  trigger: copy,
+                  start: "top 96px",
+                  end: () => `+=${Math.round(window.innerHeight * 0.42)}`,
+                  scrub: true,
+                  pin: true,
+                  anticipatePin: 1,
+                  invalidateOnRefresh: true,
+                },
+              });
+
+              cleanups.push(
+                addHeadingScrub(copyTimeline, heading, {
+                  ...HEADING,
+                  duration: 0.85,
+                }),
+              );
+            }
+
+            const scene = figure && builder ? builder(figure) : null;
+            if (!figure || !scene) return;
+            if (scene.cleanup) cleanups.push(scene.cleanup);
+
+            const figureTimeline = gsap.timeline({
+              defaults: { ease: "none" },
+              scrollTrigger: {
+                trigger: figure,
+                start: "top 24%",
+                end: () => `+=${Math.round(window.innerHeight * 0.75)}`,
+                scrub: true,
+                pin: true,
+                anticipatePin: 1,
+                invalidateOnRefresh: true,
+                onRefresh: (self) => {
+                  if (!scene.sync) return;
+                  const duration =
+                    self.animation?.duration() ?? figureTimeline.duration();
+                  scene.sync(self.progress * duration);
+                },
+                onUpdate: () => {
+                  scene.sync?.(figureTimeline.time());
+                },
+              },
+            });
+
+            figureTimeline.add(scene.timeline, 0);
+          });
+
+          return () => {
+            cleanups.forEach((cleanup) => cleanup());
+          };
+        },
+      );
+
+      return () => mm.revert();
     },
     { scope },
   );
@@ -135,20 +245,13 @@ export function Skills() {
     scrollTo(target);
   };
 
-  const handleSpotlight = (event: ReactPointerEvent<HTMLElement>) => {
-    if (event.pointerType === "touch") return;
-    const element = event.currentTarget;
-    const bounds = element.getBoundingClientRect();
-    element.style.setProperty("--spot-x", `${event.clientX - bounds.left}px`);
-    element.style.setProperty("--spot-y", `${event.clientY - bounds.top}px`);
-  };
-
   return (
     <section
       ref={scope}
       id="skills"
       className={styles.skills}
       data-section="skills"
+      data-skills-pin
       aria-label="Skills and disciplines"
     >
       <div className="container">
@@ -170,8 +273,8 @@ export function Skills() {
           ))}
         </nav>
 
-        {skillChapters.map((chapter) => {
-          const plate = plates[chapter.id];
+        {skillChapters.map((chapter, index) => {
+          const Artifact = artifacts[chapter.id];
 
           return (
             <article
@@ -179,9 +282,12 @@ export function Skills() {
               id={chapter.id}
               className={styles.chapter}
               data-skill-scene
+              data-chapter-first={index === 0 ? "" : undefined}
+              data-chapter-last={index === skillChapters.length - 1 ? "" : undefined}
+              data-artifact-first={index % 2 === 1 ? "" : undefined}
               aria-labelledby={`${chapter.id}-title`}
             >
-              <div className={styles.copy}>
+              <div className={styles.copy} data-skill-copy>
                 <h2
                   id={`${chapter.id}-title`}
                   className={styles.headline}
@@ -210,24 +316,7 @@ export function Skills() {
                 </ul>
               </div>
 
-              {chapter.id === "development" ? (
-                <DevTerminal />
-              ) : chapter.id === "visual-design" ? (
-                <DesignSpecimen />
-              ) : chapter.id === "video-editing" ? (
-                <VideoTimeline />
-              ) : plate ? (
-                <figure className={styles.plate} onPointerMove={handleSpotlight}>
-                  <Image
-                    src={plate.src}
-                    alt={plate.alt}
-                    fill
-                    sizes="(max-width: 899px) 92vw, 42vw"
-                    className={styles.plateImg}
-                    data-skill-image
-                  />
-                </figure>
-              ) : null}
+              {Artifact ? <Artifact /> : null}
             </article>
           );
         })}

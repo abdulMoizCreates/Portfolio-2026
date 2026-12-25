@@ -77,7 +77,6 @@
   font-size: clamp(0.875rem, 0.86vw, 0.9875rem);
   font-weight: 400;
   line-height: 1;
-  transition: color 180ms ease;
 }
 
 .navLink::after {
@@ -90,14 +89,12 @@
   content: "";
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 220ms ease;
 }
 
 .navLink:hover {
   color: var(--oxblood-800);
 }
 
-.navLink:hover::after,
 .navLink[data-active="true"]::after {
   transform: scaleX(1);
 }

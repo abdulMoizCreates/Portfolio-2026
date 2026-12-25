@@ -1,10 +1,7 @@
-"use client";
-
-import { useRef } from "react";
-
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
+import { captureSceneStyles, type ArtifactScene } from "./scene";
 import styles from "./DesignSpecimen.module.css";
 
 const tones = [
@@ -30,28 +27,9 @@ const layerRows = [
 const ariaLabel =
   "Monochrome motion-design workspace illustration: a pointer cursor drags out a dark artboard holding an oversized Aa type specimen in Inter and Instrument Serif, selected inside a bounding box with four corner handles; a vertical tool rail sits beside it; an inspector panel holds an easing graph whose bezier handles, anchor points and curve are drawn by a pen cursor, three stacked layer rows and four tonal swatches; a caption reads Inter / Instrument Serif.";
 
-export function DesignSpecimen() {
-  const rootRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const root = rootRef.current;
-      if (!root) return;
-
-      const mm = gsap.matchMedia();
-
-      mm.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          desktop: "(min-width: 900px)",
-          tablet: "(min-width: 640px) and (max-width: 899.98px)",
-          mobile: "(max-width: 639.98px)",
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return;
-
-          const isDesktop = Boolean(context.conditions?.desktop);
-          const q = gsap.utils.selector(root);
+export function buildDesignSpecimen(root: HTMLElement): ArtifactScene | null {
+  const restoreStyles = captureSceneStyles(root);
+  const q = gsap.utils.selector(root);
 
           const stage = q<HTMLElement>("[data-design-stage]")[0];
           const cursorTrack = q<HTMLElement>("[data-design-cursor-track]")[0];
@@ -94,7 +72,8 @@ export function DesignSpecimen() {
             !graphCurve ||
             !penCursor
           ) {
-            return;
+            restoreStyles();
+            return null;
           }
 
           /* Measure the resting layout once so cursor moves stay in stage
@@ -157,31 +136,7 @@ export function DesignSpecimen() {
             placePen(1 - current / curveLength);
           };
 
-          let active = true;
-
-          const timeline = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: root,
-              start: isDesktop ? "top 88%" : "top 92%",
-              end: isDesktop ? "top 40%" : "top 56%",
-              scrub: 0.4,
-              onRefresh: (self) => {
-                /* Scrubbed callbacks are suppressed when a timeline mounts
-                   already scrolled past; derive the pen from trigger progress. */
-                if (!active) return;
-                const duration = self.animation?.duration() ?? 1.6;
-                const raw = gsap.utils.clamp(
-                  0,
-                  1,
-                  (self.progress * duration - 1.04) / 0.34,
-                );
-                const eased =
-                  raw < 0.5 ? 2 * raw * raw : 1 - 2 * (1 - raw) * (1 - raw);
-                placePen(eased);
-              },
-            },
-          });
+          const timeline = gsap.timeline({ defaults: { ease: "none" } });
 
           const cursorMove = (
             point: { x: number; y: number },
@@ -472,26 +427,25 @@ export function DesignSpecimen() {
             )
             .to({}, { duration: 0.08 }, 1.52);
 
-          return () => {
-            active = false;
-            [...graphHandles, graphCurve].forEach((path) => {
-              path.style.removeProperty("stroke-dasharray");
-              path.style.removeProperty("stroke-dashoffset");
-            });
-            penCursor.removeAttribute("style");
-            penCursor.setAttribute("transform", "translate(92 11)");
-          };
-        },
-      );
-
-      return () => mm.revert();
+  return {
+    timeline,
+    sync: (time) => {
+      /* Scrubbed callbacks are suppressed when the timeline mounts already
+         scrolled past; derive the pen from the scrubbed time. */
+      const raw = gsap.utils.clamp(0, 1, (time - 1.04) / 0.34);
+      const eased = raw < 0.5 ? 2 * raw * raw : 1 - 2 * (1 - raw) * (1 - raw);
+      placePen(eased);
     },
-    { scope: rootRef },
-  );
+    cleanup: () => {
+      restoreStyles();
+      penCursor.setAttribute("transform", "translate(92 11)");
+    },
+  };
+}
 
+export function DesignSpecimen() {
   return (
     <figure
-      ref={rootRef}
       className={styles.specimen}
       role="img"
       aria-label={ariaLabel}

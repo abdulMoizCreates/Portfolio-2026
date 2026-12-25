@@ -189,26 +189,13 @@ ol {
   transition:
     background-color 220ms ease,
     border-color 220ms ease,
-    color 220ms ease,
-    transform 220ms ease;
+    color 220ms ease;
 }
 
 .btn:hover {
   border-color: var(--oxblood-800);
   background: var(--oxblood-800);
   color: var(--cream-50);
-}
-
-.btn:active {
-  scale: 0.985;
-}
-
-.btn svg {
-  transition: transform 220ms ease;
-}
-
-.btn:hover svg {
-  transform: translate(3px, -3px);
 }
 
 .grain-overlay {
@@ -256,7 +243,6 @@ ol {
   padding: 0.8rem 1rem;
   font-size: 0.8125rem;
   font-weight: 600;
-  transition: transform 160ms ease;
 }
 
 .skip-link:focus-visible {

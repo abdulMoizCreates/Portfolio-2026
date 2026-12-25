@@ -50,7 +50,6 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     document.fonts.ready.then(refresh);
 
     return () => {
-      document.fonts.ready.then(() => undefined);
       lenis.off("scroll", onScroll);
       lenis.destroy();
       lenisRef.current = null;

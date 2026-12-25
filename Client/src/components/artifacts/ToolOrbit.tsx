@@ -1,7 +1,5 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, type CSSProperties } from "react";
+import type { CSSProperties } from "react";
 
 import type { ToolFamily } from "@/types/content";
 
@@ -15,27 +13,15 @@ type ToolOrbitProps = {
 type TokenStyle = CSSProperties & {
   "--angle": string;
   "--counter-start": string;
-  "--counter-end": string;
 };
 
+/**
+ * Static orbit composition: warm-ink halftone brain inside a hairline ring,
+ * 14 upright monochrome tool medallions evenly spaced around it. The About
+ * section scrubs the track + token counter-rotation against scroll; reduced
+ * motion and no-JS render this complete upright layout with no transforms.
+ */
 export function ToolOrbit({ families }: ToolOrbitProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        root.dataset.offscreen = String(!entry.isIntersecting);
-      },
-      { rootMargin: "160px 0px" },
-    );
-
-    observer.observe(root);
-    return () => observer.disconnect();
-  }, []);
-
   const tokens = families.flatMap((family) => family.tools);
 
   const description = families
@@ -43,7 +29,7 @@ export function ToolOrbit({ families }: ToolOrbitProps) {
     .join(". ");
 
   // Even spacing around the ring; the half-step start keeps a mark off the
-  // exact top and bottom centre in the initial (and reduced-motion) frame.
+  // exact top and bottom centre in the first (and reduced-motion) frame.
   const step = 360 / Math.max(tokens.length, 1);
   const start = step / 2;
 
@@ -52,12 +38,15 @@ export function ToolOrbit({ families }: ToolOrbitProps) {
     const style: TokenStyle = {
       "--angle": `${angle}deg`,
       "--counter-start": `${-angle}deg`,
-      "--counter-end": `${-angle - 360}deg`,
     };
 
     return (
       <div className={styles.anchor} key={tool} style={style}>
-        <span className={styles.token} data-orbit-token data-tool={tool}>
+        <span
+          className={styles.token}
+          data-orbit-token={angle}
+          data-tool={tool}
+        >
           <ToolLogo name={tool} className={styles.logo} />
         </span>
       </div>
@@ -66,7 +55,6 @@ export function ToolOrbit({ families }: ToolOrbitProps) {
 
   return (
     <div
-      ref={rootRef}
       className={styles.orbit}
       role="group"
       aria-label="Tool logos orbiting a halftone brain"
@@ -86,7 +74,7 @@ export function ToolOrbit({ families }: ToolOrbitProps) {
 
       <span className={styles.ring} aria-hidden="true" />
 
-      <div className={styles.track} aria-hidden="true">
+      <div className={styles.track} aria-hidden="true" data-orbit-track>
         {ring}
       </div>
 

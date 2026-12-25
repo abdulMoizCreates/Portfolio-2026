@@ -38,10 +38,8 @@
   content: "";
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.chapterLink:hover::after,
 .chapterLink[data-active="true"]::after {
   transform: scaleX(1);
 }
@@ -53,7 +51,6 @@
   font-style: italic;
   font-weight: 400;
   line-height: 1;
-  transition: color 240ms ease;
 }
 
 .chapterLink:hover .chapterNum,
@@ -68,16 +65,9 @@
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.25;
-  transition:
-    color 240ms ease,
-    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.chapterLink:hover .chapterLabel {
-  color: var(--ink-900);
-  transform: translateX(3px);
-}
-
+.chapterLink:hover .chapterLabel,
 .chapterLink[data-active="true"] .chapterLabel {
   color: var(--ink-900);
 }
@@ -93,15 +83,15 @@
   scroll-margin-top: calc(var(--header-h) + 1.25rem);
 }
 
-.chapter:first-of-type {
+.chapter[data-chapter-first] {
   padding-top: 0;
 }
 
-.chapter:last-child {
+.chapter[data-chapter-last] {
   padding-bottom: 0;
 }
 
-.chapter:nth-child(even) > figure {
+.chapter[data-artifact-first] > figure {
   order: -1;
 }
 
@@ -151,91 +141,18 @@
   padding-block: 0.8rem;
 }
 
-.capability::before {
-  position: absolute;
-  top: calc(0.8rem + 0.65rem);
-  left: 0;
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--oxblood-800);
-  content: "";
-  opacity: 0;
-  transform: translateY(-50%) scale(0.4);
-  transition:
-    opacity 240ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.capability:hover::before {
-  opacity: 1;
-  transform: translateY(-50%) scale(1);
-}
-
 .capabilityTitle {
   color: var(--ink-900);
   font-size: 1rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.4;
-  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .capabilityDetail {
   color: var(--ink-500);
   font-size: 0.9rem;
   line-height: 1.5;
-  transition: color 260ms ease;
-}
-
-.capability:hover .capabilityTitle {
-  transform: translateX(0.9rem);
-}
-
-.capability:hover .capabilityDetail {
-  color: var(--ink-700);
-}
-
-/* Plate ------------------------------------------------------------------- */
-
-.plate {
-  position: relative;
-  aspect-ratio: 5 / 4;
-  margin: 0;
-  overflow: hidden;
-  border-radius: var(--radius-media);
-  background: var(--cream-300);
-  box-shadow: 0 24px 60px rgba(23, 20, 18, 0.1);
-}
-
-.plate::after {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  background: radial-gradient(
-    18rem circle at var(--spot-x, 50%) var(--spot-y, 50%),
-    rgba(248, 243, 236, 0.28),
-    transparent 62%
-  );
-  content: "";
-  mix-blend-mode: soft-light;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 420ms ease;
-}
-
-.plate:hover::after {
-  opacity: 1;
-}
-
-.plateImg {
-  object-fit: cover;
-  filter: saturate(0.72) sepia(0.08) contrast(1.03) brightness(0.95);
-  transition: filter 520ms ease;
-}
-
-.plate:hover .plateImg {
-  filter: saturate(1) sepia(0) contrast(1.02) brightness(1.02);
 }
 
 /* Responsive -------------------------------------------------------------- */
@@ -260,33 +177,29 @@
 
   .chapter {
     min-height: calc(100svh - var(--header-h) - 7rem);
-    scroll-margin-top: calc(var(--header-h) + 5.65rem);
+    scroll-margin-top: calc(var(--header-h) + 4.5rem);
   }
 }
 
 @media (max-width: 899px) {
   .chapter,
-  .chapter:nth-child(even) {
+  .chapter[data-artifact-first] {
     grid-template-columns: minmax(0, 1fr);
     row-gap: clamp(2rem, 5vw, 2.75rem);
     padding-top: clamp(3.25rem, 10vw, 5rem);
     padding-bottom: clamp(5.5rem, 12vw, 6.5rem);
   }
 
-  .chapter:first-of-type {
+  .chapter[data-chapter-first] {
     padding-top: 0;
   }
 
-  .chapter:last-child {
+  .chapter[data-chapter-last] {
     padding-bottom: 0;
   }
 
-  .chapter:nth-child(even) > figure {
+  .chapter[data-artifact-first] > figure {
     order: 0;
-  }
-
-  .plate {
-    aspect-ratio: 4 / 3;
   }
 }
 
@@ -320,10 +233,6 @@
   .capability {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.1rem;
-  }
-
-  .capability::before {
-    top: calc(0.8rem + 0.65rem);
   }
 
   .capabilityDetail {

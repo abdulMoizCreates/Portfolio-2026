@@ -6,8 +6,8 @@ import { useRef, type ReactElement } from "react";
 
 import {
   GitHubGlyph,
+  InstagramGlyph,
   LinkedInGlyph,
-  XGlyph,
   YouTubeGlyph,
 } from "@/components/artifacts/SocialGlyphs";
 import { Marquee } from "@/components/primitives/Marquee";
@@ -17,7 +17,7 @@ import { navigation } from "@/data/navigation";
 import { profile } from "@/data/profile";
 import { socials } from "@/data/socials";
 import type { SocialLink } from "@/types/content";
-import { blurRevealHeading } from "@/lib/blurReveal";
+import { addHeadingScrub } from "@/lib/blurReveal";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
@@ -30,7 +30,7 @@ const socialGlyphs: Record<
   github: GitHubGlyph,
   youtube: YouTubeGlyph,
   linkedin: LinkedInGlyph,
-  x: XGlyph,
+  instagram: InstagramGlyph,
 };
 
 const filmStills = [
@@ -45,48 +45,109 @@ const filmDescription =
 export function Contact() {
   const scope = useRef<HTMLElement>(null);
   const { scrollTo } = useSmoothScroll();
+  const hasPendingSocials = socials.some((social) => !social.href);
 
   useGSAP(
     () => {
-      const cleanups: Array<() => void> = [];
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const headline = scope.current?.querySelector<HTMLElement>(
-          "[data-contact-heading]",
+        const root = scope.current;
+        if (!root) return;
+
+        const cleanups: Array<() => void> = [];
+        const headerH =
+          document.querySelector<HTMLElement>("header")?.offsetHeight ?? 64;
+
+        const stage = root.querySelector<HTMLElement>("[data-contact-stage]");
+        const headline = root.querySelector<HTMLElement>("[data-contact-heading]");
+        const subheadings = Array.from(
+          root.querySelectorAll<HTMLElement>("[data-contact-subheading]"),
         );
-        if (headline) {
+        const ring = root.querySelector<HTMLElement>("[data-badge-ring]");
+
+        // Contact copy pins while the headline and column titles focus in and
+        // the badge ring turns with the scrub.
+        if (stage && headline) {
+          const timeline = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: stage,
+              start: () => `top ${headerH + 24}px`,
+              end: () => `+=${Math.round(window.innerHeight * 0.85)}`,
+              scrub: true,
+              pin: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
+
           cleanups.push(
-            blurRevealHeading(headline, {
-              scrollTrigger: { trigger: headline, start: "top 82%", once: true },
-              duration: 0.9,
-              stagger: 0.02,
-              y: 24,
-              blur: 10,
+            addHeadingScrub(timeline, headline, {
+              at: 0,
+              duration: 1,
+              stagger: 0.022,
+              y: 18,
+              blur: 8,
+              opacityFrom: 0.32,
             }),
+          );
+
+          subheadings.forEach((title, index) => {
+            cleanups.push(
+              addHeadingScrub(timeline, title, {
+                at: 0.62 + index * 0.1,
+                duration: 0.42,
+                stagger: 0.03,
+                y: 10,
+                blur: 5,
+                opacityFrom: 0.3,
+              }),
+            );
+          });
+
+          const span = Math.max(timeline.duration(), 1);
+          if (ring) {
+            timeline.fromTo(
+              ring,
+              { rotation: 0 },
+              { rotation: 180, duration: span, ease: "none" },
+              0,
+            );
+          }
+        }
+
+        // Film strip pins while its stills glide across the band.
+        const filmBand = root.querySelector<HTMLElement>("[data-contact-film]");
+        const track = filmBand?.querySelector<HTMLElement>("[data-marquee-track]");
+        if (filmBand && track) {
+          const filmTimeline = gsap.timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: filmBand,
+              start: "top 62%",
+              end: () => `+=${Math.round(window.innerHeight * 0.72)}`,
+              scrub: true,
+              pin: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          });
+
+          filmTimeline.fromTo(
+            track,
+            { xPercent: 0 },
+            { xPercent: -50, duration: 1, ease: "none" },
+            0,
           );
         }
 
-        const subheadings =
-          scope.current?.querySelectorAll<HTMLElement>("[data-contact-subheading]") ?? [];
-
-        subheadings.forEach((title) => {
-          cleanups.push(
-            blurRevealHeading(title, {
-              scrollTrigger: { trigger: title, start: "top 94%", once: true },
-              duration: 0.5,
-              stagger: 0.02,
-              y: 10,
-              blur: 5,
-            }),
-          );
-        });
+        return () => {
+          cleanups.forEach((cleanup) => cleanup());
+        };
       });
 
-      return () => {
-        mm.revert();
-        cleanups.forEach((cleanup) => cleanup());
-      };
+      return () => mm.revert();
     },
     { scope },
   );
@@ -97,9 +158,10 @@ export function Contact() {
       id="contact"
       className={styles.contact}
       data-section="contact"
+      data-contact-pin
       aria-labelledby="contact-title"
     >
-      <div className={cn("container", styles.inner)}>
+      <div className={cn("container", styles.inner)} data-contact-stage>
         <div className={styles.badgeWrap}>
           <RotatingBadge tone="dark" text="Let's create something extraordinary · " />
         </div>
@@ -178,21 +240,18 @@ export function Contact() {
                 })}
               </div>
 
-              <p className={styles.colNote}>
-                Social profiles are being finalized. Links coming soon.
-              </p>
+              {hasPendingSocials && (
+                <p className={styles.colNote}>
+                  Some social profiles are still being finalized. Links coming soon.
+                </p>
+              )}
             </div>
           </div>
         </div>
       </div>
 
-      <div className={styles.filmBand}>
-        <Marquee
-          variant="film"
-          label="Film stills"
-          description={filmDescription}
-          duration={46}
-        >
+      <div className={styles.filmBand} data-contact-film>
+        <Marquee variant="film" label="Film stills" description={filmDescription}>
           {filmStills.map((src) => (
             <figure className={styles.filmStill} key={src}>
               {/* The marquee renders two copies; both must be decoded before the loop slides in. */}

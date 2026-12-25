@@ -9,8 +9,7 @@ import { RotatingBadge } from "@/components/primitives/RotatingBadge";
 import { useSmoothScroll } from "@/components/providers/SmoothScrollProvider";
 import { profile } from "@/data/profile";
 import { skillChapters } from "@/data/skills";
-import { useMagnetic } from "@/hooks/useMagnetic";
-import { blurRevealHeading } from "@/lib/blurReveal";
+import { addHeadingScrub } from "@/lib/blurReveal";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
@@ -31,39 +30,85 @@ function StarMark() {
 
 export function Hero() {
   const scope = useRef<HTMLElement>(null);
-  const ctaRef = useMagnetic<HTMLAnchorElement>();
   const { scrollTo } = useSmoothScroll();
 
   useGSAP(
     () => {
-      const cleanups: Array<() => void> = [];
       const mm = gsap.matchMedia();
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const heading = scope.current?.querySelector<HTMLElement>("[data-hero-heading]");
-        if (heading) {
-          cleanups.push(
-            blurRevealHeading(heading, {
-              delay: 0.16,
-              duration: 0.92,
-              stagger: 0.026,
-              y: 26,
-              blur: 12,
-            }),
+        const root = scope.current;
+        if (!root) return;
+
+        const heading = root.querySelector<HTMLElement>("[data-hero-heading]");
+        const ring = root.querySelector<HTMLElement>("[data-badge-ring]");
+        const track = root.querySelector<HTMLElement>("[data-marquee-track]");
+
+        // One pinned scrub stage for the Hero: scrolling down plays the
+        // heading focus pull, badge turn and marquee glide forward; scrolling
+        // up reverses them. Reduced motion / no-JS render the static frame.
+        const timeline = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: root,
+            start: "top top",
+            end: () => `+=${Math.round(window.innerHeight * 0.8)}`,
+            scrub: true,
+            pin: true,
+            anticipatePin: 0,
+            invalidateOnRefresh: true,
+          },
+        });
+
+        const headingCleanup = heading
+          ? addHeadingScrub(timeline, heading, {
+              at: 0,
+              duration: 1.05,
+              stagger: 0.03,
+              y: 14,
+              blur: 7,
+              opacityFrom: 0.42,
+            })
+          : undefined;
+
+        const span = Math.max(timeline.duration(), 1);
+
+        if (ring) {
+          timeline.fromTo(
+            ring,
+            { rotation: 0 },
+            { rotation: 180, duration: span, ease: "none" },
+            0,
           );
         }
+
+        if (track) {
+          timeline.fromTo(
+            track,
+            { xPercent: 0 },
+            { xPercent: -50, duration: span, ease: "none" },
+            0,
+          );
+        }
+
+        return () => {
+          headingCleanup?.();
+        };
       });
 
-      return () => {
-        mm.revert();
-        cleanups.forEach((cleanup) => cleanup());
-      };
+      return () => mm.revert();
     },
     { scope },
   );
 
   return (
-    <section ref={scope} id="hero" className={styles.hero} aria-labelledby="hero-title">
+    <section
+      ref={scope}
+      id="hero"
+      className={styles.hero}
+      aria-labelledby="hero-title"
+      data-hero-pin
+    >
       <div className={cn("container", styles.inner)}>
         <div className={styles.copy}>
           <p className={styles.lead}>I am</p>
@@ -82,7 +127,6 @@ export function Hero() {
 
           <div className={styles.actions}>
             <a
-              ref={ctaRef}
               className="btn"
               href="#work"
               onClick={(event) => {
@@ -145,7 +189,6 @@ export function Hero() {
         className={styles.marquee}
         label="Skills and disciplines"
         description={marqueeItems.join(", ")}
-        duration={36}
       >
         {marqueeItems.map((item, index) => (
           <span className={styles.marqueeItem} key={item}>

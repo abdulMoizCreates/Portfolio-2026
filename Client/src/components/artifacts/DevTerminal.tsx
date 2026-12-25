@@ -1,10 +1,7 @@
-"use client";
-
-import { useRef } from "react";
-
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 
+import { captureSceneStyles, type ArtifactScene } from "./scene";
 import styles from "./DevTerminal.module.css";
 
 type Tone = "prompt" | "command" | "keyword" | "separator";
@@ -105,123 +102,92 @@ function renderLine(segments: Segment[], pause: PauseKind) {
   });
 }
 
-export function DevTerminal() {
-  const rootRef = useRef<HTMLElement>(null);
-  const bodyRef = useRef<HTMLDivElement>(null);
-  const caretRef = useRef<HTMLSpanElement>(null);
+export function buildDevTerminal(root: HTMLElement): ArtifactScene | null {
+  const restoreStyles = captureSceneStyles(root);
+  const body = root.querySelector<HTMLElement>("[data-terminal-body]");
+  const caret = root.querySelector<HTMLElement>("[data-terminal-caret]");
+  if (!body || !caret) {
+    restoreStyles();
+    return null;
+  }
 
-  useGSAP(
-    () => {
-      const root = rootRef.current;
-      const body = bodyRef.current;
-      const caret = caretRef.current;
-      if (!root || !body || !caret) return;
+  const chars = gsap.utils.toArray<HTMLElement>("[data-terminal-char]", root);
+  if (!chars.length) {
+    restoreStyles();
+    return null;
+  }
 
-      const chars = gsap.utils.toArray<HTMLElement>("[data-terminal-char]", root);
-      if (!chars.length) return;
+  const charTimes: number[] = [];
+  let time = 0.05;
 
-      const mm = gsap.matchMedia();
+  gsap.set(chars, { autoAlpha: 0 });
+  gsap.set(caret, { opacity: 0 });
 
-      mm.add(
-        {
-          reduceMotion: "(prefers-reduced-motion: reduce)",
-          desktop: "(min-width: 900px)",
-          mobile: "(max-width: 899.98px)",
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return;
+  const moveCaret = (current: number) => {
+    let low = 0;
+    let high = charTimes.length - 1;
+    let active = -1;
 
-          const isDesktop = Boolean(context.conditions?.desktop);
-          const charTimes: number[] = [];
-          let time = 0.05;
+    while (low <= high) {
+      const middle = (low + high) >> 1;
+      if (charTimes[middle] <= current) {
+        active = middle;
+        low = middle + 1;
+      } else {
+        high = middle - 1;
+      }
+    }
 
-          gsap.set(chars, { autoAlpha: 0 });
-          gsap.set(caret, { opacity: 0 });
+    if (active < 0) {
+      caret.style.opacity = "0";
+      return;
+    }
 
-          const moveCaret = (current: number) => {
-            let low = 0;
-            let high = charTimes.length - 1;
-            let active = -1;
+    const char = chars[active];
+    const charRect = char.getBoundingClientRect();
+    const bodyRect = body.getBoundingClientRect();
+    const caretHeight = charRect.height * 1.12;
 
-            while (low <= high) {
-              const middle = (low + high) >> 1;
-              if (charTimes[middle] <= current) {
-                active = middle;
-                low = middle + 1;
-              } else {
-                high = middle - 1;
-              }
-            }
+    caret.style.height = `${caretHeight}px`;
+    caret.style.opacity = "1";
+    caret.style.transform = `translate3d(${
+      charRect.right - bodyRect.left + 1
+    }px, ${charRect.top - bodyRect.top - charRect.height * 0.06}px, 0)`;
+  };
 
-            if (active < 0) {
-              caret.style.opacity = "0";
-              return;
-            }
+  const timeline = gsap.timeline({ defaults: { ease: "none" } });
 
-            const char = chars[active];
-            const charRect = char.getBoundingClientRect();
-            const bodyRect = body.getBoundingClientRect();
-            const caretHeight = charRect.height * 1.12;
+  chars.forEach((char) => {
+    charTimes.push(time);
+    timeline.set(char, { autoAlpha: 1 }, time);
+    time += stepDelay;
 
-            caret.style.height = `${caretHeight}px`;
-            caret.style.opacity = "1";
-            caret.style.transform = `translate3d(${
-              charRect.right - bodyRect.left + 1
-            }px, ${charRect.top - bodyRect.top - charRect.height * 0.06}px, 0)`;
-          };
+    if (char.dataset.pause === "command") {
+      time += commandPause;
+    } else if (char.dataset.pause === "output") {
+      time += outputPause;
+    } else if (char.dataset.pause === "line") {
+      time += linePause;
+    }
+  });
 
-          const timeline = gsap.timeline({
-            defaults: { ease: "none" },
-            scrollTrigger: {
-              trigger: root,
-              start: isDesktop ? "top 85%" : "top 88%",
-              end: isDesktop ? "top 22%" : "bottom 66%",
-              scrub: 0.35,
-              onRefresh: () => moveCaret(timeline.time()),
-            },
-            onUpdate: () => moveCaret(timeline.time()),
-          });
+  // Hold the completed frame briefly so the last character settles before
+  // the scrub range ends.
+  timeline.to({}, { duration: 0.08 }, time);
+  moveCaret(timeline.time());
 
-          chars.forEach((char) => {
-            charTimes.push(time);
-            timeline.set(char, { autoAlpha: 1 }, time);
-            time += stepDelay;
-
-            if (char.dataset.pause === "command") {
-              time += commandPause;
-            } else if (char.dataset.pause === "output") {
-              time += outputPause;
-            } else if (char.dataset.pause === "line") {
-              time += linePause;
-            }
-          });
-
-          // Hold the completed frame briefly so the last character settles
-          // before the scrub range ends.
-          timeline.to({}, { duration: 0.08 }, time);
-          moveCaret(timeline.time());
-
-          return () => {
-            caret.style.removeProperty("opacity");
-            caret.style.removeProperty("transform");
-            caret.style.removeProperty("height");
-          };
-        },
-      );
-
-      return () => {
-        mm.revert();
-        caret.style.removeProperty("opacity");
-        caret.style.removeProperty("transform");
-        caret.style.removeProperty("height");
-      };
+  return {
+    timeline,
+    sync: (current) => moveCaret(current),
+    cleanup: () => {
+      restoreStyles();
     },
-    { scope: rootRef },
-  );
+  };
+}
 
+export function DevTerminal() {
   return (
     <figure
-      ref={rootRef}
       className={styles.terminal}
       role="img"
       aria-label={ariaLabel}
@@ -239,7 +205,7 @@ export function DevTerminal() {
           </span>
         </div>
 
-        <div ref={bodyRef} className={styles.body} data-terminal-body>
+        <div className={styles.body} data-terminal-body>
           <div className={styles.transcript}>
             {script.map((group) => (
               <div className={styles.group} key={group.id}>
@@ -265,7 +231,7 @@ export function DevTerminal() {
             ))}
           </div>
 
-          <span ref={caretRef} className={styles.caret} data-terminal-caret />
+          <span className={styles.caret} data-terminal-caret />
         </div>
       </div>
     </figure>
